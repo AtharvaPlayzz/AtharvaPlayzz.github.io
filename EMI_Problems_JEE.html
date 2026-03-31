@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMI — Problem Set &amp; Solutions · JEE Advanced</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'ams'
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1008;
+    --paper: #faf7f2;
+    --aged: #f0ead8;
+    --accent: #8b2f00;
+    --accent2: #1a4a7a;
+    --accent3: #2d6e3a;
+    --rule: #c8b99a;
+    --muted: #6b5c44;
+    --note-bg: #f0f4ff;
+    --note-border: #1a4a7a;
+    --warn-bg: #fff8f0;
+    --proof-bg: #f5faf5;
+    --proof-border: #2d6e3a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 48px 100px;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    text-align: center;
+    padding: 64px 0 56px;
+    border-bottom: 2.5px solid var(--ink);
+    margin-bottom: 64px;
+    position: relative;
+  }
+  .cover::before {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 24px;
+  }
+  .cover::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 32px auto 0;
+  }
+  .subject-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .cover h1 { font-size: 42px; font-weight: 700; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 16px; }
+  .cover .subtitle { font-size: 19px; color: var(--muted); font-style: italic; font-weight: 400; margin-bottom: 32px; }
+  .cover .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted); letter-spacing: 0.1em;
+    display: flex; justify-content: center; gap: 32px;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--aged);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    padding: 32px 36px;
+    margin-bottom: 64px;
+    border-radius: 2px;
+  }
+  .toc h2 {
+    font-size: 13px; font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+  }
+  .toc-section { margin-bottom: 18px; }
+  .toc-section-title {
+    font-size: 15px; font-weight: 600; color: var(--ink);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 6px;
+  }
+  .toc-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.15em; padding: 2px 8px;
+    border-radius: 2px; text-transform: uppercase;
+  }
+  .badge-jee { background: #fef0e6; color: var(--accent); border: 1px solid #e8b090; }
+  .badge-beyond { background: #e8f0fe; color: var(--accent2); border: 1px solid #90aee0; }
+  .toc-sub {
+    padding-left: 28px; list-style: none;
+  }
+  .toc-sub li { font-size: 14px; color: var(--muted); line-height: 1.9; }
+  .toc-sub li::before { content: "— "; }
+
+  /* ── SECTION HEADINGS ── */
+  .section { margin-bottom: 16px; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 16px;
+    margin-bottom: 24px; padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--accent); letter-spacing: 0.15em; min-width: 90px;
+  }
+  h2.section-title { font-size: 25px; font-weight: 700; letter-spacing: -0.3px; line-height: 1.2; }
+
+  /* ── BODY TEXT ── */
+  p { margin-bottom: 16px; font-size: 18px; }
+
+  /* ── BOXES ── */
+  .box { margin: 24px 0; padding: 18px 22px; border-radius: 2px; font-size: 17px; }
+  .box.note { background: var(--note-bg); border-left: 4px solid var(--note-border); }
+  .box.note .box-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--note-border); margin-bottom: 8px; }
+  .box.warning { background: var(--warn-bg); border-left: 4px solid var(--accent); }
+  .box.warning .box-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .box.proof { background: var(--proof-bg); border-left: 4px solid var(--accent3); }
+  .box.proof .box-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent3); margin-bottom: 8px; }
+  .box.key { background: #fef9e7; border: 1.5px solid #d4a017; border-left: 5px solid #d4a017; }
+  .box.key .box-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #a07010; margin-bottom: 8px; }
+  .box.concept { background: #f3f0ff; border-left: 4px solid #5b3fa6; }
+  .box.concept .box-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #5b3fa6; margin-bottom: 8px; }
+
+  /* ── PROBLEM CARDS ── */
+  .problem-card {
+    margin: 0 0 64px 0;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .problem-header {
+    display: flex; align-items: stretch;
+    border-bottom: 2px solid var(--rule);
+    background: var(--aged);
+  }
+  .problem-num-col {
+    background: var(--accent);
+    color: #fff;
+    padding: 18px 22px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-width: 72px;
+  }
+  .problem-num-col.beyond-col { background: var(--accent2); }
+  .prob-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    opacity: 0.85; margin-bottom: 4px;
+  }
+  .prob-num { font-size: 28px; font-weight: 700; line-height: 1; }
+  .problem-title-col { padding: 18px 22px; flex: 1; }
+  .problem-source {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 5px;
+  }
+  .problem-title-col h3 { font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+
+  .problem-body { padding: 28px 28px 8px; }
+  .problem-statement {
+    background: var(--aged);
+    border-left: 3px solid var(--rule);
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    font-size: 17.5px;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* Concepts tested strip */
+  .concepts-strip {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 26px;
+  }
+  .concept-pill {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px;
+    background: #fff; border: 1px solid var(--rule);
+    color: var(--muted);
+  }
+  .concept-pill.key-pill { border-color: var(--accent); color: var(--accent); background: #fff8f5; }
+
+  /* ── SOLUTION STEPS ── */
+  .solution-header {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--accent3); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .solution-header::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+
+  .step {
+    margin: 16px 0;
+    padding: 14px 18px;
+    border-left: 3px solid var(--rule);
+    background: #fff;
+    font-size: 17px;
+  }
+  .step.highlight-step { border-left-color: var(--accent2); background: #f8fbff; }
+  .step.result-step { border-left-color: var(--accent3); background: #f7fdf8; }
+  .step.trap-step { border-left-color: var(--accent); background: #fff9f7; }
+  .step-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .step-label.blue { color: var(--accent2); }
+  .step-label.green { color: var(--accent3); }
+  .step-label.red { color: var(--accent); }
+
+  /* ── EQ BLOCKS ── */
+  .eq-block {
+    margin: 18px 0; padding: 14px 20px;
+    background: var(--aged); border: 1px solid var(--rule);
+    overflow-x: auto; font-size: 17px;
+    position: relative;
+  }
+  .eq-block .eq-tag {
+    position: absolute; right: 14px; top: 12px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted);
+  }
+
+  /* ── DIAGRAMS ── */
+  .diagram {
+    margin: 24px auto; display: block; text-align: center;
+  }
+  .diagram svg { max-width: 100%; }
+  .diagram-caption {
+    font-size: 13px; color: var(--muted);
+    font-family: 'JetBrains Mono', monospace; margin-top: 8px;
+  }
+
+  /* ── DIVIDERS ── */
+  .rule { border: none; border-top: 1px solid var(--rule); margin: 48px 0; }
+  .heavy-rule { border: none; border-top: 2.5px solid var(--ink); margin: 64px 0; }
+
+  /* ── PART DIVIDERS ── */
+  .part-divider {
+    text-align: center;
+    padding: 48px 0;
+    margin: 0 0 48px 0;
+    border-top: 2.5px solid var(--ink);
+    border-bottom: 2.5px solid var(--ink);
+  }
+  .part-divider .part-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 12px;
+  }
+  .part-divider h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+  .part-divider p { font-size: 16px; color: var(--muted); font-style: italic; max-width: 540px; margin: 0 auto; }
+
+  ul, ol { padding-left: 26px; margin-bottom: 14px; font-size: 18px; }
+  li { margin-bottom: 5px; }
+
+  @media (max-width: 640px) {
+    .page { padding: 28px 16px 60px; }
+    .cover h1 { font-size: 30px; }
+    .problem-header { flex-direction: column; }
+    .problem-num-col { flex-direction: row; gap: 12px; padding: 12px 18px; min-width: unset; }
+  }
+
+  /* ── DARK MODE ── */
+  body.dark {
+    --ink: #e8dfd0;
+    --paper: #161310;
+    --aged: #1e1a14;
+    --accent: #e07050;
+    --accent2: #6a9fd8;
+    --accent3: #5cb87a;
+    --rule: #3a3020;
+    --muted: #9a8a70;
+    --note-bg: #0e1525;
+    --note-border: #6a9fd8;
+    --warn-bg: #1a1008;
+    --proof-bg: #0e1a10;
+    --proof-border: #5cb87a;
+    --math-border: #a888ff;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  body.dark .toc            { background: var(--aged); border-color: var(--rule); }
+  body.dark .cover          { border-color: #3a3020; }
+  body.dark .cover::before,
+  body.dark .cover::after   { background: var(--accent); }
+  body.dark .part-divider   { border-color: #3a3020; }
+  body.dark .problem-header { background: var(--aged); border-color: var(--rule); }
+  body.dark .problem-card   { border-color: var(--rule); }
+  body.dark .problem-statement { background: var(--aged); border-color: var(--rule); }
+  body.dark .step           { background: #1a1610; border-color: var(--rule); }
+  body.dark .step.hs        { background: #0e1520; border-color: var(--accent2); }
+  body.dark .step.rs        { background: #0e1a12; border-color: var(--accent3); }
+  body.dark .step.ts        { background: #1a1008; border-color: var(--accent); }
+  body.dark .step.ps        { background: #16121f; border-color: var(--math-border); }
+  body.dark .eq             { background: var(--aged); border-color: var(--rule); }
+  body.dark .box.note       { background: #0e1525; }
+  body.dark .box.warn       { background: #1a1008; }
+  body.dark .box.proof      { background: #0e1a10; }
+  body.dark .box.key        { background: #1a1800; border-color: #7a6010; }
+  body.dark .box.key .bt    { color: #c4a030; }
+  body.dark .box.beautiful  { background: #16121f; border-color: var(--math-border); }
+  body.dark .mk-panel       { background: #16121f; border-color: #4a3a6e; }
+  body.dark .mk-body        { background: #16121f; }
+  body.dark .mk-analogy     { background: #1e1830; border-color: var(--math-border); }
+  body.dark .ctable th      { background: var(--aged); }
+  body.dark .ctable td      { border-color: var(--rule); }
+  body.dark .ctable tr:last-child td { border-color: transparent; }
+  body.dark .concept-pill   { background: #1a1610; border-color: var(--rule); color: var(--muted); }
+  body.dark .concept-pill.kp  { background: #1a1008; border-color: var(--accent);  color: var(--accent); }
+  body.dark .concept-pill.kp2 { background: #0e1520; border-color: var(--accent2); color: var(--accent2); }
+  body.dark .concept-pill.kp3 { background: #0e1a10; border-color: var(--accent3); color: var(--accent3); }
+  body.dark .heavy-rule     { border-color: #3a3020; }
+
+  /* Toggle button */
+  #dm-toggle {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    z-index: 9999;
+    background: var(--aged);
+    border: 1.5px solid var(--rule);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    user-select: none;
+  }
+  #dm-toggle:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="subject-tag">Electromagnetic Induction &nbsp;·&nbsp; JEE Advanced &nbsp;·&nbsp; Problem Set</div>
+  <h1>Problems &amp; Solutions</h1>
+  <p class="subtitle">JEE Advanced archives, with conceptual commentary &amp; beyond-syllabus extensions</p>
+  <div class="meta">
+    <span>PART A — JEE Advanced Level</span>
+    <span>PART B — Extended Difficulty</span>
+  </div>
+</div>
+
+<!-- ══════════ TOC ══════════ -->
+<div class="toc">
+  <h2>Contents</h2>
+
+  <div class="toc-section">
+    <div class="toc-section-title">
+      <span>Part A — JEE Advanced Archetype Problems</span>
+      <span class="toc-badge badge-jee">JEE Level</span>
+    </div>
+    <ul class="toc-sub">
+      <li><strong>A1</strong> — Rectangular loop and infinite wire with time-varying current: EMF, direction, force</li>
+      <li><strong>A2</strong> — Rod on conducting rails in a non-uniform field $B = B_0 x$: equation of motion</li>
+      <li><strong>A3</strong> — Electron at rest outside a solenoid with changing current: induced E field dynamics</li>
+      <li><strong>A4</strong> — Sliding rod in a time-varying B field: simultaneous motional + transformer EMF</li>
+      <li><strong>A5</strong> — Multi-switch LR circuit: transient analysis, energy and charge bookkeeping</li>
+    </ul>
+  </div>
+
+  <div class="toc-section">
+    <div class="toc-section-title">
+      <span>Part B — Beyond JEE Level</span>
+      <span class="toc-badge badge-beyond">Extended</span>
+    </div>
+    <ul class="toc-sub">
+      <li><strong>B1</strong> — The Faraday Disc (Homopolar Generator): rotating conducting disc and DC EMF</li>
+      <li><strong>B2</strong> — Two rods on rails: an electromagnetic analogue of perfectly inelastic collision</li>
+      <li><strong>B3</strong> — Square loop crossing a finite magnetic field boundary: three-phase force analysis</li>
+      <li><strong>B4</strong> — Toroid with oscillating current: why the induced electric field is zero everywhere outside</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PART A DIVIDER -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-tag">Part A</div>
+  <h2>JEE Advanced Level Problems</h2>
+  <p>Each problem is followed by an explicit statement of the concepts being tested, then a fully narrated solution that explains the thought process at every step.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PROBLEM A1 -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="problem-card" id="A1">
+  <div class="problem-header">
+    <div class="problem-num-col">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">A1</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">JEE Advanced Archetype · Flux through a Loop near a Wire</div>
+      <h3>Rectangular loop near an infinite wire carrying a linearly increasing current</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      An infinitely long straight wire lies in the plane of a rectangular conducting loop of dimensions $a$ (parallel to the wire) $\times$ $b$ (perpendicular to the wire). The nearest side of the loop is at perpendicular distance $d$ from the wire. The wire carries current $I(t) = I_0 + \alpha t$ ($\alpha > 0$). The total resistance of the loop is $R$.
+      <br><br>
+      Find: (a) the induced EMF in the loop, (b) the magnitude and direction of the induced current, (c) the net force on the loop, and (d) how the force changes with time.
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill key-pill">Non-uniform B → flux by integration</span>
+      <span class="concept-pill key-pill">Lenz's law for direction</span>
+      <span class="concept-pill key-pill">Force on a current loop near a wire</span>
+      <span class="concept-pill">Constant EMF despite growing B</span>
+      <span class="concept-pill">Force grows with time</span>
+    </div>
+
+    <div class="diagram">
+      <svg width="400" height="240" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="240" fill="#faf7f2"/>
+        <defs>
+          <marker id="aw1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0,8 3,0 6" fill="#1a4a7a"/>
+          </marker>
+          <marker id="aw2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0,8 3,0 6" fill="#8b2f00"/>
+          </marker>
+        </defs>
+
+        <!-- Long wire (vertical line on the left) -->
+        <line x1="60" y1="20" x2="60" y2="220" stroke="#1a4a7a" stroke-width="3"/>
+        <!-- Current arrow on wire -->
+        <line x1="60" y1="170" x2="60" y2="110" stroke="#1a4a7a" stroke-width="2" marker-end="url(#aw1)"/>
+        <text x="38" y="140" font-size="13" fill="#1a4a7a" font-family="serif" font-style="italic">I(t)</text>
+
+        <!-- Rectangular loop -->
+        <rect x="140" y="65" width="160" height="110" fill="none" stroke="#8b2f00" stroke-width="2.5"/>
+
+        <!-- Distance labels -->
+        <!-- d: from wire to near side -->
+        <line x1="60" y1="220" x2="140" y2="220" stroke="#555" stroke-width="1"/>
+        <line x1="60" y1="215" x2="60" y2="225" stroke="#555" stroke-width="1"/>
+        <line x1="140" y1="215" x2="140" y2="225" stroke="#555" stroke-width="1"/>
+        <text x="90" y="236" font-size="13" fill="#555" font-family="serif" font-style="italic">d</text>
+
+        <!-- b: width of loop -->
+        <line x1="140" y1="220" x2="300" y2="220" stroke="#555" stroke-width="1"/>
+        <line x1="300" y1="215" x2="300" y2="225" stroke="#555" stroke-width="1"/>
+        <text x="208" y="236" font-size="13" fill="#555" font-family="serif" font-style="italic">b</text>
+
+        <!-- a: height of loop -->
+        <line x1="320" y1="65" x2="320" y2="175" stroke="#555" stroke-width="1"/>
+        <line x1="315" y1="65" x2="325" y2="65" stroke="#555" stroke-width="1"/>
+        <line x1="315" y1="175" x2="325" y2="175" stroke="#555" stroke-width="1"/>
+        <text x="325" y="125" font-size="13" fill="#555" font-family="serif" font-style="italic">a</text>
+
+        <!-- x element label -->
+        <text x="155" y="88" font-size="12" fill="#2d6e3a" font-family="serif" font-style="italic">x</text>
+        <text x="152" y="105" font-size="11" fill="#2d6e3a" font-family="'JetBrains Mono', monospace">dx</text>
+        <line x1="152" y1="93" x2="152" y2="170" stroke="#2d6e3a" stroke-width="1" stroke-dasharray="3,2"/>
+        <line x1="165" y1="93" x2="165" y2="170" stroke="#2d6e3a" stroke-width="1" stroke-dasharray="3,2"/>
+        <!-- shading for strip -->
+        <rect x="152" y="65" width="13" height="110" fill="#2d6e3a" fill-opacity="0.12"/>
+
+        <!-- B field symbols (into page) in loop region -->
+        <text x="210" y="115" font-size="20" fill="#1a4a7a" font-family="serif">⊗</text>
+        <text x="238" y="115" font-size="20" fill="#1a4a7a" font-family="serif">⊗</text>
+        <text x="210" y="145" font-size="20" fill="#1a4a7a" font-family="serif">⊗</text>
+        <text x="238" y="145" font-size="20" fill="#1a4a7a" font-family="serif">⊗</text>
+        <text x="195" y="100" font-size="12" fill="#1a4a7a" font-family="serif" font-style="italic">B(x,t)</text>
+
+        <!-- labels for loop sides -->
+        <text x="144" y="60" font-size="12" fill="#8b2f00" font-family="serif">near side</text>
+        <text x="250" y="60" font-size="12" fill="#8b2f00" font-family="serif">far side</text>
+      </svg>
+      <p class="diagram-caption">Fig. A1 — The loop lies in the same plane as the wire. A strip of width $dx$ at distance $x$ is used to integrate the flux.</p>
+    </div>
+
+    <div class="solution-header">Detailed Solution</div>
+
+    <div class="step">
+      <div class="step-label red">Step 1 — Why we must integrate for the flux</div>
+      <p>
+        The key difficulty here is that $\vec{B}$ from an infinite wire is <em>not uniform</em> across the loop. At distance $x$ from the wire, $B(x,t) = \frac{\mu_0 I(t)}{2\pi x}$ (directed into the page, for a wire carrying current upward and a loop to its right). Since $B$ varies as $1/x$, we cannot write $\Phi = B \times (\text{area})$. We must integrate.
+      </p>
+      <p>
+        Take a thin strip of width $dx$ at distance $x$ from the wire. Its area is $a\,dx$, and the flux through it is $d\Phi = B(x,t)\cdot a\,dx$. Integrating from $x = d$ to $x = d + b$:
+      </p>
+      <div class="eq-block">
+        $$\Phi(t) = \int_d^{d+b} \frac{\mu_0 I(t)}{2\pi x}\cdot a\, dx = \frac{\mu_0 I(t)\, a}{2\pi}\ln\frac{d+b}{d}$$
+      </div>
+    </div>
+
+    <div class="step highlight-step">
+      <div class="step-label blue">Step 2 — Induced EMF (and a surprising result)</div>
+      <p>
+        Apply Faraday's law:
+      </p>
+      <div class="eq-block">
+        $$\mathcal{E} = -\frac{d\Phi}{dt} = -\frac{\mu_0 \alpha\, a}{2\pi}\ln\frac{d+b}{d}$$
+      </div>
+      <p>
+        The magnitude is $|\mathcal{E}| = \dfrac{\mu_0 \alpha a}{2\pi}\ln\dfrac{d+b}{d}$.
+      </p>
+      <p>
+        Notice something striking: <strong>the EMF is constant</strong> — it does not depend on $I_0$ or $t$ at all! Even though $B$ and $\Phi$ are both increasing with time, they are increasing at a <em>constant rate</em> (since $I$ grows linearly). So $d\Phi/dt$ is constant, and so is $\mathcal{E}$. Many students expect the EMF to grow with time because they see $I(t)$ growing — but the EMF depends on $dI/dt = \alpha$, which is constant.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-label blue">Step 3 — Direction of induced current</div>
+      <p>
+        Since $\alpha > 0$, the current $I(t)$ increases. The wire's magnetic field (into the page on the right side of the wire) therefore increases. By Lenz's law, the induced current must oppose this increase — it must create a magnetic field <em>out of the page</em> inside the loop. By the right-hand rule, this requires the induced current to flow <strong>counterclockwise</strong> in the loop.
+      </p>
+      <p>
+        This means: in the <em>near side</em> (the side closest to the wire), the induced current flows <em>downward</em> — anti-parallel to the wire's current. In the <em>far side</em>, it flows upward — parallel to the wire's current.
+      </p>
+      <p>The induced current magnitude: $I_{ind} = |\mathcal{E}|/R = \dfrac{\mu_0 \alpha a}{2\pi R}\ln\dfrac{d+b}{d}$ (constant).</p>
+    </div>
+
+    <div class="step trap-step">
+      <div class="step-label red">Step 4 — Net force on the loop (careful sign analysis)</div>
+      <p>
+        The two sides of the loop that are <em>parallel</em> to the wire (near and far sides) carry current along the wire direction and experience a force. The two sides perpendicular to the wire experience forces that cancel by symmetry (equal and opposite along the wire direction).
+      </p>
+      <ul>
+        <li><strong>Near side</strong>: current $I_{ind}$ downward (anti-parallel to wire current). Two anti-parallel currents <em>repel</em>. Force = $\dfrac{\mu_0 I(t) I_{ind}\, a}{2\pi d}$, directed <em>away from wire</em>.</li>
+        <li><strong>Far side</strong>: current $I_{ind}$ upward (parallel to wire current). Two parallel currents <em>attract</em>. Force = $\dfrac{\mu_0 I(t) I_{ind}\, a}{2\pi (d+b)}$, directed <em>toward wire</em>.</li>
+      </ul>
+      <p>
+        The near side has a larger force (smaller $d$ means larger $B$ and larger force). Net force is <strong>away from the wire</strong> (repulsive):
+      </p>
+      <div class="eq-block">
+        $$F_{net}(t) = \frac{\mu_0 I(t)\, I_{ind}\, a}{2\pi}\left(\frac{1}{d} - \frac{1}{d+b}\right) = \frac{\mu_0 I(t)\, I_{ind}\, a\, b}{2\pi\, d(d+b)}$$
+      </div>
+      <p>
+        This is directed <strong>away from the wire</strong>. ✓ Lenz's law check: moving the loop away reduces the flux, which opposes the increasing flux. Consistent! ✓
+      </p>
+    </div>
+
+    <div class="step result-step">
+      <div class="step-label green">Step 5 — How force changes with time</div>
+      <p>
+        Substituting $I(t) = I_0 + \alpha t$ and noting $I_{ind}$ is constant:
+      </p>
+      <div class="eq-block">
+        $$F_{net}(t) = \underbrace{\frac{\mu_0 (I_0+\alpha t)\, \alpha\, a^2\, b}{(2\pi)^2 R\, d(d+b)}}_{\text{grows linearly with time}}$$
+      </div>
+      <p>
+        The force grows linearly with time because $I(t)$ (the wire current) grows, increasing the $B$ field at the loop's location, which increases the force on the fixed induced current $I_{ind}$. The <em>EMF is constant</em>, but the <em>force is not</em> — a nuanced and commonly tested distinction.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PROBLEM A2 -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="problem-card" id="A2">
+  <div class="problem-header">
+    <div class="problem-num-col">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">A2</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">JEE Advanced Archetype · Non-uniform B, Conducting Rails</div>
+      <h3>Conducting rod on rails in a field $B = B_0 x$ — equation of motion and final position</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      Two smooth horizontal conducting rails separated by distance $L$ are connected at one end by a resistor $R$. The rails carry no resistance. A conducting rod of mass $m$ and resistance zero lies across the rails, initially at position $x = x_0$ from the resistor, with velocity $v_0$ (directed away from the resistor). A non-uniform magnetic field $\vec{B} = B_0 x\, \hat{z}$ (perpendicular to the plane of the rails, proportional to distance $x$ from the resistor) exists everywhere.
+      <br><br>
+      Find: (a) the EMF as a function of position $x$ and velocity $v$, (b) the velocity $v$ as a function of position $x$ — without solving explicitly for $v(t)$, (c) the final position where the rod comes to rest.
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill key-pill">Lorentz force integration for non-uniform B</span>
+      <span class="concept-pill key-pill">Converting $dv/dt$ to $v\,dv/dx$</span>
+      <span class="concept-pill">Separable ODE gives $v(x)$ directly</span>
+      <span class="concept-pill">Why $v(x)$ is more useful than $v(t)$ here</span>
+    </div>
+
+    <div class="solution-header">Detailed Solution</div>
+
+    <div class="step">
+      <div class="step-label red">Step 1 — EMF at position x with velocity v</div>
+      <p>
+        The rod is at position $x$, moving with velocity $\vec{v} = v\hat{x}$ (away from resistor). The field at the rod's location is $\vec{B} = B_0 x\,\hat{z}$. The force per unit charge on the free electrons in the rod is:
+      </p>
+      <div class="eq-block">
+        $$\vec{v}\times\vec{B} = (v\hat{x})\times(B_0 x\,\hat{z}) = vB_0 x\,(\hat{x}\times\hat{z}) = -vB_0 x\,\hat{y}$$
+      </div>
+      <p>
+        The rod lies along $\hat{y}$, so $d\vec{l} = dy\,\hat{y}$. The EMF:
+      </p>
+      <div class="eq-block">
+        $$\mathcal{E} = \int_0^L (\vec{v}\times\vec{B})\cdot d\vec{l} = \int_0^L (-vB_0 x)\,dy = B_0 x v L$$
+        <span class="eq-tag">(in magnitude)</span>
+      </div>
+      <p>
+        <strong>Verification by flux method:</strong> $\Phi = \int_0^x B_0 x'\cdot L\,dx' = \frac{1}{2}B_0 L x^2$. Then $\mathcal{E} = -d\Phi/dt = -B_0 L x\,\dot{x} = -B_0 L x v$. Magnitudes agree. ✓
+      </p>
+      <p>
+        Note the key structure: even though $B \propto x$, the EMF at any instant depends only on the <em>current</em> position $x$ and velocity $v$. The field is uniform across the rod's length (the rod is oriented perpendicular to $x$, so all points on the rod are at the same $x$).
+      </p>
+    </div>
+
+    <div class="step highlight-step">
+      <div class="step-label blue">Step 2 — Equation of motion: the clever substitution</div>
+      <p>
+        Current through circuit: $I = \mathcal{E}/R = B_0 x v L / R$. The braking force on the rod (opposing motion):
+      </p>
+      <div class="eq-block">
+        $$F_{brake} = BIL = (B_0 x)\cdot\frac{B_0 x v L}{R}\cdot L = \frac{B_0^2 L^2 x^2}{R}\,v$$
+      </div>
+      <p>
+        Newton's second law: $m\dfrac{dv}{dt} = -\dfrac{B_0^2 L^2 x^2}{R}\,v$.
+      </p>
+      <p>
+        This ODE has both $x$ and $t$ as variables, making it hard to solve for $v(t)$ directly. But the problem asks for $v(x)$ — which is actually <em>easier</em>. Use the chain rule: $\dfrac{dv}{dt} = \dfrac{dv}{dx}\cdot\dfrac{dx}{dt} = v\dfrac{dv}{dx}$.
+      </p>
+      <div class="eq-block">
+        $$m\,v\,\frac{dv}{dx} = -\frac{B_0^2 L^2 x^2}{R}\,v$$
+      </div>
+      <p>
+        Dividing both sides by $v$ (valid since $v \neq 0$ while rod is moving):
+      </p>
+      <div class="eq-block">
+        $$m\,\frac{dv}{dx} = -\frac{B_0^2 L^2}{R}\,x^2$$
+      </div>
+      <p>
+        This is now a <em>separable ODE with $x$ as the only variable on the right</em>. Integrate directly from $x_0$ to $x$:
+      </p>
+      <div class="eq-block">
+        $$m\int_{v_0}^{v} dv' = -\frac{B_0^2 L^2}{R}\int_{x_0}^{x} x'^2\,dx'$$
+        $$\boxed{v(x) = v_0 - \frac{B_0^2 L^2}{3mR}\!\left(x^3 - x_0^3\right)}$$
+      </div>
+      <p>
+        This is an <em>exact, closed-form expression for $v$ as a function of $x$</em>. The key insight: by recognizing that $v(x)$ is what we want, and using the substitution $dv/dt = v\,dv/dx$, we bypassed the need to separate variables in time — the problem becomes trivial.
+      </p>
+    </div>
+
+    <div class="step result-step">
+      <div class="step-label green">Step 3 — Final position of the rod</div>
+      <p>
+        The rod stops when $v = 0$. Setting $v(x_f) = 0$:
+      </p>
+      <div class="eq-block">
+        $$0 = v_0 - \frac{B_0^2 L^2}{3mR}(x_f^3 - x_0^3)$$
+        $$\boxed{x_f = \left(x_0^3 + \frac{3mRv_0}{B_0^2 L^2}\right)^{1/3}}$$
+      </div>
+      <p>
+        The total displacement is $\Delta x = x_f - x_0 = \left(x_0^3 + \dfrac{3mRv_0}{B_0^2 L^2}\right)^{1/3} - x_0$.
+      </p>
+    </div>
+
+    <div class="box key">
+      <div class="box-title">The Deeper Lesson</div>
+      <p>
+        In standard rails problems with uniform $B$, the braking force is $\propto v$, giving exponential decay $v(t) = v_0 e^{-t/\tau}$ — the rod never technically stops. Here with $B \propto x$, the braking force is $\propto x^2 v$. As $v \to 0$, the rod slows and $x$ approaches $x_f$, where the braking force drops to zero (since $v \to 0$ faster than $x^2$ grows). So the rod genuinely stops at a finite position $x_f$ — qualitatively different from the uniform-field case.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PROBLEM A3 -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="problem-card" id="A3">
+  <div class="problem-header">
+    <div class="problem-num-col">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">A3</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">JEE Advanced Archetype · Induced E Field, Charged Particle</div>
+      <h3>Electron placed at rest outside a solenoid with linearly growing current</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A long solenoid of radius $R$ has $n$ turns per metre. Its current increases at a constant rate: $I(t) = I_0 + \beta t$ (with $\beta > 0$). An electron (charge $-e$, mass $m_e$) is placed at rest at a point $P$ that is at perpendicular distance $r > R$ from the solenoid's axis. There is no $\vec{B}$ field outside the solenoid.
+      <br><br>
+      (a) Find the induced electric field at point $P$. (b) Describe the motion of the electron immediately after release (direction, acceleration). (c) Explain why the magnetic force on the electron is initially zero, and whether it remains zero as the electron begins to move.
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill key-pill">Induced E field exists where B = 0</span>
+      <span class="concept-pill key-pill">Non-conservative field acts on free charges</span>
+      <span class="concept-pill">Lorentz force analysis for moving charge</span>
+      <span class="concept-pill">Direction via Lenz's law</span>
+    </div>
+
+    <div class="solution-header">Detailed Solution</div>
+
+    <div class="step trap-step">
+      <div class="step-label red">Step 1 — The conceptual barrier to clear first</div>
+      <p>
+        Many students' first instinct: "There is no $\vec{B}$ outside the solenoid, so the electron feels nothing." This is wrong. The absence of $\vec{B}$ does <em>not</em> imply the absence of $\vec{E}_{ind}$. Time-varying $\vec{B}$ confined to a region creates an induced electric field that exists <em>everywhere in space</em>, including regions where $\vec{B} = 0$. Faraday's law $\oint \vec{E}\cdot d\vec{l} = -d\Phi/dt$ holds for <em>any</em> closed loop — the loop does not need to be in a region of $\vec{B}$.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-label">Step 2 — Calculating E at r > R</div>
+      <p>
+        From Section II of our theory notes (solenoid outside case):
+      </p>
+      <div class="eq-block">
+        $$E_{ind}(r)\cdot 2\pi r = -\frac{d\Phi_{enc}}{dt} = -\frac{d}{dt}(\mu_0 n I\cdot\pi R^2) = -\mu_0 n\beta\pi R^2$$
+      </div>
+      <div class="eq-block">
+        $$\boxed{E_{ind}(r) = \frac{\mu_0 n\beta R^2}{2r}} \quad (r > R)$$
+      </div>
+      <p>
+        Direction: Since $\beta > 0$, current increases, $B$ inside solenoid (say into the page) increases. By the right-hand rule for Faraday's law (or by Lenz's law: the field must oppose the change), $\vec{E}_{ind}$ circulates <em>clockwise</em> when viewed in the direction of $\vec{B}$.
+      </p>
+    </div>
+
+    <div class="step highlight-step">
+      <div class="step-label blue">Step 3 — Force and initial acceleration of the electron</div>
+      <p>
+        The force on the electron (charge $q = -e$) is $\vec{F} = q\vec{E}_{ind} = (-e)\vec{E}_{ind}$.
+      </p>
+      <p>
+        Since the electron has negative charge, the force is <em>opposite</em> to $\vec{E}_{ind}$. If $\vec{E}_{ind}$ is clockwise (say in $+\hat{\phi}$ direction at point $P$), the electron is pushed in $-\hat{\phi}$ — i.e., <em>counter-clockwise</em>.
+      </p>
+      <p>
+        Initial acceleration (electron at rest at $t = 0^+$):
+      </p>
+      <div class="eq-block">
+        $$a = \frac{eE_{ind}}{m_e} = \frac{e\mu_0 n\beta R^2}{2m_e r}$$
+      </div>
+      <p>
+        Direction: tangential, counter-clockwise (for $B$ increasing into page). The electron begins to move tangentially around the solenoid axis.
+      </p>
+    </div>
+
+    <div class="step result-step">
+      <div class="step-label green">Step 4 — Why magnetic force is initially zero, and what happens later</div>
+      <p>
+        At $t = 0^+$, the electron is at rest, so $\vec{v} = 0$. The magnetic force $\vec{F}_{mag} = q\vec{v}\times\vec{B} = 0$ trivially, because $\vec{v} = 0$.
+      </p>
+      <p>
+        But there is a second reason: the solenoid's $\vec{B}$ is <em>zero at the electron's location</em> ($r > R$). So even after the electron starts moving with some velocity $v$, the magnetic force $q\vec{v}\times\vec{B}_{solenoid} = 0$ because $\vec{B}_{solenoid} = 0$ there. The electron is entirely outside the solenoid.
+      </p>
+      <p>
+        However, once the electron acquires velocity (tangential), its own motion in the induced $\vec{E}$ field is a more complex problem. If confined to the radius $r$ (e.g., on a circular track), it simply accelerates tangentially under constant electric force. If free in space, it will also drift radially. The full trajectory requires solving coupled equations of motion.
+      </p>
+      <div class="box note">
+        <div class="box-title">Historical Note — Betatron Acceleration</div>
+        This is exactly how a <em>betatron</em> works — a particle accelerator that accelerates electrons in a circular orbit using the induced electric field of a time-varying magnetic field confined to a central region. The electrons orbit in a field-free region (like our problem) and are continuously accelerated by the induced $\vec{E}$. The betatron was invented in 1940 and uses precisely this principle.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PROBLEM A4 -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="problem-card" id="A4">
+  <div class="problem-header">
+    <div class="problem-num-col">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">A4</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">JEE Advanced Archetype · Combined Motional + Transformer EMF</div>
+      <h3>Sliding rod in a time-varying, uniform field — two sources of EMF acting simultaneously</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A pair of smooth, resistanceless conducting rails of width $L$ is placed in the $xy$-plane. One end is open; the other end is connected by a fixed resistor of resistance $R$. A conducting rod of resistance $r$ (and mass $m$) lies across the rails at $t = 0$ at position $x = x_0$ from the resistor, and is pushed with a constant velocity $v$ (maintained by an external agent) in the $+x$ direction.
+      <br><br>
+      The magnetic field is uniform but time-varying: $\vec{B}(t) = (B_0 + kt)\,\hat{z}$ (perpendicular to the plane of the rails, increasing uniformly with rate $k > 0$).
+      <br><br>
+      (a) Write separate expressions for the motional EMF and the transformer EMF. (b) Find the total EMF, current, and show how both contributions increase with time. (c) Find the power delivered by the external agent.
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill key-pill">Two origins of EMF in one problem</span>
+      <span class="concept-pill key-pill">Faraday's law is the master formula</span>
+      <span class="concept-pill">Both contributions are physically distinct but measurably combined</span>
+      <span class="concept-pill">Power bookkeeping: mechanical + electrical</span>
+    </div>
+
+    <div class="solution-header">Detailed Solution</div>
+
+    <div class="step">
+      <div class="step-label">Step 1 — Setting up the geometry</div>
+      <p>
+        At time $t$, the rod is at position $x(t) = x_0 + vt$. The circuit is a rectangle of area $A(t) = L\cdot x(t) = L(x_0 + vt)$. The magnetic field is $B(t) = B_0 + kt$.
+      </p>
+      <p>
+        The total flux through the circuit is $\Phi(t) = B(t)\cdot A(t) = (B_0 + kt)\cdot L(x_0 + vt)$.
+      </p>
+    </div>
+
+    <div class="step highlight-step">
+      <div class="step-label blue">Step 2 — Using the product rule to separate the two EMFs</div>
+      <p>
+        Apply Faraday's law:
+      </p>
+      <div class="eq-block">
+        $$\mathcal{E}_{total} = -\frac{d\Phi}{dt} = -\frac{d}{dt}\!\left[(B_0+kt)\cdot L(x_0+vt)\right]$$
+      </div>
+      <p>
+        Expand using the product rule: $\frac{d}{dt}[B(t)\cdot A(t)] = \dot{B}A + B\dot{A}$.
+      </p>
+      <div class="eq-block">
+        $$\frac{d\Phi}{dt} = \underbrace{k\cdot L(x_0+vt)}_{\text{from }\partial B/\partial t} + \underbrace{(B_0+kt)\cdot Lv}_{\text{from moving rod}}$$
+      </div>
+      <p>
+        So the total EMF (magnitudes) has two parts:
+      </p>
+      <div class="eq-block">
+        $$\underbrace{\mathcal{E}_{tr} = k\cdot L\cdot x(t)}_{\text{Transformer EMF} \\ \text{(time-varying B, fixed area)}} \qquad + \qquad \underbrace{\mathcal{E}_{mot} = B(t)\cdot L\cdot v}_{\text{Motional EMF} \\ \text{(moving rod, current B)}}$$
+      </div>
+      <p>
+        Both EMFs act in the <em>same sense</em> in the circuit (both try to drive current in the same direction, since both arise from an increasing flux). They add:
+      </p>
+      <div class="eq-block">
+        $$\mathcal{E}_{total}(t) = kL(x_0 + vt) + (B_0 + kt)Lv = L\!\left[kx_0 + vB_0 + 2kvt\right]$$
+        <span class="eq-tag">*(combined)</span>
+      </div>
+      <p>
+        The EMF increases <em>linearly</em> with time, at rate $2kLv$. This comes from two simultaneous effects: as time goes on, the area is larger (rod moved further) so the transformer term grows; and the field is larger (B grew), so the motional term grows.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-label">Step 3 — Current and forces</div>
+      <p>
+        Circuit resistance: rod ($r$) in series with resistor ($R$). Total = $R + r$.
+      </p>
+      <div class="eq-block">
+        $$I(t) = \frac{\mathcal{E}_{total}}{R+r} = \frac{L\left[kx_0 + vB_0 + 2kvt\right]}{R+r}$$
+      </div>
+      <p>
+        The braking force on the rod (due to $\vec{B}$ acting on current-carrying rod):
+      </p>
+      <div class="eq-block">
+        $$F_{brake}(t) = B(t)\cdot I(t)\cdot L = (B_0+kt)\cdot\frac{L\left[kx_0+vB_0+2kvt\right]}{R+r}\cdot L$$
+      </div>
+      <p>
+        To maintain constant velocity $v$, the external agent must supply $F_{ext} = F_{brake}(t)$ (increasing with time).
+      </p>
+    </div>
+
+    <div class="step result-step">
+      <div class="step-label green">Step 4 — Power analysis</div>
+      <p>
+        Electrical power delivered to circuit: $P_{elec}(t) = \mathcal{E}_{total}\cdot I(t) = \mathcal{E}^2/(R+r)$.
+      </p>
+      <p>
+        Mechanical power by external agent (to overcome braking force): $P_{mech}(t) = F_{ext}\cdot v = F_{brake}\cdot v = B(t)I(t)L\cdot v = I(t)\cdot\mathcal{E}_{mot}(t)$.
+      </p>
+      <p>
+        Note $P_{mech} \neq P_{elec}$ — the motional EMF source (external agent) only accounts for part of the electrical power. The transformer EMF also contributes power, but <em>that power comes from whatever external source is changing $B(t)$</em> (e.g., an external solenoid). The total power budget correctly accounts for both sources.
+      </p>
+    </div>
+
+    <div class="box warning">
+      <div class="box-title">The Conceptual Separation</div>
+      <p>
+        The transformer EMF $\mathcal{E}_{tr} = kLx$ requires the fixed region of area $Lx$ to be in a time-varying $B$ field — this is powered by the source changing $B$. The motional EMF $\mathcal{E}_{mot} = BLv$ requires a moving conductor in the current $B$ field — this is powered by the external agent moving the rod. They are distinct physical mechanisms even though they're indistinguishable in the circuit (both appear as EMF sources in series).
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PROBLEM A5 -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="problem-card" id="A5">
+  <div class="problem-header">
+    <div class="problem-num-col">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">A5</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">JEE Advanced Archetype · LR Circuit, Two-Phase Switching</div>
+      <h3>Multi-switch LR circuit: current growth, sudden switching, and energy dissipation</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      Consider the circuit below. Battery EMF $\varepsilon$, switch $S_1$, and resistor $R_1$ are connected in series with an ideal inductor of inductance $L$ and a second resistor $R_2$ (both $R_2$ and $L$ are in the same branch). Switch $S_2$ is connected directly across the battery and $R_1$ only (i.e., when $S_2$ closes, it short-circuits the battery + $R_1$ and leaves only the $L$–$R_2$ loop).
+
+      <br><br>
+      <strong>Phase 1</strong>: At $t = 0$, $S_1$ is closed ($S_2$ remains open). Find $I(t)$.
+      <br>
+      <strong>Phase 2</strong>: At $t = T$, $S_1$ is opened and simultaneously $S_2$ is closed. Find $I(t)$ for $t > T$.
+      <br><br>
+      Also find: (a) the total charge through $R_2$ from $t = T$ to $t \to \infty$, and (b) the heat dissipated in $R_2$ during Phase 2, assuming $R_2 \neq R_1$.
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill key-pill">Inductor current continuity at $t = T$</span>
+      <span class="concept-pill key-pill">Two-phase transient analysis</span>
+      <span class="concept-pill">Charge = $\Delta\Phi / R$ (elegant shortcut)</span>
+      <span class="concept-pill">Energy split between resistors</span>
+    </div>
+
+    <div class="solution-header">Detailed Solution</div>
+
+    <div class="step">
+      <div class="step-label">Step 1 — Phase 1 (0 ≤ t ≤ T): Growth of current</div>
+      <p>
+        With $S_1$ closed and $S_2$ open, the circuit is $\varepsilon$ in series with $R_1 + R_2$ in series with $L$. KVL:
+      </p>
+      <div class="eq-block">
+        $$\varepsilon = (R_1 + R_2)I + L\frac{dI}{dt}$$
+      </div>
+      <p>
+        This is a standard first-order linear ODE. Let $R_{tot} = R_1 + R_2$ and $\tau_1 = L/R_{tot}$. Solution with $I(0) = 0$:
+      </p>
+      <div class="eq-block">
+        $$I(t) = \frac{\varepsilon}{R_1+R_2}\left(1 - e^{-t/\tau_1}\right), \quad 0 \le t \le T$$
+      </div>
+      <p>
+        At $t = T$: $I_0 \equiv I(T) = \dfrac{\varepsilon}{R_1+R_2}\!\left(1 - e^{-T(R_1+R_2)/L}\right)$.
+      </p>
+    </div>
+
+    <div class="step trap-step">
+      <div class="step-label red">Step 2 — The critical moment: what happens at t = T?</div>
+      <p>
+        At $t = T$, $S_1$ opens (disconnecting battery and $R_1$) and $S_2$ closes (connecting $R_2$ directly across $L$, forming a closed $L$–$R_2$ loop).
+      </p>
+      <p>
+        <strong>Key principle:</strong> The current through an inductor <em>cannot change instantaneously</em>. Therefore, $I(T^+) = I(T^-) = I_0$. Even though the circuit has been reconfigured, the inductor forces the current to maintain its value at the instant of switching.
+      </p>
+      <p>
+        What happens physically: the inductor has stored energy $\frac{1}{2}LI_0^2$. When $S_1$ opens, this energy can no longer go to $R_1$ (that branch is severed). The inductor now drives all its current through $R_2$ via $S_2$.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-label">Step 3 — Phase 2 (t > T): Current decay</div>
+      <p>
+        For $t > T$, the only circuit is $L$ and $R_2$ in a closed loop. No battery. KVL:
+      </p>
+      <div class="eq-block">
+        $$L\frac{dI}{dt} + R_2 I = 0 \implies I(t) = I_0\,e^{-(t-T)R_2/L}, \quad t > T$$
+      </div>
+      <p>
+        Time constant for decay: $\tau_2 = L/R_2$. Note $\tau_2 \neq \tau_1$ (since now only $R_2$ is in the loop, not $R_1 + R_2$).
+      </p>
+    </div>
+
+    <div class="step highlight-step">
+      <div class="step-label blue">Step 4 — Total charge through R₂ during Phase 2</div>
+      <p>
+        Direct calculation: $q = \int_T^{\infty} I(t)\,dt = \int_T^{\infty} I_0 e^{-(t-T)R_2/L}\,dt = I_0\cdot\dfrac{L}{R_2}$.
+      </p>
+      <p>
+        <strong>Elegant alternative:</strong> Recall that for any inductor, the flux linkage is $\lambda = LI$. At $t=T$: $\lambda = LI_0$. At $t\to\infty$: $\lambda = 0$. The charge through a resistor $\mathcal{R}$ in a flux-changing circuit is:
+      </p>
+      <div class="eq-block">
+        $$q = \frac{\Delta\lambda}{\mathcal{R}} = \frac{L(I_0 - 0)}{R_2} = \frac{LI_0}{R_2}$$
+      </div>
+      <p>
+        This formula $q = \Delta\lambda / R$ is very powerful and directly follows from $I = \mathcal{E}/R = -(1/R)\,d\lambda/dt$, integrating over time.
+      </p>
+    </div>
+
+    <div class="step result-step">
+      <div class="step-label green">Step 5 — Heat dissipated in R₂ during Phase 2</div>
+      <p>
+        The total energy available at $t = T$ is the stored energy in the inductor: $U_0 = \frac{1}{2}LI_0^2$. In Phase 2, the only resistor in the circuit is $R_2$, so <em>all</em> this energy is dissipated in $R_2$:
+      </p>
+      <div class="eq-block">
+        $$Q_{R_2} = \frac{1}{2}LI_0^2 = \frac{1}{2}L\left[\frac{\varepsilon}{R_1+R_2}\left(1-e^{-T(R_1+R_2)/L}\right)\right]^2$$
+      </div>
+      <p>
+        This would be different if $R_2$ were replaced by two resistors: the energy would split proportionally.
+      </p>
+    </div>
+
+    <div class="box warning">
+      <div class="box-title">What if S₁ were simply opened without S₂ closing?</div>
+      <p>
+        If $S_1$ opens and no alternative path is provided, the inductor still tries to maintain current $I_0$. With no path, $dI/dt \to -\infty$ instantaneously, which in reality produces a very large back-EMF ("inductive kick" or voltage spike) — potentially thousands of volts, enough to arc across the switch gap. This is why you must never suddenly break the current in an inductive circuit without providing a "freewheeling diode" or snubber as a discharge path. The $S_2$ in our problem serves exactly this role.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PART B DIVIDER -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-tag">Part B</div>
+  <h2>Beyond JEE Level — Conceptual Extensions</h2>
+  <p>These problems draw on the same EMI principles but push the physical reasoning further, requiring either more sophisticated setups, deeper geometric insight, or results that are genuinely surprising.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PROBLEM B1 -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="problem-card" id="B1">
+  <div class="problem-header">
+    <div class="problem-num-col beyond-col">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">B1</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Beyond JEE · Extended Concept · Classical Electrodynamics</div>
+      <h3>The Faraday Disc: a rotating conducting disc as a homopolar DC generator</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A solid conducting disc of radius $R$ and negligible thickness rotates with constant angular velocity $\omega$ about its axis (perpendicular to the disc). A uniform magnetic field $\vec{B} = B\hat{z}$ is parallel to the axis. Brushes make electrical contact at the centre (axis) and at the rim.
+      <br><br>
+      (a) Using the Lorentz force approach, find the EMF between the centre and the rim. (b) Show that the disc is equivalent to a battery with EMF $\frac{1}{2}B\omega R^2$, and that all radial paths give the same EMF. (c) If the total resistance of the circuit (disc + external load) is $\rho$, find the current, and find the braking torque required to maintain constant $\omega$.
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill key-pill">Integration over a 2D conductor</span>
+      <span class="concept-pill key-pill">Parallel paths have the same EMF</span>
+      <span class="concept-pill key-pill">Braking torque from energy conservation</span>
+      <span class="concept-pill">First-ever DC generator (Faraday, 1831)</span>
+    </div>
+
+    <div class="diagram">
+      <svg width="360" height="240" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="240" fill="#faf7f2"/>
+        <defs>
+          <marker id="awB1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0,7 2.5,0 5" fill="#2d6e3a"/>
+          </marker>
+          <marker id="awV" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0,7 2.5,0 5" fill="#8b2f00"/>
+          </marker>
+          <marker id="awF" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0,7 2.5,0 5" fill="#1a4a7a"/>
+          </marker>
+        </defs>
+
+        <!-- Disc -->
+        <circle cx="180" cy="120" r="90" fill="#e8f0ff" stroke="#1a4a7a" stroke-width="2"/>
+        <!-- Rotation arrow -->
+        <path d="M 180 40 A 80 80 0 0 1 245 80" fill="none" stroke="#555" stroke-width="2" marker-end="url(#awB1)"/>
+        <text x="230" y="55" font-size="13" fill="#555" font-family="serif" font-style="italic">ω</text>
+
+        <!-- B field arrow (upward, out of disc) -->
+        <line x1="180" y1="120" x2="180" y2="60" stroke="#2d6e3a" stroke-width="2.5" marker-end="url(#awB1)"/>
+        <text x="185" y="75" font-size="13" fill="#2d6e3a" font-family="serif" font-style="italic">B</text>
+
+        <!-- Radial element at some angle -->
+        <line x1="180" y1="120" x2="250" y2="90" stroke="#8b2f00" stroke-width="2" stroke-dasharray="4,2"/>
+        <!-- element dr -->
+        <circle cx="218" cy="106" r="3" fill="#8b2f00"/>
+        <text x="224" y="102" font-size="11" fill="#8b2f00" font-family="serif" font-style="italic">dr</text>
+        <!-- velocity arrow on element (perpendicular to radius) -->
+        <line x1="218" y1="106" x2="206" y2="86" stroke="#8b2f00" stroke-width="1.5" marker-end="url(#awV)"/>
+        <text x="194" y="82" font-size="12" fill="#8b2f00" font-family="serif">v=ωr</text>
+        <!-- Lorentz force arrow (radially outward) -->
+        <line x1="218" y1="106" x2="234" y2="99" stroke="#1a4a7a" stroke-width="1.5" marker-end="url(#awF)"/>
+        <text x="236" y="97" font-size="12" fill="#1a4a7a" font-family="serif">v×B</text>
+
+        <!-- r label -->
+        <text x="192" y="116" font-size="13" fill="#8b2f00" font-family="serif" font-style="italic">r</text>
+
+        <!-- Centre dot -->
+        <circle cx="180" cy="120" r="5" fill="#1a4a7a"/>
+        <text x="153" y="138" font-size="11" fill="#1a4a7a" font-family="'JetBrains Mono', monospace">centre (−)</text>
+
+        <!-- Rim label -->
+        <text x="255" y="185" font-size="11" fill="#1a4a7a" font-family="'JetBrains Mono', monospace">rim (+)</text>
+
+        <!-- Brush at rim -->
+        <circle cx="268" cy="120" r="4" fill="#8b2f00"/>
+        <text x="274" y="124" font-size="12" fill="#8b2f00" font-family="serif">brush</text>
+      </svg>
+      <p class="diagram-caption">Fig. B1 — The Faraday disc. At radius $r$, a radial element moves with $v = \omega r$. The Lorentz force $\vec{v}\times\vec{B}$ is directed radially outward, pushing positive charges toward the rim.</p>
+    </div>
+
+    <div class="solution-header">Detailed Solution</div>
+
+    <div class="step">
+      <div class="step-label">Step 1 — Lorentz force on a radial element</div>
+      <p>
+        Consider a small element of the disc at radius $r$, at some angular position. It moves with velocity $\vec{v} = \omega r\,\hat{\phi}$ (tangential). The magnetic field is $\vec{B} = B\,\hat{z}$.
+      </p>
+      <p>
+        Lorentz force per unit charge: using cylindrical unit vector identity $\hat{\phi}\times\hat{z} = \hat{r}$:
+      </p>
+      <div class="eq-block">
+        $$\vec{v}\times\vec{B} = (\omega r\,\hat{\phi})\times(B\,\hat{z}) = \omega r B\,(\hat{\phi}\times\hat{z}) = \omega r B\,\hat{r}$$
+      </div>
+      <p>
+        This force is <strong>radially outward</strong>. Positive charges in the disc are driven toward the rim; the rim becomes the positive terminal, the centre the negative terminal.
+      </p>
+    </div>
+
+    <div class="step highlight-step">
+      <div class="step-label blue">Step 2 — EMF by integrating along a radial path</div>
+      <p>
+        The EMF along a radial path from centre to rim is:
+      </p>
+      <div class="eq-block">
+        $$\mathcal{E} = \int_0^R (\vec{v}\times\vec{B})\cdot d\vec{r} = \int_0^R \omega r B\,dr = B\omega\cdot\frac{r^2}{2}\bigg|_0^R = \frac{1}{2}B\omega R^2$$
+      </div>
+      <p>
+        This is identical to the rotating rod formula. And it should be — the disc is composed of infinitely many radial "rods" all generating the same EMF.
+      </p>
+    </div>
+
+    <div class="step trap-step">
+      <div class="step-label red">Step 3 — Why all radial paths give the same EMF (a subtle point)</div>
+      <p>
+        One might wonder: could a non-radial path give a different EMF? Let's check an arbitrary path from centre to rim.
+      </p>
+      <p>
+        For any path from centre to rim, the contribution is $\int (\vec{v}\times\vec{B})\cdot d\vec{l} = \int \omega r B\,dr$ (since $\vec{v}\times\vec{B}$ is purely radial, only the radial component $dr$ of $d\vec{l}$ contributes). For any path that goes from $r=0$ to $r=R$, regardless of angular wandering, the radial projection of $d\vec{l}$ integrates to $R$. So the integral is always $\frac{1}{2}B\omega R^2$.
+      </p>
+      <p>
+        This means the motional "force field" $\vec{v}\times\vec{B} = \omega rB\,\hat{r}$ is conservative (path-independent)! This is not always true for $\vec{v}\times\vec{B}$ in general, but here the special geometry makes it so.
+      </p>
+    </div>
+
+    <div class="step result-step">
+      <div class="step-label green">Step 4 — Current and braking torque</div>
+      <p>
+        With total circuit resistance $\rho$ (disc resistance + external load combined):
+      </p>
+      <div class="eq-block">
+        $$I = \frac{\mathcal{E}}{\rho} = \frac{B\omega R^2}{2\rho}$$
+      </div>
+      <p>
+        <strong>Braking torque from energy conservation:</strong> The electrical power delivered to the circuit is $P_{elec} = \mathcal{E}\cdot I$. This must equal the mechanical power input by the external torque maintaining $\omega$: $P_{mech} = \tau_{brake}\cdot\omega$.
+      </p>
+      <div class="eq-block">
+        $$\tau_{brake} = \frac{P_{elec}}{\omega} = \frac{\mathcal{E}\cdot I}{\omega} = \frac{\frac{1}{2}B\omega R^2\cdot\frac{B\omega R^2}{2\rho}}{\omega} = \frac{B^2\omega R^4}{4\rho}$$
+      </div>
+      <p>
+        Verify directly: each radial element $dr$ at radius $r$ carries current $dI$ and experiences a tangential braking force $dF = B\,dI$, giving torque $d\tau = r\cdot B\,dI$. Integrating over the whole disc and using the radial current distribution gives the same result. ✓
+      </p>
+    </div>
+
+    <div class="box proof">
+      <div class="box-title">Historical Significance</div>
+      <p>
+        Faraday invented this device in 1831, the same year he discovered electromagnetic induction. It is the world's first electric generator, and it produces <em>pure DC</em> with no commutator (unlike conventional DC generators which use split-ring commutators). For this reason it is called a "homopolar generator." Modern versions are used in high-current, low-voltage applications like railguns. The EMF $\frac{1}{2}B\omega R^2$ can be derived from the flux method too, but the Lorentz force method is more illuminating.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PROBLEM B2 -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="problem-card" id="B2">
+  <div class="problem-header">
+    <div class="problem-num-col beyond-col">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">B2</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Beyond JEE · Coupled Dynamics · Electromagnetic Analogue of Collision</div>
+      <h3>Two identical conducting rods on rails — an electromagnetic perfectly inelastic collision</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      Two identical conducting rods, each of mass $m$ and resistance $R$, lie across two smooth parallel conducting rails (zero resistance) of separation $L$, in a region of uniform magnetic field $\vec{B}$ perpendicular to the plane of the rails. At $t = 0$, rod 1 is given velocity $v_0$ directed toward rod 2, which is at rest.
+      <br><br>
+      Find: (a) velocities $v_1(t)$ and $v_2(t)$, (b) the final common velocity, (c) the total heat generated, and (d) explain the deep analogy between this system and a perfectly inelastic mechanical collision.
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill key-pill">Coupled ODEs via circuit equation</span>
+      <span class="concept-pill key-pill">Electromagnetic momentum conservation</span>
+      <span class="concept-pill key-pill">Analogue of perfectly inelastic collision</span>
+      <span class="concept-pill">Decoupling using sum and difference variables</span>
+    </div>
+
+    <div class="solution-header">Detailed Solution</div>
+
+    <div class="step">
+      <div class="step-label">Step 1 — Setting up the circuit and equations of motion</div>
+      <p>
+        At any instant, the two rods form the "top" and "bottom" of a rectangular circuit. The EMF in the circuit comes from both rods moving:
+      </p>
+      <div class="eq-block">
+        $$\mathcal{E}_{circuit} = BLv_1 - BLv_2 = BL(v_1 - v_2)$$
+        <span class="eq-tag">(relative velocity)</span>
+      </div>
+      <p>
+        (The signs are such that if rod 1 moves right and rod 2 also moves right, their contributions partially cancel. The net EMF is due to their relative motion — the rate of change of the area between them.) The two rods are in series in the circuit, so total resistance $= 2R$.
+      </p>
+      <div class="eq-block">
+        $$I = \frac{BL(v_1 - v_2)}{2R}$$
+      </div>
+      <p>
+        The magnetic braking force on rod 1 is $F_1 = -BIL$ (backward), and on rod 2 is $F_2 = +BIL$ (forward). Newton's second law for each:
+      </p>
+      <div class="eq-block">
+        $$m\frac{dv_1}{dt} = -\frac{B^2L^2}{2R}(v_1 - v_2) \qquad m\frac{dv_2}{dt} = +\frac{B^2L^2}{2R}(v_1 - v_2)$$
+      </div>
+    </div>
+
+    <div class="step highlight-step">
+      <div class="step-label blue">Step 2 — Decoupling the ODEs: sum and difference variables</div>
+      <p>
+        Add the two equations:
+      </p>
+      <div class="eq-block">
+        $$m\frac{d}{dt}(v_1 + v_2) = 0 \implies v_1(t) + v_2(t) = v_0 \quad (\text{constant})$$
+      </div>
+      <p>
+        This is <strong>momentum conservation</strong>! The total momentum of the two rods is conserved because the electromagnetic forces between them are internal to the two-rod system (Newton's third law pair). No external horizontal force acts.
+      </p>
+      <p>
+        Now subtract the equations. Let $u(t) = v_1(t) - v_2(t)$:
+      </p>
+      <div class="eq-block">
+        $$m\frac{du}{dt} = -\frac{B^2L^2}{R}\,u \implies u(t) = v_0\,e^{-t/\tau}, \quad \tau = \frac{mR}{B^2L^2}$$
+      </div>
+      <p>
+        Now solve for individual velocities using $v_1 + v_2 = v_0$ and $v_1 - v_2 = v_0 e^{-t/\tau}$:
+      </p>
+      <div class="eq-block">
+        $$\boxed{v_1(t) = \frac{v_0}{2}\!\left(1 + e^{-t/\tau}\right), \qquad v_2(t) = \frac{v_0}{2}\!\left(1 - e^{-t/\tau}\right)}$$
+      </div>
+    </div>
+
+    <div class="step result-step">
+      <div class="step-label green">Step 3 — Final state and the collision analogy</div>
+      <p>
+        As $t \to \infty$: $v_1 \to v_0/2$, $v_2 \to v_0/2$. Both rods reach the same velocity.
+      </p>
+      <p>
+        Heat generated:
+      </p>
+      <div class="eq-block">
+        $$Q = \Delta KE = \frac{1}{2}mv_0^2 - 2\cdot\frac{1}{2}m\!\left(\frac{v_0}{2}\right)^2 = \frac{1}{2}mv_0^2 - \frac{1}{4}mv_0^2 = \boxed{\frac{1}{4}mv_0^2}$$
+      </div>
+    </div>
+
+    <div class="step trap-step">
+      <div class="step-label red">Step 4 — The Deep Analogy: Perfectly Inelastic Collision</div>
+      <p>
+        Compare this electromagnetic system with a perfectly inelastic collision between two equal masses, where mass 1 has velocity $v_0$ and mass 2 is at rest, and they stick together:
+      </p>
+      <ul>
+        <li>Momentum conservation: $mv_0 = 2mv_f \implies v_f = v_0/2$. ✓ (Both systems)</li>
+        <li>Energy loss: $\Delta KE = \frac{1}{4}mv_0^2$. ✓ (Both systems)</li>
+        <li>Final state: both particles/rods move with the same velocity $v_0/2$.</li>
+      </ul>
+      <p>
+        The electromagnetic system is the exact analogue: the "coupling" through the magnetic field plays the role of the "sticking force." The energy $\frac{1}{4}mv_0^2$ is dissipated as heat in the resistors, playing the role of energy stored in deformation in a mechanical collision.
+      </p>
+      <p>
+        The key difference: in the mechanical collision, the process is instantaneous ($e = 0$ collision). In the electromagnetic case, the rods asymptotically approach the same velocity — they never exactly "collide." The time constant $\tau = mR/(B^2L^2)$ governs how quickly they equilibrate.
+      </p>
+    </div>
+
+    <div class="box key">
+      <div class="box-title">Generalisation</div>
+      <p>If the two rods have different masses $m_1$ and $m_2$, the final common velocity is $v_f = m_1 v_0/(m_1+m_2)$ (from momentum conservation), exactly as in a mechanical perfectly inelastic collision. The heat generated is $\frac{1}{2}\mu v_0^2$ where $\mu = m_1m_2/(m_1+m_2)$ is the reduced mass. The electromagnetic system is a perfect mechanical collision simulator.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PROBLEM B3 -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="problem-card" id="B3">
+  <div class="problem-header">
+    <div class="problem-num-col beyond-col">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">B3</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Beyond JEE · Three-Phase Analysis · Force Profile</div>
+      <h3>Square loop crossing a finite magnetic field slab — complete three-phase force and energy analysis</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A square conducting loop of side $a$, mass $M$, and resistance $R$ is pulled with <em>constant</em> velocity $v$ (maintained by an external agent) perpendicular to the boundary of a region of uniform field $\vec{B}$ (perpendicular to the loop plane) of finite width $d$ ($d > a$). 
+      <br><br>
+      Find, for all three phases (entry, fully inside, exit): (a) the induced EMF, (b) the current and its direction, (c) the external force required, (d) the power dissipated. Sketch qualitative graphs of force and current as functions of position $x$ (displacement of leading edge into field region).
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill key-pill">Partial overlap flux calculation</span>
+      <span class="concept-pill key-pill">Phase-by-phase Lenz analysis</span>
+      <span class="concept-pill">Constant velocity ↔ F_ext = F_brake</span>
+      <span class="concept-pill">Energy audit: all work → heat</span>
+      <span class="concept-pill">Graph interpretation</span>
+    </div>
+
+    <div class="diagram">
+      <svg width="440" height="200" viewBox="0 0 440 200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="440" height="200" fill="#faf7f2"/>
+        <defs>
+          <marker id="awdx" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0,7 2.5,0 5" fill="#2d6e3a"/>
+          </marker>
+        </defs>
+
+        <!-- Field region (shaded) -->
+        <rect x="150" y="20" width="160" height="160" fill="#dde8ff" fill-opacity="0.6"/>
+        <line x1="150" y1="20" x2="150" y2="180" stroke="#1a4a7a" stroke-width="2" stroke-dasharray="6,3"/>
+        <line x1="310" y1="20" x2="310" y2="180" stroke="#1a4a7a" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="215" y="45" font-size="13" fill="#1a4a7a" font-family="serif" font-style="italic">B (into page)</text>
+        <text x="158" y="195" font-size="11" fill="#1a4a7a" font-family="'JetBrains Mono', monospace">entry</text>
+        <text x="296" y="195" font-size="11" fill="#1a4a7a" font-family="'JetBrains Mono', monospace">exit</text>
+        <!-- B symbols -->
+        <text x="175" y="90" font-size="18" fill="#1a4a7a">⊗</text>
+        <text x="210" y="90" font-size="18" fill="#1a4a7a">⊗</text>
+        <text x="245" y="90" font-size="18" fill="#1a4a7a">⊗</text>
+        <text x="175" y="130" font-size="18" fill="#1a4a7a">⊗</text>
+        <text x="210" y="130" font-size="18" fill="#1a4a7a">⊗</text>
+        <text x="245" y="130" font-size="18" fill="#1a4a7a">⊗</text>
+
+        <!-- Phase 1: entry - loop partially inside -->
+        <!-- Loop (entering) -->
+        <rect x="80" y="70" width="80" height="80" fill="none" stroke="#8b2f00" stroke-width="2.5"/>
+        <text x="83" y="66" font-size="11" fill="#8b2f00" font-family="'JetBrains Mono', monospace">Entry (Phase 1)</text>
+        <!-- leading edge inside field, trailing outside -->
+        <line x1="150" y1="70" x2="160" y2="70" stroke="#8b2f00" stroke-width="1" stroke-dasharray="2,2"/>
+
+        <!-- velocity arrow -->
+        <line x1="170" y1="110" x2="210" y2="110" stroke="#2d6e3a" stroke-width="2" marker-end="url(#awdx)"/>
+        <text x="213" y="107" font-size="12" fill="#2d6e3a" font-family="serif" font-style="italic">v</text>
+
+        <!-- Phase 3: exit -->
+        <rect x="290" y="70" width="80" height="80" fill="none" stroke="#8b2f00" stroke-width="2.5"/>
+        <text x="290" y="66" font-size="11" fill="#8b2f00" font-family="'JetBrains Mono', monospace">Exit (Phase 3)</text>
+
+        <!-- Width label -->
+        <line x1="150" y1="185" x2="310" y2="185" stroke="#555" stroke-width="1"/>
+        <line x1="150" y1="181" x2="150" y2="188" stroke="#555" stroke-width="1"/>
+        <line x1="310" y1="181" x2="310" y2="188" stroke="#555" stroke-width="1"/>
+        <text x="218" y="198" font-size="12" fill="#555" font-family="serif" font-style="italic">d</text>
+
+        <!-- Side label a -->
+        <line x1="75" y1="70" x2="75" y2="150" stroke="#555" stroke-width="1"/>
+        <line x1="71" y1="70" x2="79" y2="70" stroke="#555" stroke-width="1"/>
+        <line x1="71" y1="150" x2="79" y2="150" stroke="#555" stroke-width="1"/>
+        <text x="55" y="115" font-size="13" fill="#555" font-family="serif" font-style="italic">a</text>
+      </svg>
+      <p class="diagram-caption">Fig. B3 — Loop during entry (Phase 1, left) and exit (Phase 3, right). Phase 2 is when the loop is fully inside the field, with no EMF.</p>
+    </div>
+
+    <div class="solution-header">Detailed Solution</div>
+
+    <div class="step">
+      <div class="step-label">Phase 1 — Entry: leading edge inside, trailing edge outside (0 ≤ x ≤ a)</div>
+      <p>
+        Let $x$ = distance the leading edge has entered the field. Flux enclosed by loop: $\Phi = B\cdot a\cdot x$ (only the strip of width $x$ is in the field).
+      </p>
+      <div class="eq-block">
+        $$\mathcal{E} = -\frac{d\Phi}{dt} = -Ba\frac{dx}{dt} = -Bav$$
+        \quad |\mathcal{E}| = Bav
+      </div>
+      <p>
+        <strong>Direction</strong>: Flux into page is increasing → induced current opposes increase → creates flux out of page → <strong>counterclockwise</strong> (CCW) in the loop.
+      </p>
+      <p>
+        Current: $I = Bav/R$. Braking force on leading edge (the only edge cutting field lines): $F_{brake} = BIa = B^2a^2v/R$.
+      </p>
+      <p>
+        To maintain constant $v$: $F_{ext} = F_{brake} = B^2a^2v/R$ (directed into field region).
+      </p>
+      <p>
+        Power input: $P = F_{ext}\cdot v = B^2a^2v^2/R = \mathcal{E}^2/R = I^2 R$. ✓ All goes to heat.
+      </p>
+    </div>
+
+    <div class="step result-step">
+      <div class="step-label green">Phase 2 — Fully inside (a ≤ x ≤ d): no EMF, no force</div>
+      <p>
+        When the loop is entirely inside the field, $\Phi = Ba^2 = $ constant. So $d\Phi/dt = 0$, $\mathcal{E} = 0$, $I = 0$, $F_{brake} = 0$.
+      </p>
+      <p>
+        <strong>No external force is needed to maintain constant velocity.</strong> The loop coasts through the field region freely. This is a crucial point: the induced effects only occur at the boundaries.
+      </p>
+    </div>
+
+    <div class="step trap-step">
+      <div class="step-label red">Phase 3 — Exit: leading edge outside, trailing edge still inside (d ≤ x ≤ d+a)</div>
+      <p>
+        Now the flux is decreasing: $\Phi = B\cdot a\cdot (d + a - x)$ (only the trailing portion of width $(d+a-x)$ is still in the field).
+      </p>
+      <div class="eq-block">
+        $$\mathcal{E} = -\frac{d\Phi}{dt} = +Bav \quad (\text{same magnitude, opposite sign to entry!})$$
+      </div>
+      <p>
+        <strong>Direction</strong>: Flux into page is now <em>decreasing</em> → induced current tries to maintain it → creates flux into page → <strong>clockwise</strong> (CW) in the loop.
+      </p>
+      <p>
+        The current direction has reversed compared to entry! But $|I| = Bav/R$ (same magnitude). Braking force on trailing edge: $F_{brake} = B^2a^2v/R$ (now directed back into field, opposing exit). External force must be the same magnitude but in the forward (exit) direction.
+      </p>
+    </div>
+
+    <div class="step highlight-step">
+      <div class="step-label blue">Graphs: Force and Current vs. Position</div>
+      <p>
+        The force profile $F_{ext}(x)$ looks like two identical rectangular pulses: one during entry ($0 \le x \le a$, height $B^2a^2v/R$) and one during exit ($d \le x \le d+a$, same height). Zero in between.
+      </p>
+      <p>
+        The current $I(x)$: same shape, but the sign flips between the two pulses (CCW during entry, CW during exit).
+      </p>
+      <p>
+        <strong>Total work done by external agent</strong> = area under force-position graph = $2 \times \frac{B^2a^2v}{R}\times a = \frac{2B^2a^3v}{R}$.
+      </p>
+      <p>
+        <strong>Total heat generated</strong> = same (energy conservation, since KE is constant at constant $v$). ✓
+      </p>
+    </div>
+
+    <div class="box key">
+      <div class="box-title">Extension: What if velocity is NOT maintained constant?</div>
+      <p>
+        If the loop enters the field freely (no external force), it decelerates during entry. In the fully-inside phase, it coasts at its reduced speed. During exit, it decelerates again. The equations of motion during entry and exit are $M\dot{v} = -B^2a^2v/R$ — identical to the single-rod-on-rails problem — giving exponential deceleration. In this free case, the loop might not have enough kinetic energy to fully exit the field if it enters too slowly. This gives rise to fascinating trapping phenomena.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PROBLEM B4 -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="problem-card" id="B4">
+  <div class="problem-header">
+    <div class="problem-num-col beyond-col">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">B4</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Beyond JEE · Deep Concept · Contrast with Solenoid</div>
+      <h3>Toroid with oscillating current — the induced electric field is zero everywhere outside, and why</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A toroid has $N$ turns, inner radius $a$, outer radius $b$, and rectangular cross-section of height $h$. It carries current $I(t) = I_0\cos(\omega t)$.
+      <br><br>
+      (a) State and explain the direction of the magnetic field $\vec{B}$ inside the toroid. (b) Compute the induced electric field using Faraday's law at three locations: (i) $r < a$ (inside the hole), (ii) $a < r < b$ (inside the winding), (iii) $r > b$ (outside). (c) Contrast this with a solenoid and explain the physical origin of the difference. (d) What is the self-inductance of the toroid, and what is the back-EMF seen by the circuit driving the toroid?
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill key-pill">Toroid B is azimuthal, not axial</span>
+      <span class="concept-pill key-pill">Faraday loop flux = B · dA depends on orientation</span>
+      <span class="concept-pill key-pill">E = 0 outside toroid (magnetic shielding)</span>
+      <span class="concept-pill">Contrast: solenoid E extends outside</span>
+      <span class="concept-pill">Engineering implication: toroidal inductors</span>
+    </div>
+
+    <div class="diagram">
+      <svg width="420" height="220" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="420" height="220" fill="#faf7f2"/>
+        <defs>
+          <marker id="awT" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0,7 2.5,0 5" fill="#8b2f00"/>
+          </marker>
+          <marker id="awTb" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0,7 2.5,0 5" fill="#1a4a7a"/>
+          </marker>
+        </defs>
+
+        <!-- Toroid cross-section (top view = ring) -->
+        <!-- outer circle -->
+        <circle cx="210" cy="110" r="95" fill="none" stroke="#8b2f00" stroke-width="2"/>
+        <!-- inner circle (hole) -->
+        <circle cx="210" cy="110" r="50" fill="none" stroke="#8b2f00" stroke-width="2"/>
+        <!-- Toroid winding region shaded -->
+        <path d="M 210 15 A 95 95 0 1 1 209.9 15 Z" fill="#ffe8d0" fill-opacity="0.5"/>
+        <path d="M 210 60 A 50 50 0 1 1 209.9 60 Z" fill="#faf7f2"/>
+
+        <!-- Inner hole label -->
+        <text x="185" y="115" font-size="12" fill="#555" font-family="serif">hole</text>
+        <text x="185" y="130" font-size="11" fill="#555" font-family="serif">r &lt; a</text>
+
+        <!-- Winding region -->
+        <text x="249" y="100" font-size="11" fill="#8b2f00" font-family="serif">winding</text>
+        <text x="254" y="113" font-size="11" fill="#8b2f00" font-family="serif">a &lt; r &lt; b</text>
+
+        <!-- B field direction (azimuthal arrows in winding) -->
+        <path d="M 210 20 A 90 90 0 0 1 290 55" fill="none" stroke="#1a4a7a" stroke-width="2" marker-end="url(#awTb)"/>
+        <text x="290" y="43" font-size="12" fill="#1a4a7a" font-family="serif" font-style="italic">B (azimuthal)</text>
+
+        <!-- Faraday loop 1: inside hole -->
+        <circle cx="210" cy="110" r="30" fill="none" stroke="#2d6e3a" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="195" y="82" font-size="11" fill="#2d6e3a" font-family="'JetBrains Mono', monospace">Faraday</text>
+        <text x="200" y="93" font-size="11" fill="#2d6e3a" font-family="'JetBrains Mono', monospace">loop (r&lt;a)</text>
+
+        <!-- Faraday loop 2: outside -->
+        <circle cx="210" cy="110" r="115" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="325" y="180" font-size="11" fill="#555" font-family="'JetBrains Mono', monospace">Faraday loop (r&gt;b)</text>
+
+        <!-- Normal vector dA (axial, pointing up/out of page) -->
+        <line x1="210" y1="110" x2="210" y2="78" stroke="#2d6e3a" stroke-width="1.5" marker-end="url(#awT)"/>
+        <text x="215" y="75" font-size="11" fill="#2d6e3a" font-family="serif">d<tspan font-style="italic">A</tspan> = ẑ dA</text>
+
+        <!-- axis label -->
+        <circle cx="210" cy="110" r="3" fill="#555"/>
+        <text x="215" y="108" font-size="11" fill="#555" font-family="serif">axis (z)</text>
+      </svg>
+      <p class="diagram-caption">Fig. B4 — Top view of the toroid. The B field circulates azimuthally (around the z-axis) inside the winding. A Faraday loop (flat, coaxial) has its area element $d\vec{A} = \hat{z}\,dA$ — perpendicular to $\vec{B}$, so $\vec{B}\cdot d\vec{A} = 0$ everywhere.</p>
+    </div>
+
+    <div class="solution-header">Detailed Solution</div>
+
+    <div class="step">
+      <div class="step-label">Step 1 — Direction of B inside the toroid</div>
+      <p>
+        Apply Ampere's law to a circular path of radius $r$ coaxial with the toroid (for $a < r < b$). The path encircles all $N$ turns of the winding, each carrying current $I(t)$. Ampere's law gives $B\cdot 2\pi r = \mu_0 NI(t)$:
+      </p>
+      <div class="eq-block">
+        $$\vec{B}_{toroid} = \frac{\mu_0 N I(t)}{2\pi r}\,\hat{\phi} \quad (a < r < b)$$
+      </div>
+      <p>
+        Crucially, $\vec{B}$ points in the $\hat{\phi}$ direction — <strong>azimuthally around the z-axis</strong>. This is fundamentally different from a solenoid, where $\vec{B}$ is axial ($\hat{z}$). For $r < a$ or $r > b$, $\vec{B} = 0$ (no net current enclosed or enclosed currents cancel).
+      </p>
+    </div>
+
+    <div class="step trap-step">
+      <div class="step-label red">Step 2 — The key geometric insight</div>
+      <p>
+        To find the induced electric field, we apply Faraday's law: $\oint_C \vec{E}\cdot d\vec{l} = -\dfrac{d}{dt}\!\iint_S \vec{B}\cdot d\vec{A}$.
+      </p>
+      <p>
+        We want to use a flat circular Faraday loop of radius $r$, coaxial with the toroid (lying in the $xy$-plane, centred on the $z$-axis). Its area element is $d\vec{A} = \hat{z}\,dA$.
+      </p>
+      <p>
+        Now compute the flux: $\iint_S \vec{B}\cdot d\vec{A} = \iint_S \dfrac{\mu_0 NI}{2\pi r'}\hat{\phi}\cdot\hat{z}\,dA$.
+      </p>
+      <p>
+        But $\hat{\phi}\cdot\hat{z} = 0$ everywhere — the azimuthal unit vector is always perpendicular to $\hat{z}$! Therefore:
+      </p>
+      <div class="eq-block">
+        $$\iint_S \vec{B}_{toroid}\cdot d\vec{A} = 0 \quad \text{for any flat coaxial loop, at any radius } r$$
+      </div>
+      <p>
+        Consequently, $\dfrac{d\Phi}{dt} = 0$ for any such loop, and Faraday's law gives $E_{ind}\cdot 2\pi r = 0$, i.e., $\vec{E}_{ind} = 0$ for <em>all</em> three regions.
+      </p>
+    </div>
+
+    <div class="step highlight-step">
+      <div class="step-label blue">Step 3 — The result and its physical meaning</div>
+      <p>
+        <strong>Region (i) $r < a$ (inside the hole):</strong> $\vec{E}_{ind} = 0$. The hole is entirely field-free, and no flux passes through any flat loop there.
+      </p>
+      <p>
+        <strong>Region (ii) $a < r < b$ (inside the winding):</strong> $\vec{E}_{ind} = 0$ for a <em>flat coaxial loop</em> here too, for the same flux argument. However, the E field <em>inside the wires of the winding itself</em> is non-zero — there must be an E field to drive the back-EMF. This is a localised field inside the conductor, not a global induced field.
+      </p>
+      <p>
+        <strong>Region (iii) $r > b$ (outside):</strong> $\vec{E}_{ind} = 0$. Despite the toroid having a time-varying current and time-varying $\vec{B}$ field, <strong>no induced electric field is produced outside the toroid</strong>.
+      </p>
+    </div>
+
+    <div class="step result-step">
+      <div class="step-label green">Step 4 — Contrast with the solenoid</div>
+      <p>
+        In a solenoid, $\vec{B} = B(t)\hat{z}$ (axial). A flat Faraday loop at radius $r > R$ has $\vec{B}\cdot\hat{z}\neq 0$ inside the solenoid, giving non-zero flux through the loop → non-zero $E_{ind}$ outside.
+      </p>
+      <p>
+        The fundamental difference: in a solenoid, $\vec{B}$ is aligned with the normal to the Faraday loop. In a toroid, $\vec{B}$ is perpendicular to the normal of any coaxial flat loop. This geometric orthogonality is what "traps" the electromagnetic effects inside the toroid.
+      </p>
+      <table style="border-collapse: collapse; width: 100%; font-size: 15px; margin: 16px 0;">
+        <tr style="background: var(--aged); border-bottom: 2px solid var(--rule);">
+          <th style="padding: 10px 14px; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;">Property</th>
+          <th style="padding: 10px 14px; text-align: center; color: var(--accent2); font-family: 'JetBrains Mono', monospace; font-size: 12px;">Solenoid</th>
+          <th style="padding: 10px 14px; text-align: center; color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 12px;">Toroid</th>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--rule);">
+          <td style="padding: 9px 14px;">Direction of <strong>B</strong></td>
+          <td style="padding: 9px 14px; text-align: center;">Axial ($\hat{z}$)</td>
+          <td style="padding: 9px 14px; text-align: center;">Azimuthal ($\hat{\phi}$)</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--rule);">
+          <td style="padding: 9px 14px;"><strong>B</strong> outside winding</td>
+          <td style="padding: 9px 14px; text-align: center;">0 (approximately)</td>
+          <td style="padding: 9px 14px; text-align: center;">Exactly 0</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--rule);">
+          <td style="padding: 9px 14px;"><strong>E</strong><sub>ind</sub> outside winding</td>
+          <td style="padding: 9px 14px; text-align: center; color: var(--accent2);">Non-zero (∝ 1/r)</td>
+          <td style="padding: 9px 14px; text-align: center; color: var(--accent3);">Exactly zero</td>
+        </tr>
+        <tr>
+          <td style="padding: 9px 14px;">Flux through coaxial flat loop</td>
+          <td style="padding: 9px 14px; text-align: center;">Non-zero</td>
+          <td style="padding: 9px 14px; text-align: center;">Zero (B ⊥ dA)</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="step">
+      <div class="step-label">Step 5 — Self-inductance and back-EMF of the toroid</div>
+      <p>
+        The flux through <em>one turn</em> of the toroid (through the toroidal cross-section):
+      </p>
+      <div class="eq-block">
+        $$\Phi_{one\,turn} = \int_a^b \frac{\mu_0 NI}{2\pi r}\cdot h\,dr = \frac{\mu_0 NIh}{2\pi}\ln\frac{b}{a}$$
+      </div>
+      <p>
+        Total flux linkage: $\lambda = N\Phi_{one\,turn}$:
+      </p>
+      <div class="eq-block">
+        $$L = \frac{\lambda}{I} = \frac{\mu_0 N^2 h}{2\pi}\ln\frac{b}{a}$$
+      </div>
+      <p>
+        Back-EMF: $\mathcal{E}_L = -L\dfrac{dI}{dt} = L I_0\omega\sin(\omega t) = \dfrac{\mu_0 N^2 h}{2\pi}\ln\dfrac{b}{a}\cdot I_0\omega\sin(\omega t)$.
+      </p>
+      <p>
+        This back-EMF appears across the terminals of the toroid in the driving circuit. It is the voltage the external source must provide to maintain $I = I_0\cos(\omega t)$. The energy stored in the toroid at any instant: $U = \frac{1}{2}LI^2$.
+      </p>
+    </div>
+
+    <div class="box proof">
+      <div class="box-title">Engineering Implication: Toroidal Inductors</div>
+      <p>
+        The fact that a toroid produces no external electromagnetic fields — neither $\vec{B}$ nor $\vec{E}_{ind}$ — makes toroidal inductors extremely attractive in electronic circuits. Unlike solenoid-based inductors, toroids don't interfere with nearby components, don't pick up stray fields, and can be placed close together without mutual coupling. This is why virtually every high-quality audio amplifier, power supply, and precision instrument uses toroidal inductors and transformers. The physics you just learned is directly responsible for this engineering choice.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- CLOSING NOTE -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<hr class="heavy-rule">
+
+<div class="box key" style="margin-bottom: 0;">
+  <div class="box-title">A Reflection on Method</div>
+  <p>
+    Across all nine problems in this set, one meta-lesson emerges: <strong>the answer to every EMI problem lives in $\oint(\vec{E}+\vec{v}\times\vec{B})\cdot d\vec{l} = -d\Phi_B/dt$</strong>. The art is choosing the right loop, the right surface, and the right decomposition. When you find yourself confused — not by the algebra, but by the physics — it almost always means you have not clearly stated: (1) what loop you are applying Faraday's law to, (2) what surface bounds that loop, and (3) which physical mechanism (motional or transformer) is responsible for each part of the EMF. Clarity on those three points dissolves 90% of the confusion in electromagnetism.
+  </p>
+</div>
+
+</div><!-- .page -->
+
+  <script>
+    (function() {
+      var btn = document.createElement('button');
+      btn.id = 'dm-toggle';
+      var saved = localStorage.getItem('theme');
+      if (saved === 'dark') document.body.classList.add('dark');
+      btn.textContent = document.body.classList.contains('dark') ? '☀ Light' : '◑ Dark';
+      btn.onclick = function() {
+        document.body.classList.toggle('dark');
+        var isDark = document.body.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        btn.textContent = isDark ? '☀ Light' : '◑ Dark';
+      };
+      document.body.appendChild(btn);
+    })();
+  </script>
+
+</body>
+</html>

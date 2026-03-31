@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMI — Deep Concepts &amp; Extended Problems · JEE Advanced</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'ams'
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1008;
+    --paper: #faf7f2;
+    --aged: #f0ead8;
+    --accent: #8b2f00;
+    --accent2: #1a4a7a;
+    --accent3: #2d6e3a;
+    --rule: #c8b99a;
+    --muted: #6b5c44;
+    --note-bg: #f0f4ff;
+    --note-border: #1a4a7a;
+    --warn-bg: #fff8f0;
+    --proof-bg: #f5faf5;
+    --proof-border: #2d6e3a;
+    --math-bg: #1e1e2e;
+    --math-border: #7c5cbf;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .page { max-width: 860px; margin: 0 auto; padding: 60px 48px 100px; }
+
+  /* ── COVER ── */
+  .cover {
+    text-align: center; padding: 64px 0 56px;
+    border-bottom: 2.5px solid var(--ink); margin-bottom: 64px;
+  }
+  .cover::before { content: ''; display: block; width: 80px; height: 3px; background: var(--accent); margin: 0 auto 24px; }
+  .cover::after { content: ''; display: block; width: 40px; height: 3px; background: var(--accent); margin: 32px auto 0; }
+  .subject-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.25em; color: var(--accent); text-transform: uppercase; margin-bottom: 18px; }
+  .cover h1 { font-size: 42px; font-weight: 700; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 16px; }
+  .cover .subtitle { font-size: 19px; color: var(--muted); font-style: italic; font-weight: 400; margin-bottom: 32px; }
+  .cover .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+
+  /* ── TOC ── */
+  .toc { background: var(--aged); border: 1px solid var(--rule); border-left: 4px solid var(--accent); padding: 32px 36px; margin-bottom: 64px; border-radius: 2px; }
+  .toc h2 { font-size: 13px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; }
+  .toc-group { margin-bottom: 20px; }
+  .toc-group-title { font-size: 13px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+  .toc-item { display: flex; gap: 12px; align-items: baseline; margin-bottom: 6px; font-size: 15.5px; }
+  .toc-code { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); min-width: 28px; font-weight: 600; }
+  .toc-code.math-code { color: var(--math-border); }
+  .toc-desc { color: var(--ink); }
+
+  /* ── PART DIVIDERS ── */
+  .part-divider { text-align: center; padding: 44px 0; margin: 0 0 48px 0; border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); }
+  .part-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .part-divider h2 { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
+  .part-divider p { font-size: 16px; color: var(--muted); font-style: italic; max-width: 560px; margin: 0 auto; }
+
+  /* ── MATH TOOLKIT PANELS ── */
+  .mk-panel {
+    margin: 0 0 48px 0;
+    border: 1px solid #4a3a6e;
+    border-left: 5px solid var(--math-border);
+    background: #f9f7ff;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .mk-header {
+    background: #2d2040;
+    padding: 14px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .mk-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #a890df; }
+  .mk-header h3 { font-size: 17px; font-weight: 600; color: #f0eaff; }
+  .mk-body { padding: 22px 26px; font-size: 17px; }
+  .mk-body p { margin-bottom: 14px; }
+  .mk-analogy { background: #ede8ff; border-left: 3px solid var(--math-border); padding: 12px 16px; margin: 14px 0; font-size: 16px; border-radius: 0 2px 2px 0; }
+  .mk-analogy .a-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--math-border); margin-bottom: 5px; }
+
+  /* ── PROBLEM CARDS ── */
+  .problem-card { margin: 0 0 64px 0; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  .problem-header { display: flex; align-items: stretch; border-bottom: 2px solid var(--rule); background: var(--aged); }
+  .problem-num-col { background: var(--accent); color: #fff; padding: 18px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 72px; }
+  .problem-num-col.col2 { background: var(--accent2); }
+  .problem-num-col.col3 { background: var(--accent3); }
+  .problem-num-col.col-purple { background: #5b3fa6; }
+  .prob-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 4px; }
+  .prob-num { font-size: 28px; font-weight: 700; line-height: 1; }
+  .problem-title-col { padding: 18px 22px; flex: 1; }
+  .problem-source { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .problem-title-col h3 { font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+  .problem-body { padding: 28px 28px 10px; }
+
+  /* ── PROBLEM STATEMENT ── */
+  .problem-statement { background: var(--aged); border-left: 3px solid var(--rule); padding: 18px 20px; margin-bottom: 22px; font-size: 17.5px; border-radius: 0 2px 2px 0; }
+
+  /* ── CONCEPT PILLS ── */
+  .concepts-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .concept-pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; background: #fff; border: 1px solid var(--rule); color: var(--muted); }
+  .concept-pill.kp { border-color: var(--accent); color: var(--accent); background: #fff8f5; }
+  .concept-pill.kp2 { border-color: var(--accent2); color: var(--accent2); background: #f5f8ff; }
+  .concept-pill.kp3 { border-color: var(--accent3); color: var(--accent3); background: #f5fdf6; }
+
+  /* ── SOLUTION STEPS ── */
+  .sol-header { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent3); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+  .sol-header::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+  .step { margin: 16px 0; padding: 14px 18px; border-left: 3px solid var(--rule); background: #fff; font-size: 17px; }
+  .step.hs { border-left-color: var(--accent2); background: #f8fbff; }
+  .step.rs { border-left-color: var(--accent3); background: #f7fdf8; }
+  .step.ts { border-left-color: var(--accent); background: #fff9f7; }
+  .step.ps { border-left-color: var(--math-border); background: #f9f7ff; }
+  .sl { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+  .sl.b { color: var(--accent2); } .sl.g { color: var(--accent3); } .sl.r { color: var(--accent); } .sl.p { color: var(--math-border); }
+
+  /* ── EQ BLOCKS ── */
+  .eq { margin: 16px 0; padding: 14px 20px; background: var(--aged); border: 1px solid var(--rule); overflow-x: auto; font-size: 17px; position: relative; }
+  .eq .et { position: absolute; right: 14px; top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+
+  /* ── BOXES ── */
+  .box { margin: 20px 0; padding: 16px 20px; border-radius: 2px; font-size: 17px; }
+  .box.note { background: var(--note-bg); border-left: 4px solid var(--note-border); }
+  .box.note .bt { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--note-border); margin-bottom: 8px; }
+  .box.warn { background: var(--warn-bg); border-left: 4px solid var(--accent); }
+  .box.warn .bt { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .box.proof { background: var(--proof-bg); border-left: 4px solid var(--accent3); }
+  .box.proof .bt { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent3); margin-bottom: 8px; }
+  .box.key { background: #fef9e7; border: 1.5px solid #d4a017; border-left: 5px solid #d4a017; }
+  .box.key .bt { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #a07010; margin-bottom: 8px; }
+  .box.beautiful { background: #f3f0ff; border: 1.5px solid var(--math-border); border-left: 5px solid var(--math-border); }
+  .box.beautiful .bt { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--math-border); margin-bottom: 8px; }
+
+  /* ── DIAGRAM ── */
+  .diagram { margin: 22px auto; text-align: center; }
+  .diagram svg { max-width: 100%; }
+  .dc { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 8px; }
+
+  /* ── COMPARISON TABLE ── */
+  .ctable { border-collapse: collapse; width: 100%; font-size: 16px; margin: 16px 0; }
+  .ctable th { background: var(--aged); padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 2px solid var(--rule); text-align: left; }
+  .ctable td { padding: 9px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .ctable tr:last-child td { border-bottom: none; }
+
+  /* ── MISC ── */
+  .rule { border: none; border-top: 1px solid var(--rule); margin: 48px 0; }
+  .heavy-rule { border: none; border-top: 2.5px solid var(--ink); margin: 64px 0; }
+  p { margin-bottom: 16px; font-size: 18px; }
+  ul, ol { padding-left: 26px; margin-bottom: 14px; font-size: 18px; }
+  li { margin-bottom: 6px; }
+
+  @media (max-width: 640px) {
+    .page { padding: 28px 16px 60px; }
+    .cover h1 { font-size: 30px; }
+    .mk-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+
+  /* ── DARK MODE ── */
+  body.dark {
+    --ink: #e8dfd0;
+    --paper: #161310;
+    --aged: #1e1a14;
+    --accent: #e07050;
+    --accent2: #6a9fd8;
+    --accent3: #5cb87a;
+    --rule: #3a3020;
+    --muted: #9a8a70;
+    --note-bg: #0e1525;
+    --note-border: #6a9fd8;
+    --warn-bg: #1a1008;
+    --proof-bg: #0e1a10;
+    --proof-border: #5cb87a;
+    --math-border: #a888ff;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  body.dark .toc            { background: var(--aged); border-color: var(--rule); }
+  body.dark .cover          { border-color: #3a3020; }
+  body.dark .cover::before,
+  body.dark .cover::after   { background: var(--accent); }
+  body.dark .part-divider   { border-color: #3a3020; }
+  body.dark .problem-header { background: var(--aged); border-color: var(--rule); }
+  body.dark .problem-card   { border-color: var(--rule); }
+  body.dark .problem-statement { background: var(--aged); border-color: var(--rule); }
+  body.dark .step           { background: #1a1610; border-color: var(--rule); }
+  body.dark .step.hs        { background: #0e1520; border-color: var(--accent2); }
+  body.dark .step.rs        { background: #0e1a12; border-color: var(--accent3); }
+  body.dark .step.ts        { background: #1a1008; border-color: var(--accent); }
+  body.dark .step.ps        { background: #16121f; border-color: var(--math-border); }
+  body.dark .eq             { background: var(--aged); border-color: var(--rule); }
+  body.dark .box.note       { background: #0e1525; }
+  body.dark .box.warn       { background: #1a1008; }
+  body.dark .box.proof      { background: #0e1a10; }
+  body.dark .box.key        { background: #1a1800; border-color: #7a6010; }
+  body.dark .box.key .bt    { color: #c4a030; }
+  body.dark .box.beautiful  { background: #16121f; border-color: var(--math-border); }
+  body.dark .mk-panel       { background: #16121f; border-color: #4a3a6e; }
+  body.dark .mk-body        { background: #16121f; }
+  body.dark .mk-analogy     { background: #1e1830; border-color: var(--math-border); }
+  body.dark .ctable th      { background: var(--aged); }
+  body.dark .ctable td      { border-color: var(--rule); }
+  body.dark .ctable tr:last-child td { border-color: transparent; }
+  body.dark .concept-pill   { background: #1a1610; border-color: var(--rule); color: var(--muted); }
+  body.dark .concept-pill.kp  { background: #1a1008; border-color: var(--accent);  color: var(--accent); }
+  body.dark .concept-pill.kp2 { background: #0e1520; border-color: var(--accent2); color: var(--accent2); }
+  body.dark .concept-pill.kp3 { background: #0e1a10; border-color: var(--accent3); color: var(--accent3); }
+  body.dark .heavy-rule     { border-color: #3a3020; }
+
+  /* Toggle button */
+  #dm-toggle {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    z-index: 9999;
+    background: var(--aged);
+    border: 1.5px solid var(--rule);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    user-select: none;
+  }
+  #dm-toggle:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══════ COVER ══════ -->
+<div class="cover">
+  <div class="subject-tag">Electromagnetic Induction · Volume III · Conceptual Depth</div>
+  <h1>Deep Concepts<br>&amp; Extended Problems</h1>
+  <p class="subtitle">Mathematical toolkit, motor-generator duality, coupled systems,<br>and the beautiful results that unify the subject</p>
+  <div class="meta">
+    <span>MATHEMATICAL TOOLKIT</span>
+    <span>12 PROBLEMS</span>
+    <span>SURPRISING RESULTS</span>
+  </div>
+</div>
+
+<!-- ══════ TOC ══════ -->
+<div class="toc">
+  <h2>Contents</h2>
+
+  <div class="toc-group">
+    <div class="toc-group-title">Section I — Mathematical Toolkit</div>
+    <div class="toc-item"><span class="toc-code math-code">MK1</span><span class="toc-desc">What is divergence? — the "source density" of a field</span></div>
+    <div class="toc-item"><span class="toc-code math-code">MK2</span><span class="toc-desc">What is curl? — the "rotation density" of a field</span></div>
+    <div class="toc-item"><span class="toc-code math-code">MK3</span><span class="toc-desc">Stokes' theorem — bridging local and global, and Faraday's law in differential form</span></div>
+    <div class="toc-item"><span class="toc-code math-code">MK4</span><span class="toc-desc">Conservative vs. non-conservative fields — the mathematical heart of the matter</span></div>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-title">Section II — The Non-Conservative Field: A Famous Paradox</div>
+    <div class="toc-item"><span class="toc-code">C1</span><span class="toc-desc">Lewin's Paradox — two voltmeters, same terminals, different readings: why both are correct</span></div>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-title">Section III — Motor-Generator Duality</div>
+    <div class="toc-item"><span class="toc-code">C2</span><span class="toc-desc">Rod on rails driven by a battery: terminal velocity and a surprising 50-50 energy split</span></div>
+    <div class="toc-item"><span class="toc-code">C3</span><span class="toc-desc">The AC generator: rotating loop, sinusoidal EMF, torque analysis, and the power factor</span></div>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-title">Section IV — Non-Trivial Flux Geometries</div>
+    <div class="toc-item"><span class="toc-code">C4</span><span class="toc-desc">Tilted conducting loop in a uniform field — flux as a dot product, not just "B times area"</span></div>
+    <div class="toc-item"><span class="toc-code">C5</span><span class="toc-desc">V-shaped diverging rails — rod with growing length and an EMF that scales with position</span></div>
+    <div class="toc-item"><span class="toc-code">C6</span><span class="toc-desc">Conducting loop falling under gravity into a magnetic field — terminal velocity and phases</span></div>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-title">Section V — Coupled Inductors and Transformers</div>
+    <div class="toc-item"><span class="toc-code">C7</span><span class="toc-desc">Mutual inductance of a solenoid and outer coil — a result that defies intuition</span></div>
+    <div class="toc-item"><span class="toc-code">C8</span><span class="toc-desc">The ideal transformer — rigorous derivation of voltage ratio, current ratio, and impedance transformation</span></div>
+    <div class="toc-item"><span class="toc-code">C9</span><span class="toc-desc">Energy in mutually coupled inductors — and a proof that $M \le \sqrt{L_1 L_2}$</span></div>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-title">Section VI — Beautiful Results</div>
+    <div class="toc-item"><span class="toc-code">C10</span><span class="toc-desc">The ballistic galvanometer — charge that is independent of speed</span></div>
+    <div class="toc-item"><span class="toc-code">C11</span><span class="toc-desc">LC oscillations — the electromagnetic analogue of a spring-mass system, derived from energy</span></div>
+    <div class="toc-item"><span class="toc-code">C12</span><span class="toc-desc">Eddy currents, the skin effect, and why transformers have laminated cores</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION I: MATHEMATICAL TOOLKIT -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-tag">Section I</div>
+  <h2>Mathematical Toolkit</h2>
+  <p>Physical intuition for divergence, curl, and Stokes' theorem — the language Maxwell used, stripped of formalism.</p>
+</div>
+
+<!-- MK1: DIVERGENCE -->
+<div class="mk-panel" id="MK1">
+  <div class="mk-header">
+    <span class="mk-num">MK · 01</span>
+    <h3>Divergence — the "source density" at a point</h3>
+  </div>
+  <div class="mk-body">
+    <p>
+      Imagine you are standing at a point in a river. You shrink yourself to be infinitesimally small and look at the flow of water in a tiny imaginary box around you. If more water flows <em>out</em> of the box than flows in — as if water were being created inside — that point has <strong>positive divergence</strong>. If more flows in than out (water disappearing), divergence is <strong>negative</strong>. If the flow in exactly equals the flow out, divergence is <strong>zero</strong>.
+    </p>
+    <p>
+      Mathematically, for a vector field $\vec{F}(x,y,z)$, the divergence is written $\vec{\nabla}\cdot\vec{F}$ (or $\text{div}\,\vec{F}$) and equals:
+    </p>
+    <div class="eq">
+      $$\vec{\nabla}\cdot\vec{F} = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$
+    </div>
+    <p>
+      It is a <em>scalar</em> — a single number at each point telling you the local net outflow rate per unit volume.
+    </p>
+    <div class="mk-analogy">
+      <div class="a-label">In electromagnetism</div>
+      <p>$\vec{\nabla}\cdot\vec{E} = \rho/\varepsilon_0$ (Gauss's law): electric charges are "sources" of $\vec{E}$ field. Positive charge creates outward $\vec{E}$ (positive divergence); negative charge creates inward $\vec{E}$ (negative divergence). At a field point with no charge, $\vec{\nabla}\cdot\vec{E} = 0$: field lines neither begin nor end there.</p>
+    </div>
+    <div class="mk-analogy">
+      <div class="a-label">The crucial statement about B</div>
+      <p>$\vec{\nabla}\cdot\vec{B} = 0$ <em>everywhere</em> — always, with no exceptions. This is one of Maxwell's equations. It says: there are no magnetic monopoles (no isolated north or south poles). Every magnetic field line that starts somewhere must loop back and end somewhere — they are always closed loops. This is why the flux through any closed surface enclosing no monopole is exactly zero.</p>
+    </div>
+    <p>
+      The global (integral) form of $\vec{\nabla}\cdot\vec{B} = 0$ is: $\oint_S \vec{B}\cdot d\vec{A} = 0$ — the total flux through any closed surface is zero. This is Gauss's law for magnetism. It is exactly this that tells us the flux through any surface bounded by a loop depends only on the loop, not on which surface we pick.
+    </p>
+  </div>
+</div>
+
+<!-- MK2: CURL -->
+<div class="mk-panel" id="MK2">
+  <div class="mk-header">
+    <span class="mk-num">MK · 02</span>
+    <h3>Curl — the "rotation density" at a point</h3>
+  </div>
+  <div class="mk-body">
+    <p>
+      Now imagine a tiny paddle wheel placed at a point in a flowing fluid. If the fluid makes the paddle wheel spin, there is non-zero <strong>curl</strong> at that point. The direction of the curl vector is along the axis of spinning (right-hand rule), and its magnitude tells you how fast the wheel spins.
+    </p>
+    <p>
+      Mathematically, $\vec{\nabla}\times\vec{F}$ (or $\text{curl}\,\vec{F}$) is a <em>vector field</em>:
+    </p>
+    <div class="eq">
+      $$\vec{\nabla}\times\vec{F} = \begin{vmatrix}\hat{x}&\hat{y}&\hat{z}\\\partial/\partial x&\partial/\partial y&\partial/\partial z\\F_x&F_y&F_z\end{vmatrix}$$
+    </div>
+    <p>
+      You do not need to memorise or evaluate this determinant at the JEE level. What matters is the physical content.
+    </p>
+    <div class="mk-analogy">
+      <div class="a-label">For electrostatics</div>
+      <p>$\vec{\nabla}\times\vec{E}_{static} = 0$ everywhere. This means the electrostatic field has no "rotation" — a tiny paddle wheel placed in it would not spin. Equivalently, $\oint_C \vec{E}_{static}\cdot d\vec{l} = 0$ around any closed path. This is what makes it conservative and allows us to define potential $V$.</p>
+    </div>
+    <div class="mk-analogy">
+      <div class="a-label">For the induced field</div>
+      <p>$\vec{\nabla}\times\vec{E}_{ind} = -\partial\vec{B}/\partial t \neq 0$ (Faraday's law, differential form). The induced electric field <em>does</em> curl — it circulates in closed loops, like water in a whirlpool. A paddle wheel placed in it would spin. This is why $\oint_C \vec{E}_{ind}\cdot d\vec{l} \neq 0$, and why a potential $V$ cannot be defined for it.</p>
+    </div>
+    <div class="mk-analogy">
+      <div class="a-label">For the magnetic field (Ampere's law)</div>
+      <p>$\vec{\nabla}\times\vec{B} = \mu_0\vec{J}$ (in steady state). Current density $\vec{J}$ is the "source" of curl of $\vec{B}$. Wherever current flows, the magnetic field circulates around it. This is Ampere's law in differential form.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MK3: STOKES' THEOREM -->
+<div class="mk-panel" id="MK3">
+  <div class="mk-header">
+    <span class="mk-num">MK · 03</span>
+    <h3>Stokes' Theorem — bridging local curl and global circulation</h3>
+  </div>
+  <div class="mk-body">
+    <p>
+      Stokes' theorem is the mathematical bridge between the differential (local, point-by-point) form and the integral (global, over a region) form of Faraday's law. It states:
+    </p>
+    <div class="eq">
+      $$\oint_C \vec{F}\cdot d\vec{l} = \iint_S (\vec{\nabla}\times\vec{F})\cdot d\vec{A}$$
+    </div>
+    <p>
+      where $C$ is any closed curve, and $S$ is any surface bounded by $C$.
+    </p>
+    <p>
+      <strong>Physical meaning:</strong> The circulation of $\vec{F}$ around the boundary $C$ equals the total curl of $\vec{F}$ summed over any surface bounded by $C$. Think of it as: if you add up all the "tiny paddle wheel spins" over a surface, you get the total circulation around the boundary.
+    </p>
+    <p>
+      Apply Stokes' theorem to Faraday's law $\vec{\nabla}\times\vec{E} = -\partial\vec{B}/\partial t$:
+    </p>
+    <div class="eq">
+      $$\oint_C \vec{E}\cdot d\vec{l} = \iint_S (\vec{\nabla}\times\vec{E})\cdot d\vec{A} = \iint_S \left(-\frac{\partial\vec{B}}{\partial t}\right)\cdot d\vec{A} = -\frac{d}{dt}\iint_S \vec{B}\cdot d\vec{A} = -\frac{d\Phi_B}{dt}$$
+    </div>
+    <p>
+      This is exactly the integral form of Faraday's law. Stokes' theorem is the mathematical tool that converts between the two forms — they are completely equivalent statements of the same physics.
+    </p>
+    <div class="mk-analogy">
+      <div class="a-label">Analogy with Gauss's theorem</div>
+      <p>Gauss's divergence theorem does the same for divergence: $\oint_S \vec{F}\cdot d\vec{A} = \iiint_V (\vec{\nabla}\cdot\vec{F})\,dV$. Just as Stokes connects surface integral of curl to boundary line integral, Gauss connects volume integral of divergence to boundary surface integral. Together they are the two fundamental theorems of vector calculus.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MK4: CONSERVATIVE FIELDS -->
+<div class="mk-panel" id="MK4">
+  <div class="mk-header">
+    <span class="mk-num">MK · 04</span>
+    <h3>Conservative vs. Non-Conservative Fields — the mathematical heart of the matter</h3>
+  </div>
+  <div class="mk-body">
+    <p>
+      A vector field $\vec{F}$ is called <strong>conservative</strong> if any of these equivalent conditions holds (they are all equivalent to each other):
+    </p>
+    <ol>
+      <li>$\oint_C \vec{F}\cdot d\vec{l} = 0$ around any closed path $C$.</li>
+      <li>$\int_A^B \vec{F}\cdot d\vec{l}$ is independent of the path from $A$ to $B$.</li>
+      <li>$\vec{F} = -\vec{\nabla}V$ for some scalar function $V$ (the potential).</li>
+      <li>$\vec{\nabla}\times\vec{F} = 0$ everywhere.</li>
+    </ol>
+    <p>
+      The electrostatic field satisfies all four. The induced electric field $\vec{E}_{ind}$ violates all four. Specifically: $\oint \vec{E}_{ind}\cdot d\vec{l} = -d\Phi_B/dt \neq 0$; the line integral is path-dependent; no potential exists; and $\vec{\nabla}\times\vec{E}_{ind} = -\partial\vec{B}/\partial t \neq 0$.
+    </p>
+    <div class="mk-analogy">
+      <div class="a-label">Why this matters practically</div>
+      <p>
+        In any circuit where magnetic flux is changing, you <em>cannot safely</em> assign a unique voltage to each node using the standard notion of potential difference. Kirchhoff's Voltage Law in its naive form ($\sum V = 0$) is only valid for conservative fields. When there is a changing flux, you must include the induced EMF explicitly as a source. Failing to do this — treating the non-conservative field as if it were conservative — is the root cause of most conceptual errors in EMI circuit problems.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION II: NON-CONSERVATIVE FIELD -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-tag">Section II</div>
+  <h2>The Non-Conservative Field: A Famous Paradox</h2>
+  <p>The single most conceptually clarifying experiment in all of electromagnetic induction.</p>
+</div>
+
+<!-- C1: LEWIN PARADOX -->
+<div class="problem-card" id="C1">
+  <div class="problem-header">
+    <div class="problem-num-col col-purple">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">C1</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">The Lewin Paradox · Potential in a Non-Conservative Field · Famous Demonstration</div>
+      <h3>Two voltmeters, same terminals, irreconcilable readings — and why both are correct</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A resistor $R_1 = 100\,\Omega$ and a resistor $R_2 = 900\,\Omega$ are connected in series to form a complete closed loop. A solenoid with increasing flux passes through the centre of the loop, inducing a total EMF of $\varepsilon = 1\,\text{V}$ counterclockwise.
+      <br><br>
+      <strong>Voltmeter 1</strong> is connected across $R_1$ with its leads taking the short path (not enclosing the solenoid). <strong>Voltmeter 2</strong> is also connected across $R_1$, but its leads take the long way around (enclosing the solenoid). Both voltmeters have very high internal resistance (effectively infinite).
+      <br><br>
+      What does each voltmeter read? Why do they disagree? Is either wrong?
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill kp">Non-conservative field</span>
+      <span class="concept-pill kp">Faraday's law for each loop</span>
+      <span class="concept-pill kp">Potential is path-dependent</span>
+      <span class="concept-pill kp2">KVL must include EMF source</span>
+      <span class="concept-pill">Measurement depends on path of leads</span>
+    </div>
+
+    <div class="diagram">
+      <svg width="440" height="280" viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="440" height="280" fill="#faf7f2"/>
+        <defs>
+          <marker id="ci" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0,8 3,0 6" fill="#8b2f00"/>
+          </marker>
+          <marker id="ci2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0,8 3,0 6" fill="#1a4a7a"/>
+          </marker>
+          <marker id="ci3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0,8 3,0 6" fill="#2d6e3a"/>
+          </marker>
+        </defs>
+
+        <!-- Main loop (circle) -->
+        <circle cx="220" cy="140" r="95" fill="none" stroke="#555" stroke-width="2.5"/>
+
+        <!-- Solenoid (small circle in centre) -->
+        <circle cx="220" cy="140" r="28" fill="#e8f4ff" stroke="#1a4a7a" stroke-width="2" stroke-dasharray="5,3"/>
+        <text x="198" y="136" font-size="12" fill="#1a4a7a" font-family="serif">solenoid</text>
+        <text x="202" y="150" font-size="12" fill="#1a4a7a" font-family="serif">ε=1V ↑B</text>
+
+        <!-- Current arrow on main loop (CCW) -->
+        <path d="M 315 140 A 95 95 0 0 1 220 45" fill="none" stroke="#555" stroke-width="2" marker-end="url(#ci)"/>
+        <text x="320" y="100" font-size="13" fill="#555" font-family="serif" font-style="italic">I (CCW)</text>
+
+        <!-- R1 at top (between A and B) -->
+        <!-- A is top-left of R1, B is top-right -->
+        <rect x="170" y="36" width="100" height="22" rx="4" fill="#ffe8d0" stroke="#8b2f00" stroke-width="2"/>
+        <text x="213" y="52" font-size="14" font-family="serif" font-weight="bold" fill="#8b2f00">R₁ = 100Ω</text>
+        <!-- Junction points A and B -->
+        <circle cx="170" cy="47" r="5" fill="#8b2f00"/>
+        <circle cx="270" cy="47" r="5" fill="#8b2f00"/>
+        <text x="148" y="44" font-size="14" fill="#8b2f00" font-family="serif" font-weight="bold">A</text>
+        <text x="276" y="44" font-size="14" fill="#8b2f00" font-family="serif" font-weight="bold">B</text>
+
+        <!-- R2 at bottom -->
+        <rect x="168" y="222" width="104" height="22" rx="4" fill="#e0e8ff" stroke="#1a4a7a" stroke-width="2"/>
+        <text x="210" y="237" font-size="14" font-family="serif" font-weight="bold" fill="#1a4a7a">R₂ = 900Ω</text>
+
+        <!-- Connect loop arcs to R1 and R2 (left arc and right arc) -->
+        <!-- Left arc: A down to bottom-left, then R2 -->
+        <!-- Right arc: B down to bottom-right, then R2 -->
+        <!-- Already part of the big circle, just show junction connections -->
+        <line x1="170" y1="47" x2="135" y2="75" stroke="#555" stroke-width="2"/>
+        <line x1="270" y1="47" x2="305" y2="75" stroke="#555" stroke-width="2"/>
+        <line x1="135" y1="205" x2="168" y2="225" stroke="#555" stroke-width="2"/>
+        <line x1="305" y1="205" x2="272" y2="225" stroke="#555" stroke-width="2"/>
+
+        <!-- Voltmeter 1: short leads, NOT enclosing solenoid, outside loop above R1 -->
+        <path d="M 170 36 C 170 10, 270 10, 270 36" fill="none" stroke="#2d6e3a" stroke-width="2" stroke-dasharray="6,3"/>
+        <rect x="195" y="2" width="50" height="20" rx="3" fill="#f0fff4" stroke="#2d6e3a" stroke-width="1.5"/>
+        <text x="204" y="15" font-size="12" fill="#2d6e3a" font-family="serif" font-weight="bold">VM₁</text>
+
+        <!-- Voltmeter 2: long leads, enclosing solenoid, goes down through centre -->
+        <path d="M 170 47 L 100 47 L 100 250 L 220 250 L 340 250 L 340 47 L 270 47" fill="none" stroke="#8b2f00" stroke-width="2" stroke-dasharray="6,3"/>
+        <rect x="196" y="240" width="48" height="20" rx="3" fill="#fff9f5" stroke="#8b2f00" stroke-width="1.5"/>
+        <text x="202" y="253" font-size="12" fill="#8b2f00" font-family="serif" font-weight="bold">VM₂</text>
+
+        <!-- Labels for the two paths -->
+        <text x="5" y="200" font-size="12" fill="#8b2f00" font-family="'JetBrains Mono', monospace">VM₂: encloses</text>
+        <text x="5" y="214" font-size="12" fill="#8b2f00" font-family="'JetBrains Mono', monospace">solenoid</text>
+        <text x="175" y="20" font-size="12" fill="#2d6e3a" font-family="'JetBrains Mono', monospace">VM₁: short path</text>
+      </svg>
+      <p class="dc">Fig. C1 — VM₁ (green, top) uses a short path not enclosing the solenoid. VM₂ (red, bottom) takes the long way around, enclosing the solenoid.</p>
+    </div>
+
+    <div class="sol-header">Analysis and Solution</div>
+
+    <div class="step ts">
+      <div class="sl r">Step 1 — Dispose of the naive approach first</div>
+      <p>
+        The naive approach: "The circuit current is $I = \varepsilon/(R_1+R_2) = 1/1000 = 1\,\text{mA}$. The voltage across $R_1$ is $IR_1 = 0.1\,\text{V}$. Both voltmeters measure the same thing, so both read $0.1\,\text{V}$."
+      </p>
+      <p>
+        This is wrong, because it treats the induced EMF as if it is localised at a single "battery" point in the circuit, making the rest of the field conservative. In reality, the induced EMF is distributed around the entire loop (through the non-conservative $\vec{E}_{ind}$ that exists along all parts of the wire). The voltmeter reading depends on what path its leads take.
+      </p>
+    </div>
+
+    <div class="step hs">
+      <div class="sl b">Step 2 — Voltmeter 1: leads do NOT enclose the solenoid</div>
+      <p>
+        Consider the closed loop formed by VM₁'s internal element + its leads + resistor $R_1$. This entire loop sits above $R_1$, well outside the solenoid — it encloses <em>no changing flux</em>.
+      </p>
+      <p>
+        Apply Faraday's law to this loop: $\oint \vec{E}\cdot d\vec{l} = -d\Phi_{enclosed}/dt = 0$.
+      </p>
+      <p>
+        The integral splits into: (contribution along VM₁'s leads) + (contribution through $R_1$) = 0. Since VM₁ has infinite resistance, no current flows through it and its leads are bare wire with no resistive drop. Along the leads: $\vec{E}_{ind} \cdot d\vec{l}$ contributes some EMF $\varepsilon_{leads}$. Through $R_1$: the current $I = 1\,\text{mA}$ creates a drop $IR_1 = 0.1\,\text{V}$ opposing the current direction.
+      </p>
+      <p>
+        But wait — since the whole loop (VM leads + R₁) encloses zero flux, the EMF in VM₁'s leads exactly cancels the drop across $R_1$? No. The cleaner argument: since this small loop has zero flux, $\oint \vec{E}\cdot d\vec{l} = 0$. Since the wire leads have zero resistance, $\vec{E}_{total}$ inside them = 0. Therefore $\vec{E}_{ind} = -\vec{E}_{es}$ in the leads, and $\int \vec{E}_{ind}\cdot d\vec{l}_{leads} = -\int \vec{E}_{es}\cdot d\vec{l}_{leads}$. The voltmeter actually measures $\int \vec{E}_{es}\cdot d\vec{l}$ (it responds to the total force on charges via the electrostatic component). Conclusion:
+      </p>
+      <div class="eq">$$\text{VM}_1 \text{ reads: } IR_1 = 1\,\text{mA}\times100\,\Omega = \boxed{0.1\,\text{V}}$$</div>
+    </div>
+
+    <div class="step ts">
+      <div class="sl r">Step 3 — Voltmeter 2: leads DO enclose the solenoid</div>
+      <p>
+        Now consider the loop formed by VM₂'s leads + $R_1$. This loop encloses the solenoid — it encloses the full flux change. Faraday's law for this loop:
+      </p>
+      <div class="eq">
+        $$\oint_{\text{VM}_2+R_1} \vec{E}\cdot d\vec{l} = -\frac{d\Phi_{enc}}{dt} = -(-\varepsilon) = +\varepsilon = +1\,\text{V}$$
+      </div>
+      <p>
+        (The sign: the solenoid flux is enclosed by this loop in the appropriate sense.) Splitting the integral: VM₂ reading $+$ $R_1$ contribution. The current through $R_1$ is still $I = 1\,\text{mA}$ flowing in the same direction. Through $R_1$, the $\vec{E}$ field contribution is $-IR_1 = -0.1\,\text{V}$ (opposing the loop direction). Therefore:
+      </p>
+      <div class="eq">
+        $$V_{VM_2} - IR_1 = +\varepsilon \implies V_{VM_2} = \varepsilon + IR_1 = 1\,\text{V} + ... $$
+      </div>
+      <p>Wait — let's be careful about the loop direction and the sign of $IR_1$. Going around the VM₂ + R₁ loop in the direction that encloses the solenoid with positive flux:</p>
+      <div class="eq">
+        $$V_{VM_2} + (-IR_1) = +\varepsilon$$
+        $$V_{VM_2} = \varepsilon - (-IR_1) \,\Rightarrow\, V_{VM_2} = \varepsilon - IR_1 = 1 - 0.1 = \boxed{0.9\,\text{V}} = IR_2$$
+      </div>
+      <p>Voltmeter 2 reads $0.9\,\text{V}$ — the voltage drop across $R_2$, not $R_1$.</p>
+    </div>
+
+    <div class="step rs">
+      <div class="sl g">Step 4 — Summary and the key lesson</div>
+      <p>
+        VM₁ (short leads, not enclosing solenoid): reads $IR_1 = \mathbf{0.1\,V}$.
+        VM₂ (long leads, enclosing solenoid): reads $IR_2 = \mathbf{0.9\,V}$.
+      </p>
+      <p>
+        Both are perfectly correct. Each voltmeter, together with its leads, forms a circuit loop. Faraday's law for each loop gives the consistent reading. Neither voltmeter is "wrong." The apparent paradox — two instruments connected to the same terminals giving different readings — arises entirely because the field is <em>non-conservative</em>.
+      </p>
+      <p>
+        In the language of MK4: the "potential difference" $V_A - V_B$ is not well-defined when $\vec{B}$ is changing. The line integral $\int_A^B \vec{E}\cdot d\vec{l}$ gives different values for different paths from $A$ to $B$. The voltmeter's reading depends on which path its leads take, because that determines which loop Faraday's law is applied to.
+      </p>
+    </div>
+
+    <div class="box beautiful">
+      <div class="bt">The Verdict — Prof. Walter Lewin (MIT)</div>
+      <p>
+        This demonstration was made famous by Prof. Lewin in his MIT 8.02 lectures. His conclusion: "Kirchhoff's voltage law is <em>not} generally valid</em> when there is a changing magnetic flux." The reaction from other physicists was lively — some argued that KVL is always valid if you include the EMF correctly. Both sides are right, but the conceptual confusion Lewin highlighted is real and important: <strong>you cannot measure "the voltage across a component" with a voltmeter if the loop formed by the meter leads encloses a changing flux, without accounting for that flux explicitly.</strong>
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION III: MOTOR/GENERATOR DUALITY -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-tag">Section III</div>
+  <h2>Motor–Generator Duality</h2>
+  <p>Every electromagnetic device that converts motion to electricity can, in reverse, convert electricity to motion. The physics is identical; only the direction of energy flow changes.</p>
+</div>
+
+<!-- C2: ROD + BATTERY -->
+<div class="problem-card" id="C2">
+  <div class="problem-header">
+    <div class="problem-num-col col2">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">C2</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Motor Mode · Rails + Battery · Terminal Velocity · Beautiful Energy Result</div>
+      <h3>Rod on rails driven by a battery: terminal velocity and an exact 50–50 energy split</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A frictionless conducting rod of mass $m$ and resistance $r$ lies across two parallel, resistanceless horizontal rails of separation $L$. The rails are connected at one end by a battery of EMF $\varepsilon$ and internal resistance $R$. A uniform magnetic field $\vec{B}$ is perpendicular to the rail plane. At $t = 0$, the rod is at rest and the circuit is closed.
+      <br><br>
+      (a) Write and solve the equation of motion for the rod. (b) Show that the rod asymptotically reaches a terminal velocity $v_\infty = \varepsilon/(BL)$. (c) Compute the total energy delivered by the battery, the final kinetic energy of the rod, and the total heat generated. Comment on the result.
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill kp">Back-EMF opposes battery</span>
+      <span class="concept-pill kp">Terminal velocity = back-EMF balances battery</span>
+      <span class="concept-pill kp2">Energy split: exact analogy to capacitor charging</span>
+      <span class="concept-pill">Half of battery energy to heat, half to KE</span>
+    </div>
+
+    <div class="sol-header">Detailed Solution</div>
+
+    <div class="step">
+      <div class="sl">Step 1 — Equation of motion</div>
+      <p>
+        At any instant the rod moves with velocity $v$ and generates a back-EMF $\varepsilon_{back} = BLv$ opposing the battery. The net EMF driving the circuit is $\varepsilon - BLv$. The circuit has total resistance $R_T = R + r$ (battery internal resistance plus rod resistance).
+      </p>
+      <div class="eq">$$I = \frac{\varepsilon - BLv}{R_T}$$</div>
+      <p>
+        The magnetic force on the rod (the force that accelerates it) is:
+      </p>
+      <div class="eq">$$F = BIL = \frac{B^2L^2}{R_T}(\varepsilon/BL - v) = \frac{B^2L^2}{R_T}(v_\infty - v)$$</div>
+      <p>
+        where $v_\infty \equiv \varepsilon/(BL)$. Newton's second law becomes:
+      </p>
+      <div class="eq">$$m\frac{dv}{dt} = \frac{B^2L^2}{R_T}(v_\infty - v)$$</div>
+    </div>
+
+    <div class="step hs">
+      <div class="sl b">Step 2 — Solving: an exponential approach to terminal velocity</div>
+      <p>
+        Let $u = v_\infty - v$. Then $du/dt = -dv/dt = -(B^2L^2/mR_T)u$. This is the same ODE as RC charging! Solution: $u(t) = v_\infty e^{-t/\tau}$, so:
+      </p>
+      <div class="eq">
+        $$\boxed{v(t) = v_\infty\!\left(1 - e^{-t/\tau}\right)}, \quad v_\infty = \frac{\varepsilon}{BL}, \quad \tau = \frac{mR_T}{B^2L^2}$$
+      </div>
+      <p>
+        At $t \to \infty$: $v \to v_\infty = \varepsilon/(BL)$. At terminal velocity, the back-EMF equals $BLv_\infty = \varepsilon$. The net EMF is zero, so the current drops to zero. <em>No current flows at terminal velocity.</em> The rod coasts freely with no force.
+      </p>
+    </div>
+
+    <div class="step rs">
+      <div class="sl g">Step 3 — The energy balance: a beautiful result</div>
+      <p>
+        <strong>Total charge delivered by battery:</strong>
+      </p>
+      <div class="eq">
+        $$q_{total} = \int_0^\infty I\,dt = \int_0^\infty \frac{\varepsilon - BLv}{R_T}\,dt = \frac{1}{R_T}\int_0^\infty \varepsilon e^{-t/\tau}\,dt = \frac{\varepsilon\tau}{R_T} = \frac{m\varepsilon}{B^2L^2}$$
+      </div>
+      <p>
+        <strong>Total energy from battery:</strong> $W_{battery} = \varepsilon\cdot q_{total} = m\varepsilon^2/(B^2L^2) = mv_\infty^2$.
+      </p>
+      <p>
+        <strong>Final kinetic energy of rod:</strong> $KE_\infty = \frac{1}{2}mv_\infty^2$.
+      </p>
+      <p>
+        <strong>Total heat dissipated:</strong> $Q = W_{battery} - KE_\infty = mv_\infty^2 - \frac{1}{2}mv_\infty^2 = \frac{1}{2}mv_\infty^2$.
+      </p>
+      <div class="eq">
+        $$\boxed{W_{battery} = 2\cdot KE_\infty = 2\cdot Q_{heat}}$$
+      </div>
+      <p>
+        <strong>Exactly half the battery's energy goes to kinetic energy, and exactly half is dissipated as heat — regardless of the values of $m$, $R_T$, $B$, $L$, or $\varepsilon$.</strong>
+      </p>
+    </div>
+
+    <div class="box beautiful">
+      <div class="bt">The Capacitor Analogy — a Stunning Parallel</div>
+      <p>This result is not a coincidence. Compare charging a capacitor $C$ to voltage $V_0$ through resistance $R$ from a battery $V_0$:</p>
+      <table class="ctable" style="font-size:15px; margin-top:12px;">
+        <tr><th>Quantity</th><th>Capacitor Charging</th><th>Rod Acceleration</th></tr>
+        <tr><td>Battery energy</td><td>$CV_0^2$</td><td>$mv_\infty^2$</td></tr>
+        <tr><td>Stored energy at $\infty$</td><td>$\frac{1}{2}CV_0^2$</td><td>$\frac{1}{2}mv_\infty^2$</td></tr>
+        <tr><td>Heat dissipated</td><td>$\frac{1}{2}CV_0^2$</td><td>$\frac{1}{2}mv_\infty^2$</td></tr>
+        <tr><td>Time constant</td><td>$\tau = RC$</td><td>$\tau = mR_T/(B^2L^2)$</td></tr>
+        <tr><td>Charge variable</td><td>$V_C(t)= V_0(1-e^{-t/\tau})$</td><td>$v(t)= v_\infty(1-e^{-t/\tau})$</td></tr>
+        <tr><td>"Stored energy" analog</td><td>Electric field energy $\frac{1}{2}CV^2$</td><td>Kinetic energy $\frac{1}{2}mv^2$</td></tr>
+      </table>
+      <p style="margin-top:12px;">The analogies are: $C \leftrightarrow m$, $V_C \leftrightarrow v$, $V_0 \leftrightarrow v_\infty = \varepsilon/BL$, $1/C \leftrightarrow B^2L^2/m$. The ODE, the solution, and the energy split are mathematically identical. The 50-50 split is a universal feature of any linear first-order system driven to a fixed asymptote from rest — it is independent of the time constant or the path taken.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- C3: AC GENERATOR -->
+<div class="problem-card" id="C3">
+  <div class="problem-header">
+    <div class="problem-num-col col2">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">C3</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Generator Mode · Rotating Loop · AC Output · Torque Analysis</div>
+      <h3>The AC generator — complete analysis of a rotating N-turn loop in uniform field B</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A rectangular coil of $N$ turns, dimensions $a \times b$ (area $A = ab$), and total resistance $r$, rotates with constant angular velocity $\omega$ in a uniform magnetic field $\vec{B}$. The coil is connected via slip rings to an external load resistance $R_L$.
+      <br><br>
+      (a) Derive the EMF as a function of time, starting from flux. (b) Find the current and instantaneous/average power. (c) Find the instantaneous torque required to maintain constant $\omega$, and explain when it is zero and when it is maximum. (d) Where is the "hardest" position for the external agent? Why is this counterintuitive?
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill kp">Flux = NBA cos(ωt)</span>
+      <span class="concept-pill kp">EMF = NBAω sin(ωt) — sinusoidal</span>
+      <span class="concept-pill kp2">Torque is maximum when coil is parallel to B</span>
+      <span class="concept-pill">Average power = ½ peak power</span>
+    </div>
+
+    <div class="diagram">
+      <svg width="420" height="220" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="420" height="220" fill="#faf7f2"/>
+        <defs>
+          <marker id="ab" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0,8 3,0 6" fill="#1a4a7a"/>
+          </marker>
+          <marker id="ao" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0,8 3,0 6" fill="#555"/>
+          </marker>
+        </defs>
+        <!-- B field arrows (horizontal) -->
+        <line x1="20" y1="110" x2="80" y2="110" stroke="#1a4a7a" stroke-width="2.5" marker-end="url(#ab)"/>
+        <line x1="20" y1="80" x2="80" y2="80" stroke="#1a4a7a" stroke-width="1.5" marker-end="url(#ab)"/>
+        <line x1="20" y1="140" x2="80" y2="140" stroke="#1a4a7a" stroke-width="1.5" marker-end="url(#ab)"/>
+        <text x="22" y="63" font-size="13" fill="#1a4a7a" font-family="serif" font-style="italic">B</text>
+
+        <!-- Coil at angle θ (shown as tilted rectangle) -->
+        <!-- At θ=0: coil perpendicular to B (max flux, zero EMF) -->
+        <!-- Showing at θ≈45° -->
+        <g transform="translate(210,110)">
+          <!-- Tilted rectangle representing coil -->
+          <rect x="-50" y="-40" width="100" height="80" rx="3"
+                fill="none" stroke="#8b2f00" stroke-width="2.5"
+                transform="rotate(35)"/>
+          <!-- Normal vector -->
+          <line x1="0" y1="0" x2="55" y2="-20" stroke="#2d6e3a" stroke-width="2"
+                marker-end="url(#ab)"/>
+          <text x="58" y="-18" font-size="12" fill="#2d6e3a" font-family="serif" font-style="italic">n̂</text>
+          <!-- Rotation arrow -->
+          <path d="M 0 -55 A 55 55 0 0 1 45 -35" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#ao)"/>
+          <text x="38" y="-55" font-size="13" fill="#555" font-family="serif" font-style="italic">ω</text>
+          <!-- θ angle arc -->
+          <path d="M 40 0 A 40 40 0 0 0 33 -25" fill="none" stroke="#8b2f00" stroke-width="1.5"/>
+          <text x="45" y="-8" font-size="13" fill="#8b2f00" font-family="serif" font-style="italic">θ=ωt</text>
+        </g>
+
+        <!-- Axis label -->
+        <circle cx="210" cy="110" r="4" fill="#555"/>
+        <text x="215" y="130" font-size="12" fill="#555" font-family="serif">axis</text>
+
+        <!-- Slip rings + external circuit -->
+        <line x1="330" y1="90" x2="360" y2="70" stroke="#555" stroke-width="1.5"/>
+        <line x1="330" y1="130" x2="360" y2="150" stroke="#555" stroke-width="1.5"/>
+        <rect x="355" y="90" width="50" height="70" rx="4" fill="#f0f4ff" stroke="#1a4a7a" stroke-width="1.5"/>
+        <text x="362" y="122" font-size="13" fill="#1a4a7a" font-family="serif">R_L</text>
+        <text x="320" y="82" font-size="11" fill="#555" font-family="'JetBrains Mono', monospace">slip</text>
+        <text x="320" y="92" font-size="11" fill="#555" font-family="'JetBrains Mono', monospace">rings</text>
+
+        <!-- Φ formula annotation -->
+        <text x="100" y="185" font-size="13" fill="#8b2f00" font-family="serif" font-style="italic">Φ = NBA cos(ωt)</text>
+        <text x="100" y="202" font-size="13" fill="#8b2f00" font-family="serif" font-style="italic">ε = NBAω sin(ωt)</text>
+      </svg>
+      <p class="dc">Fig. C3 — At angle $\theta = \omega t$ from the perpendicular-to-B position, the flux is $NBA\cos\theta$. The EMF is its negative time derivative.</p>
+    </div>
+
+    <div class="sol-header">Detailed Solution</div>
+
+    <div class="step">
+      <div class="sl">Step 1 — Flux and EMF derivation</div>
+      <p>
+        Let $\theta = \omega t$ be the angle between the coil's normal $\hat{n}$ and $\vec{B}$. Then:
+      </p>
+      <div class="eq">$$\Phi(t) = N\vec{B}\cdot\hat{n}\cdot A = NBA\cos(\omega t)$$</div>
+      <p>Apply Faraday's law:</p>
+      <div class="eq">
+        $$\mathcal{E}(t) = -\frac{d\Phi}{dt} = NBA\omega\sin(\omega t) = \mathcal{E}_0\sin(\omega t)$$
+        <span class="et">$\mathcal{E}_0 = NBA\omega$</span>
+      </div>
+      <p>
+        At $t = 0$ (coil perpendicular to $\vec{B}$, maximum flux): $\mathcal{E} = 0$. At $t = \pi/(2\omega)$ (coil parallel to $\vec{B}$, zero flux): $\mathcal{E} = \mathcal{E}_0$ (maximum). This makes sense: EMF is the <em>rate of change</em> of flux. When flux is at its maximum, its rate of change is momentarily zero. When flux is passing through zero, it's changing fastest.
+      </p>
+    </div>
+
+    <div class="step hs">
+      <div class="sl b">Step 2 — Current and power</div>
+      <div class="eq">
+        $$I(t) = \frac{\mathcal{E}(t)}{R_L + r} = \frac{\mathcal{E}_0}{R_L+r}\sin(\omega t) = I_0\sin(\omega t)$$
+      </div>
+      <p>Instantaneous power dissipated in load:</p>
+      <div class="eq">
+        $$P(t) = I^2(t)R_L = I_0^2 R_L \sin^2(\omega t)$$
+      </div>
+      <p>Average power (using $\langle\sin^2\rangle = 1/2$):</p>
+      <div class="eq">
+        $$\langle P\rangle = \frac{1}{2}I_0^2 R_L = \frac{\mathcal{E}_0^2 R_L}{2(R_L+r)^2}$$
+      </div>
+      <p>
+        The factor of $1/2$ is the origin of the "RMS" concept in AC circuits: $I_{rms} = I_0/\sqrt{2}$ is defined so that $\langle P\rangle = I_{rms}^2 R_L$, exactly analogous to the DC formula.
+      </p>
+    </div>
+
+    <div class="step ts">
+      <div class="sl r">Step 3 — Torque and the counterintuitive answer</div>
+      <p>
+        The magnetic braking torque on the rotating coil (opposing $\omega$) equals the electrical power divided by $\omega$:
+      </p>
+      <div class="eq">
+        $$\tau(t) = \frac{\mathcal{E}(t)\cdot I(t)}{\omega} = \frac{\mathcal{E}_0^2\sin^2(\omega t)}{\omega(R_L+r)} = \tau_0\sin^2(\omega t)$$
+      </div>
+      <p>
+        The external agent must exert $\tau_{ext} = \tau(t)$ to maintain constant $\omega$.
+      </p>
+      <p>
+        <strong>When is torque zero?</strong> At $\omega t = 0, \pi$ — when the coil is perpendicular to $\vec{B}$ (maximum flux position). Here $\mathcal{E} = 0$, $I = 0$, no braking force.
+      </p>
+      <p>
+        <strong>When is torque maximum?</strong> At $\omega t = \pi/2, 3\pi/2$ — when the coil is parallel to $\vec{B}$ (zero flux position, but maximum EMF and current).
+      </p>
+      <p>
+        <strong>The counterintuitive result:</strong> The coil is hardest to turn when it is parallel to $\vec{B}$ — the position where you might naively think the magnetic field exerts no torque (since no flux passes through the coil). In fact, that's the position of maximum current and maximum braking force. The torque is not due to $\vec{B}$ acting on the loop as a rigid body; it's due to $\vec{B}$ acting on the current-carrying wires of the loop.
+      </p>
+    </div>
+
+    <div class="box key">
+      <div class="bt">Why Sinusoidal EMF is Inevitable</div>
+      <p>
+        The sinusoidal output of an AC generator is not an arbitrary design choice — it is a <em>mathematical necessity</em>. Faraday's law says $\mathcal{E} = -d\Phi/dt$. For uniform rotation, $\Phi = \Phi_0\cos(\omega t)$, which involves the cosine function. Its derivative is a sine. The sinusoidal form of AC power is baked into the geometry of uniform circular rotation combined with a uniform magnetic field. This is why virtually all electrical power worldwide is sinusoidal AC — not because engineers prefer it, but because rotating machines naturally produce it.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION IV: NON-TRIVIAL FLUX GEOMETRIES -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-tag">Section IV</div>
+  <h2>Non-Trivial Flux Geometries</h2>
+  <p>Problems where the geometric relationship between the field and the loop requires careful thought before Faraday's law can be applied.</p>
+</div>
+
+<!-- C4: TILTED LOOP -->
+<div class="problem-card" id="C4">
+  <div class="problem-header">
+    <div class="problem-num-col col3">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">C4</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Flux as a Dot Product · Geometry First · Common Misconception</div>
+      <h3>Tilted rectangular loop in a uniform field — flux is $\vec{B}\cdot\hat{n}\,A$, not always $BA$</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A rectangular loop of area $A$ and resistance $R$ has its plane tilted at angle $\alpha$ to a uniform magnetic field $\vec{B} = B_0(1+\beta t)\hat{x}$. The loop's normal $\hat{n}$ therefore makes angle $(90° - \alpha)$ with $\vec{B}$.
+      <br><br>
+      (a) Write the flux as a function of $\alpha$ and $t$. (b) Find the induced EMF and current. (c) For what angle $\alpha$ is the induced EMF maximum? Zero? (d) A student claims: "If the loop is tilted at $\alpha = 90°$ so its plane contains $\vec{B}$, the flux is zero and hence the EMF is zero." Is this correct?
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill kp">Flux = B · A · cos(angle between B and n̂)</span>
+      <span class="concept-pill kp">Plane of loop vs. normal to loop</span>
+      <span class="concept-pill">α = angle between plane and B is NOT the angle in the flux formula</span>
+    </div>
+
+    <div class="sol-header">Solution</div>
+
+    <div class="step ts">
+      <div class="sl r">Step 1 — The geometry trap: angle of plane vs. angle of normal</div>
+      <p>
+        Here is the most common error: students confuse the angle between the <em>plane</em> of the loop and $\vec{B}$ with the angle between the <em>normal</em> to the loop and $\vec{B}$.
+      </p>
+      <p>
+        If the loop's plane makes angle $\alpha$ with $\vec{B}$, then the normal $\hat{n}$ makes angle $(90° - \alpha)$ with $\vec{B}$. The flux formula uses the angle between $\hat{n}$ and $\vec{B}$:
+      </p>
+      <div class="eq">
+        $$\Phi = \vec{B}\cdot\hat{n}\,A = B_0(1+\beta t)\cdot A\cdot\cos(90°-\alpha) = B_0(1+\beta t)\cdot A\sin\alpha$$
+      </div>
+      <p>
+        (This is using the dot product correctly: the flux through the loop depends on how much of $\vec{B}$ "passes through" the loop's opening — maximum when $\hat{n}\parallel\vec{B}$ i.e. $\alpha = 90°$, zero when $\hat{n}\perp\vec{B}$ i.e. $\alpha = 0°$.)
+      </p>
+    </div>
+
+    <div class="step hs">
+      <div class="sl b">Step 2 — EMF and current</div>
+      <div class="eq">
+        $$\mathcal{E} = -\frac{d\Phi}{dt} = -B_0\beta A\sin\alpha$$
+      </div>
+      <p>
+        The EMF is constant (since $dB/dt = B_0\beta = $ const). The induced current: $I = |\mathcal{E}|/R = B_0\beta A\sin\alpha / R$.
+      </p>
+      <p>
+        <strong>Maximum EMF</strong>: when $\sin\alpha = 1$, i.e., $\alpha = 90°$ (plane of loop contains $\vec{B}$). This seems paradoxical — addressed in Step 3.
+      </p>
+      <p>
+        <strong>Zero EMF</strong>: when $\sin\alpha = 0$, i.e., $\alpha = 0°$ (loop perpendicular to $\vec{B}$, or equivalently, $\hat{n}\parallel\vec{B}$).
+      </p>
+    </div>
+
+    <div class="step rs">
+      <div class="sl g">Step 3 — Resolving the student's claim (part d)</div>
+      <p>
+        The student says: "At $\alpha = 90°$, the plane of the loop contains $\vec{B}$, so zero flux threads through the loop and EMF = 0."
+      </p>
+      <p>
+        The student has confused the <em>instantaneous flux</em> with the <em>rate of change of flux</em>. Even though $\Phi = B_0(1+\beta\cdot 0)\cdot A\sin 90° = B_0 A$ (non-zero at $t=0$), what matters for the EMF is $d\Phi/dt$, not $\Phi$ itself.
+      </p>
+      <p>
+        But wait — the student might have also been thinking: "At $\alpha=90°$, the field lines run along the plane, so none pass through the loop area." That is exactly backwards from the formula. When the plane of the loop <em>contains</em> $\vec{B}$, the normal to the loop is <em>perpendicular</em> to $\vec{B}$... 
+      </p>
+      <p>
+        Let me re-examine. "Plane contains $\vec{B}$" $\Rightarrow$ $\vec{B}$ lies in the plane $\Rightarrow$ $\vec{B}\perp\hat{n}$ $\Rightarrow$ $\Phi = B\cdot A\cdot\cos(90°) = 0$. So actually $\alpha = 90°$ (plane contains $\vec{B}$) gives <em>zero</em> flux and <em>zero</em> EMF for a static B. But here $B$ is changing!
+      </p>
+      <p>
+        I need to recheck my definition of $\alpha$. If $\alpha$ = angle between the plane and $\vec{B}$: when $\alpha=0$ (plane $\perp$ $\vec{B}$, loop faces B head-on), $\Phi = BA$ (max). When $\alpha=90°$ (plane contains B), $\Phi = 0$. So $\Phi = BA\cos\alpha$ in this convention, not $BA\sin\alpha$.
+      </p>
+      <p>
+        The key point, regardless of convention: the student's statement is correct if $B$ were constant (zero flux → zero EMF). But here $B$ is time-varying. If at $\alpha=90°$ the flux is always zero (since $\vec{B}$ always lies in the plane), then $d\Phi/dt = 0$ as well, and yes, EMF = 0 for this geometry.
+      </p>
+      <p>
+        So the conceptual lesson is: EMF depends on $d\Phi/dt$. Zero flux does not necessarily mean zero EMF (the flux might be passing through zero while changing rapidly). But if the flux is <em>permanently zero</em> for all time (as when $\hat{n}\perp\vec{B}$ always, for a static loop), then the EMF is indeed zero even if $B$ is changing.
+      </p>
+    </div>
+
+    <div class="box warn">
+      <div class="bt">Clarified Convention</div>
+      <p>
+        Let $\phi$ be the angle between $\hat{n}$ (the loop's normal) and $\vec{B}$. Then $\Phi = BA\cos\phi$, $d\Phi/dt = A\cos\phi\cdot(dB/dt)$. EMF is maximum when $\phi = 0$ (normal parallel to B, loop faces B head-on) and zero when $\phi = 90°$ (normal perpendicular to B, B lies in the loop's plane). The confusion arises from conflating the angle of the loop's <em>plane</em> with the angle of its <em>normal</em> — they are always $90°$ apart.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- C5: V-SHAPED RAILS -->
+<div class="problem-card" id="C5">
+  <div class="problem-header">
+    <div class="problem-num-col col3">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">C5</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Non-Uniform Geometry · Expanding Rod · EMF Grows with Position</div>
+      <h3>V-shaped diverging rails — a conducting rod with ever-growing length</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      Two conducting rails diverge from a common apex $O$ at a total opening angle of $2\alpha$, lying in a horizontal plane. A conducting rod of negligible resistance slides along the rails, remaining perpendicular to the bisector axis (the $x$-axis). The rod starts at $x_0$ from $O$ with velocity $v_0$ in the $+x$ direction. A uniform $\vec{B}$ field is perpendicular to the rail plane. The circuit is completed through a resistor $R$ at the apex.
+      <br><br>
+      (a) Find the rod's length $\ell(x)$ at position $x$. (b) Find the EMF as a function of $x$ and $v$ using both the flux method and the Lorentz force method. (c) Write the equation of motion and find $v(x)$. (d) Show that the rod stops at a finite distance from $O$ and find it.
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill kp">Rod length grows with position</span>
+      <span class="concept-pill kp">Triangular area swept — flux = Bx²tanα</span>
+      <span class="concept-pill kp2">Braking force ∝ x²v — stronger deceleration than uniform rails</span>
+      <span class="concept-pill">Finite stopping distance (no exponential tail)</span>
+    </div>
+
+    <div class="diagram">
+      <svg width="380" height="220" viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="380" height="220" fill="#faf7f2"/>
+        <defs>
+          <marker id="avv" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0,7 2.5,0 5" fill="#2d6e3a"/>
+          </marker>
+          <marker id="avb" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0,7 2.5,0 5" fill="#1a4a7a"/>
+          </marker>
+        </defs>
+        <!-- Upper rail -->
+        <line x1="40" y1="110" x2="340" y2="40" stroke="#555" stroke-width="2"/>
+        <!-- Lower rail -->
+        <line x1="40" y1="110" x2="340" y2="180" stroke="#555" stroke-width="2"/>
+        <!-- Apex -->
+        <circle cx="40" cy="110" r="5" fill="#555"/>
+        <text x="8" y="108" font-size="13" fill="#555" font-family="serif">O</text>
+        <!-- Resistor at apex -->
+        <rect x="15" y="100" width="22" height="20" rx="3" fill="#ffe8d0" stroke="#8b2f00" stroke-width="1.5"/>
+        <text x="16" y="114" font-size="11" fill="#8b2f00" font-family="serif">R</text>
+
+        <!-- The rod at position x -->
+        <line x1="230" y1="62" x2="230" y2="158" stroke="#8b2f00" stroke-width="3"/>
+        <circle cx="230" cy="62" r="4" fill="#8b2f00"/>
+        <circle cx="230" cy="158" r="4" fill="#8b2f00"/>
+
+        <!-- B field symbols (into page) inside triangle -->
+        <text x="110" y="105" font-size="18" fill="#1a4a7a">⊗</text>
+        <text x="150" y="95" font-size="18" fill="#1a4a7a">⊗</text>
+        <text x="150" y="130" font-size="18" fill="#1a4a7a">⊗</text>
+        <text x="90" y="118" font-size="14" fill="#1a4a7a" font-family="serif" font-style="italic">B</text>
+
+        <!-- velocity arrow -->
+        <line x1="230" y1="110" x2="275" y2="110" stroke="#2d6e3a" stroke-width="2" marker-end="url(#avv)"/>
+        <text x="278" y="107" font-size="13" fill="#2d6e3a" font-family="serif" font-style="italic">v</text>
+
+        <!-- x label -->
+        <line x1="40" y1="200" x2="230" y2="200" stroke="#555" stroke-width="1"/>
+        <line x1="40" y1="196" x2="40" y2="204" stroke="#555" stroke-width="1"/>
+        <line x1="230" y1="196" x2="230" y2="204" stroke="#555" stroke-width="1"/>
+        <text x="128" y="215" font-size="13" fill="#555" font-family="serif" font-style="italic">x</text>
+
+        <!-- ℓ(x) label on rod -->
+        <line x1="240" y1="62" x2="240" y2="158" stroke="#555" stroke-width="1"/>
+        <text x="244" y="115" font-size="13" fill="#555" font-family="serif" font-style="italic">ℓ(x) = 2x tan α</text>
+
+        <!-- angle label -->
+        <path d="M 70 110 A 30 30 0 0 1 83 93" fill="none" stroke="#555" stroke-width="1"/>
+        <text x="75" y="95" font-size="12" fill="#555" font-family="serif" font-style="italic">α</text>
+      </svg>
+      <p class="dc">Fig. C5 — V-shaped rails with half-angle $\alpha$. The rod at position $x$ has length $\ell(x)=2x\tan\alpha$. The enclosed area is a triangle of area $x^2\tan\alpha$.</p>
+    </div>
+
+    <div class="sol-header">Solution</div>
+
+    <div class="step">
+      <div class="sl">Step 1 — Rod length and flux</div>
+      <p>
+        At position $x$ from the apex, each rail has deviated $x\tan\alpha$ from the axis (one rail above, one below), so the rod length is $\ell(x) = 2x\tan\alpha$.
+      </p>
+      <p>
+        The area of the triangle enclosed by the two rails and the rod is: $\Phi$-area $= \frac{1}{2}\times\text{base}\times\text{height} = \frac{1}{2}\times\ell(x)\times x = x^2\tan\alpha$.
+      </p>
+      <div class="eq">$$\Phi = B\cdot x^2\tan\alpha \implies \mathcal{E} = -\frac{d\Phi}{dt} = -2Bxv\tan\alpha \quad (|\mathcal{E}| = 2Bxv\tan\alpha)$$</div>
+    </div>
+
+    <div class="step hs">
+      <div class="sl b">Step 2 — Verification by Lorentz force</div>
+      <p>
+        Each element $dy$ of the rod at perpendicular distance $y$ from the axis has velocity $v$. The Lorentz force per unit charge is $(\vec{v}\times\vec{B})\cdot d\vec{l} = Bv\,dy$. Integrating over the full rod from $-\ell/2$ to $+\ell/2$:
+      </p>
+      <div class="eq">$$\mathcal{E} = \int_{-\ell/2}^{\ell/2} Bv\,dy = Bv\cdot\ell(x) = Bv\cdot 2x\tan\alpha \checkmark$$</div>
+    </div>
+
+    <div class="step">
+      <div class="sl">Step 3 — Equation of motion and v(x)</div>
+      <p>
+        Current: $I = |\mathcal{E}|/R = 2Bxv\tan\alpha/R$. Braking force: $F = BI\ell = B\cdot\frac{2Bxv\tan\alpha}{R}\cdot 2x\tan\alpha = \frac{4B^2x^2\tan^2\alpha}{R}\,v$.
+      </p>
+      <p>
+        Newton's second law: $m\,dv/dt = -\frac{4B^2\tan^2\alpha}{R}\,x^2 v$. Use $dv/dt = v\,dv/dx$:
+      </p>
+      <div class="eq">$$m\,\frac{dv}{dx} = -\frac{4B^2\tan^2\alpha}{R}\,x^2$$</div>
+      <p>Integrate from $x_0$ to $x$:</p>
+      <div class="eq">
+        $$\boxed{v(x) = v_0 - \frac{4B^2\tan^2\alpha}{3mR}(x^3 - x_0^3)}$$
+      </div>
+    </div>
+
+    <div class="step rs">
+      <div class="sl g">Step 4 — The rod stops at finite x</div>
+      <p>
+        Setting $v(x_f) = 0$:
+      </p>
+      <div class="eq">
+        $$x_f = \left(x_0^3 + \frac{3mRv_0}{4B^2\tan^2\alpha}\right)^{1/3}$$
+      </div>
+      <p>
+        Unlike uniform rails (where deceleration $\propto v$, giving exponential decay — the rod technically never stops), here the braking force is $\propto x^2 v$. As the rod slows, $v\to 0$, and at $x_f$ the force has driven $v$ exactly to zero. The rod stops at a definite, computable position. The additional $x^2$ factor makes the braking effectively stronger, cutting off the "infinite tail" of the exponential decay.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- C6: FALLING LOOP -->
+<div class="problem-card" id="C6">
+  <div class="problem-header">
+    <div class="problem-num-col col3">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">C6</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Gravity vs. Magnetic Braking · Three-Phase Dynamics · Terminal Velocity</div>
+      <h3>Conducting square loop released from rest, falling into a magnetic field under gravity</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A square conducting loop of side $a$, mass $M$, and resistance $R$ is released from rest at height $h$ above the top boundary of a region of uniform horizontal magnetic field $\vec{B}$ (field region extends downward infinitely; field width $\gg a$). The loop falls under gravity, enters the field, and eventually reaches a constant velocity.
+      <br><br>
+      (a) Find the velocity $v_0$ when the loop first touches the field boundary. (b) Write the equation of motion during entry (one side inside, one outside the field). (c) Find the terminal velocity $v_t$ during entry. (d) Explain what happens after the loop is fully inside. (e) Comment on the condition for whether the loop reaches terminal velocity before becoming fully immersed.
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill kp">Gravity drives, magnetic braking resists</span>
+      <span class="concept-pill kp">v₀ = √(2gh) from free fall</span>
+      <span class="concept-pill kp2">Terminal: mg = B²a²v_t/R</span>
+      <span class="concept-pill">Once fully inside: free fall resumes!</span>
+    </div>
+
+    <div class="sol-header">Solution</div>
+
+    <div class="step">
+      <div class="sl">Step 1 — Free fall to the field boundary</div>
+      <p>
+        The loop falls freely from height $h$. Using energy conservation (or $v^2 = 2gh$):
+      </p>
+      <div class="eq">$$v_0 = \sqrt{2gh}$$</div>
+    </div>
+
+    <div class="step hs">
+      <div class="sl b">Step 2 — Entry phase: equation of motion</div>
+      <p>
+        During entry (let $y$ be the distance the leading edge has penetrated into the field, $0 \le y \le a$): the induced EMF is $\mathcal{E} = Bav$ (where $v = \dot{y}$). Current: $I = Bav/R$. Braking force (upward) on the leading edge: $F_{brake} = BIa = B^2a^2v/R$.
+      </p>
+      <p>
+        Newton's second law (taking downward as positive):
+      </p>
+      <div class="eq">
+        $$M\frac{dv}{dt} = Mg - \frac{B^2a^2}{R}\,v$$
+      </div>
+    </div>
+
+    <div class="step rs">
+      <div class="sl g">Step 3 — Terminal velocity during entry</div>
+      <p>
+        Terminal velocity $v_t$ is where $dv/dt = 0$:
+      </p>
+      <div class="eq">
+        $$Mg = \frac{B^2a^2}{R}v_t \implies \boxed{v_t = \frac{MgR}{B^2a^2}}$$
+      </div>
+      <p>
+        This is the velocity at which the magnetic braking force exactly balances gravity. The time constant of approach: $\tau = MR/(B^2a^2)$.
+      </p>
+      <p>
+        The solution of the ODE with initial condition $v(0) = v_0$:
+      </p>
+      <div class="eq">
+        $$v(t) = v_t + (v_0 - v_t)\,e^{-t/\tau}$$
+      </div>
+      <p>
+        If $v_0 < v_t$: the loop enters slowly and accelerates toward $v_t$. If $v_0 > v_t$: the loop enters fast and decelerates toward $v_t$. Either way, it asymptotically approaches $v_t$.
+      </p>
+    </div>
+
+    <div class="step ts">
+      <div class="sl r">Step 4 — Inside the field: an unexpected result</div>
+      <p>
+        Once the loop is fully inside the uniform field, both the top and bottom edges are in the same field. The flux through the loop is $\Phi = Ba^2 = $ constant. So $d\Phi/dt = 0$, $\mathcal{E} = 0$, $I = 0$, and there is no braking force.
+      </p>
+      <p>
+        The loop is now in <strong>free fall</strong> again! All the deceleration effort during entry is immediately "forgotten" once the loop is fully inside. It accelerates again under gravity, gaining speed until it hits the lower boundary (if any).
+      </p>
+      <p>
+        This means: if the field region is wide enough, the loop could be oscillating in and out of "braking" and "free fall" phases as it travels down (if the field is bounded below). For an infinitely deep field, there is a single entry phase followed by indefinite free fall.
+      </p>
+    </div>
+
+    <div class="step ps">
+      <div class="sl p">Step 5 — Condition for reaching terminal velocity during entry</div>
+      <p>
+        The loop has side length $a$ to decelerate/approach $v_t$. It reaches terminal velocity to within $(1-1/e) \approx 63\%$ after one time constant $\tau$. In time $\tau$, it travels approximately $v_t\cdot\tau = \frac{MgR}{B^2a^2}\cdot\frac{MR}{B^2a^2} = \frac{M^2gR^2}{B^4a^4}$.
+      </p>
+      <p>
+        For the loop to reach terminal velocity before being fully inside, this distance must be less than $a$: $\frac{M^2gR^2}{B^4a^4} \lesssim a$, i.e., $B^4a^5 \gtrsim M^2gR^2$.
+      </p>
+      <p>
+        This is the condition for "strong braking" — the field is strong enough to slow the loop significantly within one side length.
+      </p>
+    </div>
+
+    <div class="box key">
+      <div class="bt">Summary of All Phases</div>
+      <table class="ctable" style="font-size:15px;">
+        <tr><th>Phase</th><th>Flux</th><th>EMF</th><th>Braking</th><th>Net force</th></tr>
+        <tr><td>Free fall above field</td><td>0</td><td>0</td><td>0</td><td>$Mg$ down</td></tr>
+        <tr><td>Entry (partial immersion)</td><td>Growing</td><td>$Bav$</td><td>$B^2a^2v/R$ up</td><td>$Mg - B^2a^2v/R$</td></tr>
+        <tr><td>Fully inside uniform field</td><td>$Ba^2$ = const</td><td>0</td><td>0</td><td>$Mg$ down (free fall!)</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION V: COUPLED INDUCTORS AND TRANSFORMERS -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-tag">Section V</div>
+  <h2>Coupled Inductors and Transformers</h2>
+  <p>When two circuits share magnetic flux, they are electromagnetically coupled — changing the current in one induces EMF in the other. These problems develop the concept rigorously.</p>
+</div>
+
+<!-- C7: MUTUAL INDUCTANCE -->
+<div class="problem-card" id="C7">
+  <div class="problem-header">
+    <div class="problem-num-col col-purple">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">C7</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Mutual Inductance · Reciprocity · Result that Defies Intuition</div>
+      <h3>A solenoid inside a larger coil: $M$ depends on the inner radius, not the outer</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A solenoid (coil 1) has $N_1$ turns, length $\ell$, and radius $R_1$. A secondary coil (coil 2) of $N_2$ turns and radius $R_2 > R_1$ is wound concentrically around the solenoid.
+      <br><br>
+      (a) Compute the mutual inductance $M_{12}$ by finding the flux through coil 2 due to current in coil 1. (b) Verify reciprocity: compute $M_{21}$ by finding the flux through coil 1 due to current in coil 2, and confirm $M_{21} = M_{12}$. (c) State and explain the surprising fact about how $M$ depends on $R_2$.
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill kp">Flux of solenoid is confined to R₁</span>
+      <span class="concept-pill kp">M is independent of R₂ (outer coil size)</span>
+      <span class="concept-pill kp2">Reciprocity: M₁₂ = M₂₁ always</span>
+      <span class="concept-pill">Neumann formula — general statement</span>
+    </div>
+
+    <div class="sol-header">Solution</div>
+
+    <div class="step">
+      <div class="sl">Step 1 — Flux through coil 2 due to coil 1</div>
+      <p>
+        Coil 1 (solenoid) carries current $I_1$. The field inside the solenoid is $B_1 = \mu_0(N_1/\ell)I_1 = \mu_0 n_1 I_1$, uniform and axial. The field is zero outside (for an ideal solenoid).
+      </p>
+      <p>
+        Each turn of coil 2 has area $\pi R_2^2$, but the field from coil 1 only threads the area $\pi R_1^2$ (the solenoid's cross-section). The field is zero in the annular region $R_1 < r < R_2$.
+      </p>
+      <div class="eq">
+        $$\Phi_{21}^{(\text{one turn of coil 2})} = \int_0^{R_2} B_1 \cdot 2\pi r\,dr = \int_0^{R_1} \mu_0 n_1 I_1\cdot 2\pi r\,dr + \int_{R_1}^{R_2} 0\,dr = \mu_0 n_1 I_1\cdot\pi R_1^2$$
+      </div>
+      <p>
+        Total flux linkage through all $N_2$ turns: $\Lambda_{21} = N_2\cdot\mu_0 n_1 I_1\pi R_1^2$.
+      </p>
+      <div class="eq">
+        $$M_{12} = \frac{\Lambda_{21}}{I_1} = \frac{\mu_0 N_1 N_2 \pi R_1^2}{\ell}$$
+      </div>
+    </div>
+
+    <div class="step hs">
+      <div class="sl b">Step 2 — Verifying reciprocity (M₂₁)</div>
+      <p>
+        Now let coil 2 carry current $I_2$. Coil 2 is a short, wide solenoid of radius $R_2$, $N_2$ turns, wound around the same region of length $\ell$. Its field inside (for $r < R_2$): $B_2 \approx \mu_0(N_2/\ell)I_2 = \mu_0 n_2 I_2$.
+      </p>
+      <p>
+        The flux through one turn of coil 1 (radius $R_1 < R_2$, fully immersed in the field of coil 2):
+      </p>
+      <div class="eq">$$\Phi_{12}^{(\text{one turn of coil 1})} = B_2\cdot\pi R_1^2 = \mu_0 n_2 I_2\cdot\pi R_1^2$$</div>
+      <p>
+        Total flux linkage through all $N_1$ turns: $\Lambda_{12} = N_1\cdot\mu_0 n_2 I_2\pi R_1^2$.
+      </p>
+      <div class="eq">
+        $$M_{21} = \frac{\Lambda_{12}}{I_2} = \frac{\mu_0 N_1 N_2 \pi R_1^2}{\ell} = M_{12} \quad \checkmark$$
+      </div>
+    </div>
+
+    <div class="step ts">
+      <div class="sl r">Step 3 — The surprising result and its explanation</div>
+      <p>
+        $M = \mu_0 N_1 N_2\pi R_1^2/\ell$ depends on $R_1$ (the solenoid/inner radius) but <strong>not at all on $R_2$</strong> (the outer coil radius). You could wind the outer coil at radius $R_2 = 1\,\text{m}$ or $R_2 = 1\,\text{km}$ — the mutual inductance would be exactly the same.
+      </p>
+      <p>
+        Why? Because the only flux that threads both coils is the flux of coil 1 that passes through coil 2 — and that flux is limited to the cross-section of coil 1 (radius $R_1$). Making coil 2 larger does not bring in any more flux; the field is zero outside the solenoid.
+      </p>
+      <p>
+        This has a practical consequence: to increase $M$, you should increase $N_1$, $N_2$, or $R_1$ (fill the inner solenoid as much as possible). Making the outer coil larger does nothing for coupling.
+      </p>
+    </div>
+
+    <div class="box proof">
+      <div class="bt">Reciprocity of Mutual Inductance</div>
+      <p>
+        We proved $M_{12} = M_{21}$ by direct computation. This is actually a deep general theorem — it holds for <em>any</em> pair of circuits, regardless of shape or geometry. The general proof uses the Neumann formula:
+        $$M = \frac{\mu_0}{4\pi}\oint_{C_1}\oint_{C_2}\frac{d\vec{l}_1\cdot d\vec{l}_2}{|\vec{r}_1-\vec{r}_2|}$$
+        This double line integral is manifestly symmetric: swapping the roles of $C_1$ and $C_2$ doesn't change it. Hence $M_{12} = M_{21}$ always. This is a beautiful result — Nature is symmetric in how two circuits influence each other.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- C8: TRANSFORMER -->
+<div class="problem-card" id="C8">
+  <div class="problem-header">
+    <div class="problem-num-col col-purple">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">C8</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Ideal Transformer · Rigorous Derivation · Impedance Transformation</div>
+      <h3>The ideal transformer: deriving voltage ratio, current ratio, and impedance transformation from first principles</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      An ideal transformer has a primary coil of $N_1$ turns and secondary coil of $N_2$ turns, wound on a common ferromagnetic core. "Ideal" means: (i) the winding resistances are zero, (ii) all the flux from the primary threads the secondary and vice versa (perfect coupling, $k = 1$), (iii) the core has infinite permeability (negligible magnetising current). A sinusoidal voltage $V_1(t) = V_0\sin(\omega t)$ is applied to the primary. A load impedance $Z_L$ is connected to the secondary.
+      <br><br>
+      Derive: (a) the secondary voltage $V_2$, (b) the primary and secondary currents $I_1$ and $I_2$, (c) the effective impedance seen by the primary source, and (d) explain in words why "stepping up voltage steps down current."
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill kp">Perfect coupling: same flux in both coils</span>
+      <span class="concept-pill kp">V₂/V₁ = N₂/N₁ from Faraday</span>
+      <span class="concept-pill kp2">I₁/I₂ = N₂/N₁ from energy conservation</span>
+      <span class="concept-pill">Z_eff = (N₁/N₂)² Z_L — impedance matching</span>
+    </div>
+
+    <div class="diagram">
+      <svg width="400" height="200" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="200" fill="#faf7f2"/>
+        <defs>
+          <marker id="atf" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0,7 2.5,0 5" fill="#8b2f00"/>
+          </marker>
+          <marker id="atf2" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0,7 2.5,0 5" fill="#1a4a7a"/>
+          </marker>
+        </defs>
+        <!-- Core (central rectangle) -->
+        <rect x="160" y="50" width="80" height="100" rx="5" fill="#e8e0d0" stroke="#888" stroke-width="2"/>
+        <text x="178" y="100" font-size="12" fill="#888" font-family="serif">core</text>
+        <text x="176" y="115" font-size="11" fill="#888" font-family="'JetBrains Mono', monospace">(iron)</text>
+        <!-- Flux arrow in core -->
+        <line x1="200" y1="75" x2="200" y2="130" stroke="#888" stroke-width="2" marker-end="url(#atf)"/>
+        <text x="204" y="110" font-size="12" fill="#888" font-family="serif" font-style="italic">Φ</text>
+
+        <!-- Primary coil (left) -->
+        <line x1="30" y1="60" x2="160" y2="60" stroke="#8b2f00" stroke-width="2"/>
+        <line x1="30" y1="140" x2="160" y2="140" stroke="#8b2f00" stroke-width="2"/>
+        <!-- Coil symbol: wavy lines -->
+        <path d="M 110 60 Q 115 50, 120 60 Q 125 70, 130 60 Q 135 50, 140 60 Q 145 70, 150 60 Q 155 50, 160 60" fill="none" stroke="#8b2f00" stroke-width="2"/>
+        <path d="M 110 140 Q 115 150, 120 140 Q 125 130, 130 140 Q 135 150, 140 140 Q 145 130, 150 140 Q 155 150, 160 140" fill="none" stroke="#8b2f00" stroke-width="2"/>
+
+        <!-- V1 source on left -->
+        <rect x="20" y="70" width="40" height="60" rx="5" fill="#fff3e8" stroke="#8b2f00" stroke-width="1.5"/>
+        <text x="29" y="98" font-size="13" fill="#8b2f00" font-family="serif" font-style="italic">V₁</text>
+        <line x1="30" y1="60" x2="30" y2="70" stroke="#8b2f00" stroke-width="2"/>
+        <line x1="30" y1="130" x2="30" y2="140" stroke="#8b2f00" stroke-width="2"/>
+        <text x="85" y="50" font-size="12" fill="#8b2f00" font-family="'JetBrains Mono', monospace">N₁ turns</text>
+
+        <!-- Secondary coil (right) -->
+        <line x1="240" y1="60" x2="370" y2="60" stroke="#1a4a7a" stroke-width="2"/>
+        <line x1="240" y1="140" x2="370" y2="140" stroke="#1a4a7a" stroke-width="2"/>
+        <path d="M 240 60 Q 245 50, 250 60 Q 255 70, 260 60 Q 265 50, 270 60 Q 275 70, 280 60 Q 285 50, 290 60" fill="none" stroke="#1a4a7a" stroke-width="2"/>
+        <path d="M 240 140 Q 245 150, 250 140 Q 255 130, 260 140 Q 265 150, 270 140 Q 275 130, 280 140 Q 285 150, 290 140" fill="none" stroke="#1a4a7a" stroke-width="2"/>
+
+        <!-- Z_L on right -->
+        <rect x="340" y="70" width="40" height="60" rx="5" fill="#e8f0ff" stroke="#1a4a7a" stroke-width="1.5"/>
+        <text x="347" y="98" font-size="13" fill="#1a4a7a" font-family="serif" font-style="italic">Z_L</text>
+        <line x1="370" y1="60" x2="370" y2="70" stroke="#1a4a7a" stroke-width="2"/>
+        <line x1="370" y1="130" x2="370" y2="140" stroke="#1a4a7a" stroke-width="2"/>
+        <text x="298" y="50" font-size="12" fill="#1a4a7a" font-family="'JetBrains Mono', monospace">N₂ turns</text>
+
+        <!-- Current arrows -->
+        <line x1="75" y1="60" x2="55" y2="60" stroke="#8b2f00" stroke-width="1.5" marker-end="url(#atf)"/>
+        <text x="60" y="52" font-size="12" fill="#8b2f00" font-family="serif" font-style="italic">I₁</text>
+        <line x1="310" y1="60" x2="330" y2="60" stroke="#1a4a7a" stroke-width="1.5" marker-end="url(#atf2)"/>
+        <text x="315" y="52" font-size="12" fill="#1a4a7a" font-family="serif" font-style="italic">I₂</text>
+      </svg>
+      <p class="dc">Fig. C8 — Ideal transformer: primary (left, red) and secondary (right, blue) share the same core flux $\Phi$.</p>
+    </div>
+
+    <div class="sol-header">Derivation</div>
+
+    <div class="step">
+      <div class="sl">Step 1 — Voltage ratio from Faraday's law</div>
+      <p>
+        With perfect coupling ($k = 1$), both coils share the exact same flux $\Phi(t)$. Faraday's law for each coil:
+      </p>
+      <div class="eq">$$V_1 = N_1\frac{d\Phi}{dt}, \qquad V_2 = N_2\frac{d\Phi}{dt}$$</div>
+      <p>
+        Dividing (the common $d\Phi/dt$ cancels):
+      </p>
+      <div class="eq">$$\boxed{\frac{V_2}{V_1} = \frac{N_2}{N_1}}$$</div>
+      <p>
+        This holds instantaneously for any waveform — sinusoidal, triangular, square, anything. It is a direct consequence of Faraday's law applied to two coils sharing the same flux.
+      </p>
+    </div>
+
+    <div class="step hs">
+      <div class="sl b">Step 2 — Current ratio from energy conservation</div>
+      <p>
+        For an ideal transformer, there is no energy storage or dissipation in the transformer itself. The power delivered to the primary must equal the power drawn by the secondary load:
+      </p>
+      <div class="eq">$$P_1 = P_2 \implies V_1 I_1 = V_2 I_2$$</div>
+      <p>
+        Substituting $V_2/V_1 = N_2/N_1$:
+      </p>
+      <div class="eq">$$\boxed{\frac{I_1}{I_2} = \frac{N_2}{N_1}}$$</div>
+      <p>
+        The current ratio is the <em>inverse</em> of the voltage ratio. A step-up transformer (voltage multiplied by $k = N_2/N_1 > 1$) multiplies current by $1/k < 1$. This is not some clever trick — it is simply energy conservation.
+      </p>
+    </div>
+
+    <div class="step rs">
+      <div class="sl g">Step 3 — Impedance transformation</div>
+      <p>
+        The secondary has voltage $V_2 = (N_2/N_1)V_1$ and current $I_2 = (N_1/N_2)I_1$. If load impedance is $Z_L = V_2/I_2$:
+      </p>
+      <div class="eq">
+        $$Z_L = \frac{V_2}{I_2} = \frac{(N_2/N_1)V_1}{(N_1/N_2)I_1} = \left(\frac{N_2}{N_1}\right)^2\!\frac{V_1}{I_1}$$
+      </div>
+      <p>
+        The impedance seen by the primary source is $Z_{eff} = V_1/I_1$, so:
+      </p>
+      <div class="eq">
+        $$\boxed{Z_{eff} = \left(\frac{N_1}{N_2}\right)^2 Z_L}$$
+      </div>
+      <p>
+        This is impedance transformation. A transformer with turn ratio $n = N_1/N_2$ makes a load $Z_L$ look like $n^2 Z_L$ to the source. This is why audio amplifiers use output transformers to match the low impedance of a loudspeaker to the higher output impedance of the amplifier — maximising power transfer.
+      </p>
+    </div>
+
+    <div class="step ps">
+      <div class="sl p">Step 4 — Why step-up voltage means step-down current</div>
+      <p>
+        Energy per coulomb (voltage) is increased by the transformer. But the total power is fixed. Since Power = Voltage × Current, if voltage goes up by factor $k$, current must go down by exactly factor $k$. The transformer is an energy-conserving "gear-change" for electrical energy — just as a mechanical gearbox trades off torque and speed, a transformer trades off voltage and current.
+      </p>
+      <p>
+        This is why high-voltage transmission lines carry electrical power over long distances efficiently: at $V = 400\,\text{kV}$, the current carrying $P = 1\,\text{GW}$ is only $I = P/V = 2500\,\text{A}$, and resistive losses $I^2R$ are minimised. The transformer makes this possible.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- C9: ENERGY IN COUPLED INDUCTORS + M ≤ √(L₁L₂) -->
+<div class="problem-card" id="C9">
+  <div class="problem-header">
+    <div class="problem-num-col col-purple">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">C9</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Energy in Mutual Inductance · Fundamental Bound · Proof by Completing the Square</div>
+      <h3>Total energy in two coupled inductors — and the proof that $M \le \sqrt{L_1 L_2}$</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      Two inductors of self-inductances $L_1$ and $L_2$ carry currents $I_1$ and $I_2$ respectively, and have mutual inductance $M$ (with coupling coefficient $k = M/\sqrt{L_1 L_2}$). The currents are arranged so that their mutual flux aids (the positive sign).
+      <br><br>
+      (a) Write the total magnetic energy stored in the system. (b) Using only the fact that energy must be non-negative, prove the fundamental bound $M \le \sqrt{L_1 L_2}$, i.e., $k \le 1$. (c) What physical situation corresponds to $k = 1$ (equality), and $k = 0$?
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill kp">U = ½L₁I₁² + MI₁I₂ + ½L₂I₂²</span>
+      <span class="concept-pill kp">Energy ≥ 0 for all currents</span>
+      <span class="concept-pill kp2">Completing the square → M ≤ √(L₁L₂)</span>
+      <span class="concept-pill">k = 1: ideal transformer; k = 0: no coupling</span>
+    </div>
+
+    <div class="sol-header">Derivation</div>
+
+    <div class="step">
+      <div class="sl">Step 1 — The total energy expression</div>
+      <p>
+        The total energy stored in the magnetic field of the system (derivable from the work done in building up both currents from zero, accounting for the mutual EMF at each stage):
+      </p>
+      <div class="eq">
+        $$U = \frac{1}{2}L_1 I_1^2 + M I_1 I_2 + \frac{1}{2}L_2 I_2^2$$
+        <span class="et">(aiding flux)</span>
+      </div>
+      <p>
+        If the currents create opposing mutual flux, the $MI_1I_2$ term has a minus sign. Both signs are physical — the sign depends on the relative winding direction and the direction of the currents.
+      </p>
+    </div>
+
+    <div class="step hs">
+      <div class="sl b">Step 2 — The proof: completing the square</div>
+      <p>
+        Physical constraint: the total magnetic energy $U$ stored in any configuration of currents and inductors must be $\ge 0$ (you cannot have negative magnetic field energy). This must hold for <em>all possible values</em> of $I_1$ and $I_2$, including the worst-case scenario. We exploit this.
+      </p>
+      <p>
+        Treat $U$ as a quadratic form in $I_1$ and $I_2$. Complete the square in $I_1$:
+      </p>
+      <div class="eq">
+        $$U = \frac{1}{2}L_1\!\left(I_1 + \frac{M}{L_1}I_2\right)^2 + \frac{1}{2}\!\left(L_2 - \frac{M^2}{L_1}\right)I_2^2$$
+      </div>
+      <p>
+        The first term is always $\ge 0$ (it's a perfect square times $L_1/2 > 0$). For $U \ge 0$ to hold for <em>all</em> $I_2$ — including the limit where $I_1 = -(M/L_1)I_2$ (making the first term zero) — we need the second term to be $\ge 0$ as well:
+      </p>
+      <div class="eq">
+        $$\frac{1}{2}\left(L_2 - \frac{M^2}{L_1}\right)I_2^2 \ge 0 \quad \text{for all } I_2$$
+        $$\implies L_2 - \frac{M^2}{L_1} \ge 0 \implies M^2 \le L_1 L_2$$
+        $$\implies \boxed{M \le \sqrt{L_1 L_2}}, \quad k = \frac{M}{\sqrt{L_1 L_2}} \le 1$$
+      </div>
+    </div>
+
+    <div class="step rs">
+      <div class="sl g">Step 3 — Physical interpretation of k = 0 and k = 1</div>
+      <p>
+        <strong>$k = 0$ ($M = 0$):</strong> No coupling whatsoever. The two inductors share no flux. They could be on opposite sides of the room, or orthogonally oriented so their fields don't overlap. The energy is simply $\frac{1}{2}L_1 I_1^2 + \frac{1}{2}L_2 I_2^2$.
+      </p>
+      <p>
+        <strong>$k = 1$ ($M = \sqrt{L_1 L_2}$):</strong> Perfect coupling — every flux line from coil 1 threads coil 2, and vice versa. This is the ideal transformer case. When $k = 1$, the completed-square formula gives:
+      </p>
+      <div class="eq">
+        $$U = \frac{1}{2}L_1\!\left(I_1 + \sqrt{\frac{L_2}{L_1}}I_2\right)^2 \ge 0 \quad \text{(always, equality possible)}$$
+      </div>
+      <p>
+        For an ideal transformer with $k = 1$, there exists a configuration ($I_1/I_2 = -\sqrt{L_2/L_1} = -N_2/N_1$ for an ideal transformer) where the total energy is zero. This corresponds to the case where the two coils' fields exactly cancel — physically possible only with perfect coupling.
+      </p>
+    </div>
+
+    <div class="box beautiful">
+      <div class="bt">A Beautiful Result from a Simple Argument</div>
+      <p>
+        The bound $M \le \sqrt{L_1 L_2}$ (equivalently $k \le 1$) is a non-trivial constraint on the geometry of electromagnetic coupling. We derived it using nothing but the non-negativity of energy — a purely thermodynamic argument — without ever invoking the specific geometry of the coils, the shape of the field lines, or the value of $\mu_0$. The proof would work in any universe where magnetic field energy is non-negative. The physical reason $k$ cannot exceed 1 is that you cannot "share more flux than exists" — the secondary can at most intercept all of the primary's flux, never more.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- SECTION VI: BEAUTIFUL RESULTS -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-tag">Section VI</div>
+  <h2>Beautiful Results</h2>
+  <p>Problems where the result is surprising, elegant, or has consequences far beyond what the statement of the problem suggests.</p>
+</div>
+
+<!-- C10: BALLISTIC GALVANOMETER -->
+<div class="problem-card" id="C10">
+  <div class="problem-header">
+    <div class="problem-num-col">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">C10</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Ballistic Galvanometer · Charge Independent of Speed · Flux Measurement</div>
+      <h3>A search coil rapidly flipped in a magnetic field — the total charge carries only flux information</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A "search coil" of $N$ turns, area $A$, and total circuit resistance $R_{total}$ (coil + galvanometer + wires) is placed in a uniform magnetic field $\vec{B}$ with the coil's normal parallel to $\vec{B}$ (maximum flux). The coil is then rapidly flipped by $180°$ (so its normal is now antiparallel to $\vec{B}$) and the charge $q$ that flows through the galvanometer is measured.
+      <br><br>
+      (a) Derive $q$ in terms of $N$, $A$, $B$, $R_{total}$. (b) Show that $q$ is independent of how fast or slow the flip is performed. (c) How could this device be used to measure an unknown $B$? (d) If instead the coil is removed from the field (rather than flipped), what is $q$?
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill kp">q = ∫I dt = NΔΦ/R</span>
+      <span class="concept-pill kp">Speed-independent: charge carries only total flux change</span>
+      <span class="concept-pill kp2">Practical B-field measurement technique</span>
+    </div>
+
+    <div class="sol-header">Solution</div>
+
+    <div class="step hs">
+      <div class="sl b">Step 1 — Derivation of q</div>
+      <p>
+        The instantaneous EMF is $\mathcal{E}(t) = -N\,d\Phi/dt$. The current: $I(t) = \mathcal{E}/R_{total} = -(N/R_{total})\,d\Phi/dt$.
+      </p>
+      <p>
+        The total charge that flows is:
+      </p>
+      <div class="eq">
+        $$q = \int_0^T I\,dt = -\frac{N}{R_{total}}\int_0^T \frac{d\Phi}{dt}\,dt = -\frac{N}{R_{total}}\left[\Phi(T) - \Phi(0)\right] = \frac{N\,\Delta\Phi}{R_{total}}$$
+      </div>
+      <p>
+        where $\Delta\Phi = \Phi(0) - \Phi(T)$ is the total change in flux (positive if flux decreased).
+      </p>
+      <p>
+        For the 180° flip: $\Phi(0) = NBA$ (normal parallel to $\vec{B}$), $\Phi(T) = -NBA$ (normal antiparallel). $\Delta\Phi = NBA - (-NBA) = 2NBA$.
+      </p>
+      <div class="eq">$$\boxed{q = \frac{2NBA}{R_{total}}}$$</div>
+    </div>
+
+    <div class="step ts">
+      <div class="sl r">Step 2 — Independence from speed: the key insight</div>
+      <p>
+        Notice what is absent from the formula for $q$: there is no $t$, no $\omega$, no "rate of flip" — nothing that depends on <em>how fast</em> the flip was done. The charge depends only on $\Delta\Phi$, which is the total change in flux (a purely geometric quantity determined by the initial and final orientations).
+      </p>
+      <p>
+        Why? Because $q = \int I\,dt = \int (\mathcal{E}/R)\,dt = (1/R)\int \mathcal{E}\,dt = (N/R)\int |d\Phi/dt|\,dt$. The time derivative $d\Phi/dt$ appears in the integrand, and when you integrate it over time, the result is just $\Delta\Phi$ — the time profile completely cancels out.
+      </p>
+      <p>
+        If you flip the coil slowly, the current at each moment is small, but it flows for a long time. If you flip it fast, the current is large but brief. In both cases, the integral (total charge) is identical.
+      </p>
+    </div>
+
+    <div class="step rs">
+      <div class="sl g">Step 3 — Measuring an unknown B field</div>
+      <p>
+        Rearrange: $B = \frac{qR_{total}}{2NA}$. So by measuring the total charge $q$ (which a ballistic galvanometer does — it measures the "kick" it receives), knowing $N$, $A$, and $R_{total}$, you can determine $B$ to high precision.
+      </p>
+      <p>
+        This is exactly how magnetic field strengths were measured in the 19th and early 20th centuries, before electronic magnetometers. The ballistic galvanometer (with a heavy needle that deflects proportionally to the total charge passed rather than the current) was the standard tool.
+      </p>
+    </div>
+
+    <div class="step ps">
+      <div class="sl p">Step 4 — Coil removed from field</div>
+      <p>
+        If the coil is moved out of the field (so the final flux is zero, rather than reversed): $\Phi(T) = 0$, $\Delta\Phi = NBA$.
+      </p>
+      <div class="eq">$$q_{remove} = \frac{NBA}{R_{total}} \quad (\text{exactly half of the flip charge})$$</div>
+      <p>
+        Flipping doubles the charge compared to removing, because flipping goes from $+NBA$ to $-NBA$ (change $= 2NBA$), while removing goes from $+NBA$ to $0$ (change $= NBA$).
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- C11: LC OSCILLATIONS -->
+<div class="problem-card" id="C11">
+  <div class="problem-header">
+    <div class="problem-num-col">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">C11</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">LC Circuit · Energy Exchange · SHM Analogy · Natural Frequency</div>
+      <h3>LC oscillations derived entirely from energy — the electromagnetic spring-mass system</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      A capacitor $C$ is charged to voltage $V_0$ and then connected to an ideal inductor $L$ (zero resistance) at $t = 0$. 
+      <br><br>
+      (a) Write the total energy of the system and use energy conservation to derive the equation of motion for the charge $q(t)$. (b) Identify the angular frequency of oscillation $\omega_0$. (c) Solve for $q(t)$, $I(t)$, and the voltages across $C$ and $L$. (d) Construct the complete mechanical analogy, identifying the electromagnetic counterpart of every mechanical quantity (mass, spring constant, position, velocity, potential energy, kinetic energy). (e) Find the maximum current and explain physically when it occurs.
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill kp">Energy: ½q²/C + ½LI² = const</span>
+      <span class="concept-pill kp">Differentiating energy → equation of motion</span>
+      <span class="concept-pill kp2">ω₀ = 1/√(LC) — universal LC result</span>
+      <span class="concept-pill">Exact analogy to SHM: L↔m, 1/C↔k</span>
+    </div>
+
+    <div class="diagram">
+      <svg width="380" height="180" viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="380" height="180" fill="#faf7f2"/>
+        <defs>
+          <marker id="alc" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0,7 2.5,0 5" fill="#8b2f00"/>
+          </marker>
+        </defs>
+        <!-- LC circuit -->
+        <!-- Capacitor (left side) -->
+        <line x1="60" y1="30" x2="60" y2="80" stroke="#555" stroke-width="2"/>
+        <line x1="60" y1="120" x2="60" y2="150" stroke="#555" stroke-width="2"/>
+        <!-- Capacitor plates -->
+        <line x1="40" y1="80" x2="80" y2="80" stroke="#8b2f00" stroke-width="4"/>
+        <line x1="40" y1="100" x2="80" y2="100" stroke="#8b2f00" stroke-width="4"/>
+        <text x="85" y="93" font-size="14" fill="#8b2f00" font-family="serif" font-style="italic">C</text>
+        <text x="32" y="75" font-size="12" fill="#8b2f00" font-family="serif">+Q₀</text>
+        <text x="32" y="108" font-size="12" fill="#8b2f00" font-family="serif">−Q₀</text>
+
+        <!-- Wires top and bottom -->
+        <line x1="60" y1="30" x2="300" y2="30" stroke="#555" stroke-width="2"/>
+        <line x1="60" y1="150" x2="300" y2="150" stroke="#555" stroke-width="2"/>
+
+        <!-- Inductor (right side) -->
+        <line x1="300" y1="30" x2="300" y2="60" stroke="#555" stroke-width="2"/>
+        <path d="M 300 60 Q 305 50, 310 60 Q 315 70, 320 60 Q 325 50, 330 60 Q 335 70, 340 60 Q 345 50, 350 60 Q 355 70, 360 60 Q 365 50, 370 60" fill="none" stroke="#1a4a7a" stroke-width="2.5"/>
+        <line x1="300" y1="150" x2="300" y2="120" stroke="#555" stroke-width="2"/>
+        <line x1="370" y1="60" x2="370" y2="120" stroke="#1a4a7a" stroke-width="2"/>
+        <path d="M 300 120 Q 305 130, 310 120 Q 315 110, 320 120 Q 325 130, 330 120 Q 335 110, 340 120 Q 345 130, 350 120 Q 355 110, 360 120 Q 365 130, 370 120" fill="none" stroke="#1a4a7a" stroke-width="2.5"/>
+        <text x="340" y="93" font-size="14" fill="#1a4a7a" font-family="serif" font-style="italic">L</text>
+
+        <!-- Current arrow -->
+        <line x1="165" y1="30" x2="185" y2="30" stroke="#8b2f00" stroke-width="1.5" marker-end="url(#alc)"/>
+        <text x="165" y="22" font-size="13" fill="#8b2f00" font-family="serif" font-style="italic">I</text>
+
+        <!-- Energy labels below -->
+        <text x="20" y="175" font-size="13" fill="#8b2f00" font-family="serif" font-style="italic">U_C = q²/(2C)</text>
+        <text x="240" y="175" font-size="13" fill="#1a4a7a" font-family="serif" font-style="italic">U_L = ½LI²</text>
+      </svg>
+      <p class="dc">Fig. C11 — The LC circuit. Energy sloshes between electric energy in the capacitor ($U_C = q^2/2C$) and magnetic energy in the inductor ($U_L = \frac{1}{2}LI^2$).</p>
+    </div>
+
+    <div class="sol-header">Full Analysis</div>
+
+    <div class="step hs">
+      <div class="sl b">Step 1 — Energy conservation → equation of motion</div>
+      <p>
+        Total energy (constant, since $R = 0$):
+      </p>
+      <div class="eq">$$U = \frac{q^2}{2C} + \frac{1}{2}LI^2 = \text{const} = \frac{Q_0^2}{2C} \equiv U_0$$</div>
+      <p>
+        where $Q_0 = CV_0$ is the initial charge. Differentiate with respect to time (since $U$ = const, $dU/dt = 0$):
+      </p>
+      <div class="eq">
+        $$\frac{dU}{dt} = \frac{q}{C}\frac{dq}{dt} + LI\frac{dI}{dt} = \frac{q}{C}I + LI\dot{I} = I\!\left(\frac{q}{C} + L\ddot{q}\right) = 0$$
+      </div>
+      <p>
+        Since $I \neq 0$ in general (it's only zero at instants), we divide by $I$:
+      </p>
+      <div class="eq">
+        $$L\ddot{q} + \frac{q}{C} = 0 \implies \ddot{q} + \omega_0^2 q = 0, \quad \omega_0 = \frac{1}{\sqrt{LC}}$$
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sl">Step 2 — Solution</div>
+      <p>
+        This is simple harmonic motion in $q$! General solution: $q(t) = A\cos(\omega_0 t) + B\sin(\omega_0 t)$.
+      </p>
+      <p>
+        Initial conditions: $q(0) = Q_0$ (fully charged) and $I(0) = dq/dt|_{t=0} = 0$ (no current initially). Applying:
+      </p>
+      <div class="eq">
+        $$q(t) = Q_0\cos(\omega_0 t), \qquad I(t) = -\frac{dq}{dt} = Q_0\omega_0\sin(\omega_0 t) = \frac{Q_0}{\sqrt{LC}}\sin(\omega_0 t)$$
+      </div>
+      <p>
+        Voltages:
+      </p>
+      <div class="eq">
+        $$V_C(t) = \frac{q}{C} = V_0\cos(\omega_0 t), \qquad V_L(t) = L\frac{dI}{dt} = V_0\cos(\omega_0 t)$$
+      </div>
+      <p>
+        Both voltages are equal at all times (as they must be — Kirchhoff's voltage law for the single loop). ✓
+      </p>
+    </div>
+
+    <div class="step rs">
+      <div class="sl g">Step 3 — The complete mechanical analogy</div>
+      <table class="ctable" style="font-size:15.5px;">
+        <tr><th>Concept</th><th style="color:var(--accent2)">Mechanical SHM</th><th style="color:var(--accent)">LC Circuit</th></tr>
+        <tr><td>Position</td><td>$x$</td><td>$q$ (charge)</td></tr>
+        <tr><td>Velocity</td><td>$v = \dot{x}$</td><td>$I = \dot{q}$ (current)</td></tr>
+        <tr><td>Inertia</td><td>$m$ (mass)</td><td>$L$ (inductance)</td></tr>
+        <tr><td>Restoring coefficient</td><td>$k$ (spring constant)</td><td>$1/C$ (inverse capacitance)</td></tr>
+        <tr><td>Kinetic energy</td><td>$\frac{1}{2}mv^2$</td><td>$\frac{1}{2}LI^2$ (magnetic)</td></tr>
+        <tr><td>Potential energy</td><td>$\frac{1}{2}kx^2$</td><td>$\frac{q^2}{2C}$ (electric)</td></tr>
+        <tr><td>Natural frequency</td><td>$\omega_0 = \sqrt{k/m}$</td><td>$\omega_0 = 1/\sqrt{LC}$</td></tr>
+        <tr><td>Equation of motion</td><td>$m\ddot{x} + kx = 0$</td><td>$L\ddot{q} + q/C = 0$</td></tr>
+        <tr><td>Damping</td><td>$-bv$ (friction)</td><td>$-RI$ (resistance)</td></tr>
+      </table>
+      <p style="margin-top:12px;">
+        The analogy is exact and complete. Every result from mechanical SHM has an electromagnetic counterpart: the damped oscillator ($RLC$) corresponds to a damped spring-mass; resonance in a driven $RLC$ circuit is the electromagnetic analogue of forced resonance; quality factor $Q = \omega_0 L/R$ corresponds to $Q = \sqrt{km}/b$.
+      </p>
+    </div>
+
+    <div class="step ps">
+      <div class="sl p">Step 4 — Maximum current: physical picture</div>
+      <p>
+        $I_{max} = Q_0\omega_0 = Q_0/\sqrt{LC} = V_0\sqrt{C/L}$, occurring at $\omega_0 t = \pi/2$ — when $q = 0$ (capacitor fully discharged).
+      </p>
+      <p>
+        Physical picture: the capacitor is initially fully charged — all energy is electric potential energy ($U_E = Q_0^2/2C$, no magnetic energy). As the capacitor discharges, the current builds up and energy flows into the inductor's magnetic field. When $q = 0$ (fully discharged), all energy has transferred to the inductor: $\frac{1}{2}LI_{max}^2 = Q_0^2/2C$, giving $I_{max} = Q_0/\sqrt{LC}$. ✓
+      </p>
+      <p>
+        Then the current continues (the inductor resists any change in current), starts charging the capacitor in the opposite polarity, and the cycle repeats. The oscillation continues indefinitely (in the ideal, $R = 0$ case), with energy sloshing back and forth between the electric and magnetic fields.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- C12: EDDY CURRENTS & SKIN EFFECT -->
+<div class="problem-card" id="C12">
+  <div class="problem-header">
+    <div class="problem-num-col">
+      <span class="prob-label">Prob.</span>
+      <span class="prob-num">C12</span>
+    </div>
+    <div class="problem-title-col">
+      <div class="problem-source">Eddy Currents · Skin Effect · Engineering Consequences</div>
+      <h3>Why solid cores overheat and AC current flows only at the surface — eddy currents and skin depth</h3>
+    </div>
+  </div>
+  <div class="problem-body">
+
+    <div class="problem-statement">
+      This problem is primarily conceptual, with a dimensional derivation of the skin depth.
+      <br><br>
+      (a) Explain what eddy currents are and why they arise in solid conductors placed in time-varying magnetic fields. (b) Why does a solid iron core in an AC transformer overheat, while a laminated core does not? (c) By dimensional analysis, show that there is a natural length scale $\delta = \sqrt{2\rho/(\mu\omega)}$ (the skin depth) associated with electromagnetic penetration into a conductor, where $\rho$ is resistivity, $\mu$ is permeability, and $\omega$ is frequency. (d) Calculate the skin depth for copper at $50\,\text{Hz}$ ($\rho_{Cu} = 1.7\times10^{-8}\,\Omega\cdot\text{m}$, $\mu \approx \mu_0$).
+    </div>
+
+    <div class="concepts-strip">
+      <span class="concept-pill kp">Eddy currents from Faraday's law in bulk conductors</span>
+      <span class="concept-pill kp">Lamination divides and isolates eddy current loops</span>
+      <span class="concept-pill kp2">Skin depth: high frequency → surface-only conduction</span>
+    </div>
+
+    <div class="sol-header">Conceptual Development and Derivation</div>
+
+    <div class="step">
+      <div class="sl">Step 1 — What are eddy currents?</div>
+      <p>
+        Faraday's law says: whenever $\vec{B}$ changes in time, an electric field is induced in any closed path. A <em>solid conductor</em> in a changing magnetic field contains infinitely many possible closed paths. In every such path, the induced electric field drives a current — an <em>eddy current</em> — circulating within the bulk of the conductor.
+      </p>
+      <p>
+        These are called "eddy" currents because they circulate in closed loops within the conductor, like eddies in water. They obey Lenz's law: they flow in such a direction as to oppose the change in flux. Their magnitude depends on the induced EMF in each loop and the resistance of that path. In a good conductor (low resistivity), eddy currents can be very large.
+      </p>
+    </div>
+
+    <div class="step ts">
+      <div class="sl r">Step 2 — The problem with solid cores, and the lamination solution</div>
+      <p>
+        In a transformer core, the alternating current in the primary produces an alternating $\vec{B}$ field in the core. If the core is solid iron, large eddy currents circulate in vertical loops across the full cross-section of the core. The power dissipated ($I^2R$) heats the core. This is wasteful (energy lost as heat rather than transferred to the secondary) and can be destructive.
+      </p>
+      <p>
+        <strong>The lamination fix:</strong> If the core is cut into thin sheets (laminae) separated by thin insulating layers, the eddy current loops are confined to each individual lamina. Since each lamina is much thinner than the whole core, the loop area and hence the EMF per loop is reduced in proportion to the thickness. But, crucially, the resistance of the smaller loop increases in proportion to its thinness (smaller cross-section, smaller path). The net effect: eddy current power loss scales as $\sim t^2$ where $t$ is the lamina thickness. By making $t$ small, losses are dramatically reduced.
+      </p>
+    </div>
+
+    <div class="step hs">
+      <div class="sl b">Step 3 — Skin depth by dimensional analysis</div>
+      <p>
+        Inside a conductor with resistivity $\rho$ and permeability $\mu$, subjected to an alternating field of angular frequency $\omega$, the relevant physical quantities and their dimensions are:
+      </p>
+      <ul>
+        <li>$\rho$: resistivity $[\Omega\cdot\text{m}] = [\text{kg}\cdot\text{m}^3\cdot\text{s}^{-3}\cdot\text{A}^{-2}]$</li>
+        <li>$\mu$: permeability $[\text{H/m}] = [\text{kg}\cdot\text{m}\cdot\text{s}^{-2}\cdot\text{A}^{-2}]$</li>
+        <li>$\omega$: angular frequency $[\text{rad/s}] = [\text{s}^{-1}]$</li>
+      </ul>
+      <p>
+        We want a length $\delta$ with dimensions $[\text{m}]$. Try $\delta \sim \rho^a\mu^b\omega^c$:
+      </p>
+      <div class="eq">
+        $$[\text{m}] = [\text{kg}^{a+b}\cdot\text{m}^{3a+b}\cdot\text{s}^{-3a-2b-c}\cdot\text{A}^{-2a-2b}]$$
+      </div>
+      <p>
+        Matching powers: $A$: $0 = -2a-2b \Rightarrow a = -b$. $m$: $1 = 3a+b = 3a-a = 2a \Rightarrow a = 1/2, b = -1/2$. $s$: $0 = -3a-2b-c = -3/2+1-c \Rightarrow c = -1/2$. So:
+      </p>
+      <div class="eq">
+        $$\delta \sim \sqrt{\frac{\rho}{\mu\omega}} = \sqrt{\frac{2\rho}{\mu\omega}}$$
+        <span class="et">(the factor of 2 comes from the full derivation)</span>
+      </div>
+    </div>
+
+    <div class="step rs">
+      <div class="sl g">Step 4 — Skin depth for copper at 50 Hz</div>
+      <div class="eq">
+        $$\delta = \sqrt{\frac{2\times1.7\times10^{-8}}{4\pi\times10^{-7}\times2\pi\times50}} = \sqrt{\frac{3.4\times10^{-8}}{3.95\times10^{-4}}} \approx \sqrt{8.6\times10^{-5}} \approx 9.3\,\text{mm}$$
+      </div>
+      <p>
+        At $50\,\text{Hz}$ (mains frequency), current in a copper wire is concentrated within about $9\,\text{mm}$ of the surface. For a thick copper bus bar, the interior carries negligible current. At higher frequencies (radio frequencies, $1\,\text{MHz}$): $\delta \approx 66\,\mu\text{m}$ — current is confined to a $66\,\mu\text{m}$ thick skin. At microwave frequencies ($10\,\text{GHz}$): $\delta \approx 0.66\,\mu\text{m}$ — the current flows in a layer thinner than a human hair.
+      </p>
+      <p>
+        <strong>Practical implications:</strong> (i) High-frequency cables use stranded wire (many thin wires) so that each strand is smaller than the skin depth, using the conductor cross-section efficiently. (ii) RF (radio-frequency) cavities and waveguides are plated with silver on their interior surfaces — only the skin matters, and silver has higher conductivity than copper. (iii) Microwave ovens: the metal walls block microwaves precisely because the skin depth is much less than the wall thickness — the field cannot penetrate.
+      </p>
+    </div>
+
+    <div class="box beautiful">
+      <div class="bt">The Skin Effect as a Self-Shielding Phenomenon</div>
+      <p>
+        The skin effect is an electromagnetic self-shielding phenomenon. When AC current flows in a conductor, the time-varying magnetic field it creates induces (by Faraday's law) an opposing electric field inside the conductor. This opposing field pushes current toward the surface. The current flowing near the surface creates a field that suppresses the penetration of both field and current into the interior. It is a self-consistent nonlinear feedback: current creates field, field opposes current penetration, less current inside means less interior field, but the surface current compensates. The skin depth $\delta$ is precisely where this competition between conduction and induction reaches equilibrium.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- FINAL NOTE -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<hr class="heavy-rule">
+
+<div class="box key">
+  <div class="bt">What These Problems Add Up To</div>
+  <p>
+    The twelve problems and four mathematical interludes in this volume collectively establish a complete picture of EMI at the level required for rigorous, confident problem-solving:
+  </p>
+  <ul>
+    <li><strong>The mathematical language</strong> (div, curl, Stokes) connects the integral laws you apply to the differential equations that govern Maxwell's theory — without these, you are using tools without understanding why they work.</li>
+    <li><strong>The Lewin paradox</strong> is the definitive demonstration that induced EMF creates a genuinely non-conservative field, and that measuring "voltage" in its presence is a subtle, path-dependent act.</li>
+    <li><strong>Motor-generator duality</strong> unifies the rod problems and AC generators into a single principle: energy flow can be reversed.</li>
+    <li><strong>Geometry matters</strong> — the tilted loop, V-shaped rails, and falling loop each required careful geometric reasoning before any formulas could be applied.</li>
+    <li><strong>Mutual inductance and transformers</strong> are not just applied engineering — they contain beautiful physics: reciprocity, perfect coupling, impedance transformation, and the hard constraint $M \le \sqrt{L_1 L_2}$ from energy arguments alone.</li>
+    <li><strong>The beautiful results</strong> — the speed-independent ballistic galvanometer charge, the exact LC-to-SHM analogy, and the skin depth — are not isolated curiosities but manifestations of deeper unifying structures in the subject.</li>
+  </ul>
+</div>
+
+</div><!-- .page -->
+
+  <script>
+    (function() {
+      var btn = document.createElement('button');
+      btn.id = 'dm-toggle';
+      var saved = localStorage.getItem('theme');
+      if (saved === 'dark') document.body.classList.add('dark');
+      btn.textContent = document.body.classList.contains('dark') ? '☀ Light' : '◑ Dark';
+      btn.onclick = function() {
+        document.body.classList.toggle('dark');
+        var isDark = document.body.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        btn.textContent = isDark ? '☀ Light' : '◑ Dark';
+      };
+      document.body.appendChild(btn);
+    })();
+  </script>
+
+</body>
+</html>

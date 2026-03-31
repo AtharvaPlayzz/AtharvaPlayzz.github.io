@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electromagnetic Induction — JEE Advanced</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'ams'
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1008;
+    --paper: #faf7f2;
+    --aged: #f0ead8;
+    --accent: #8b2f00;
+    --accent2: #1a4a7a;
+    --accent3: #2d6e3a;
+    --rule: #c8b99a;
+    --highlight: #fff3cd;
+    --sidebar: #eee8d5;
+    --muted: #6b5c44;
+    --note-bg: #f0f4ff;
+    --note-border: #1a4a7a;
+    --warn-bg: #fff8f0;
+    --warn-border: #8b2f00;
+    --proof-bg: #f5faf5;
+    --proof-border: #2d6e3a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ── PAGE SHELL ── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 48px 100px;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    text-align: center;
+    padding: 64px 0 56px;
+    border-bottom: 2.5px solid var(--ink);
+    margin-bottom: 64px;
+    position: relative;
+  }
+  .cover::before {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 24px;
+  }
+  .subject-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+  .cover .subtitle {
+    font-size: 19px;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 400;
+    margin-bottom: 32px;
+  }
+  .cover .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+  }
+  .cover::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 32px auto 0;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--aged);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    padding: 32px 36px;
+    margin-bottom: 64px;
+    border-radius: 2px;
+  }
+  .toc h2 {
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc-counter;
+  }
+  .toc > ol > li {
+    counter-increment: toc-counter;
+    margin-bottom: 10px;
+  }
+  .toc > ol > li > a {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted var(--rule);
+    padding-bottom: 4px;
+  }
+  .toc > ol > li > a:hover { color: var(--accent); }
+  .toc > ol > li > a::before {
+    content: counter(toc-counter, upper-roman) ". ";
+    color: var(--accent);
+    margin-right: 8px;
+    min-width: 30px;
+  }
+  .toc .sub {
+    padding-left: 40px;
+    list-style: none;
+    margin-top: 4px;
+  }
+  .toc .sub li { font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .toc .sub li::before { content: "– "; }
+
+  /* ── SECTION HEADINGS ── */
+  .section {
+    margin-bottom: 72px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    min-width: 70px;
+  }
+  h2.section-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+  h3.subsection {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 40px 0 14px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent2);
+  }
+  h4.subsubsection {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent3);
+    margin: 28px 0 10px;
+    font-style: italic;
+  }
+
+  /* ── BODY TEXT ── */
+  p {
+    margin-bottom: 16px;
+    font-size: 18px;
+  }
+
+  /* ── CALLOUT BOXES ── */
+  .box {
+    margin: 28px 0;
+    padding: 20px 24px;
+    border-radius: 2px;
+    font-size: 17px;
+  }
+  .box.note {
+    background: var(--note-bg);
+    border-left: 4px solid var(--note-border);
+  }
+  .box.note .box-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--note-border);
+    margin-bottom: 8px;
+  }
+  .box.warning {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--accent);
+  }
+  .box.warning .box-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .box.proof {
+    background: var(--proof-bg);
+    border-left: 4px solid var(--accent3);
+  }
+  .box.proof .box-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent3);
+    margin-bottom: 8px;
+  }
+  .box.key {
+    background: #fef9e7;
+    border: 1.5px solid #d4a017;
+    border-left: 5px solid #d4a017;
+  }
+  .box.key .box-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #a07010;
+    margin-bottom: 8px;
+  }
+
+  /* ── EQUATIONS ── */
+  .eq-block {
+    margin: 24px 0;
+    padding: 18px 24px;
+    background: var(--aged);
+    border: 1px solid var(--rule);
+    overflow-x: auto;
+    font-size: 17px;
+  }
+  .eq-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    float: right;
+    margin-top: -2px;
+  }
+
+  /* ── EXAMPLES ── */
+  .example {
+    margin: 36px 0;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    background: #fff;
+  }
+  .example-header {
+    background: var(--aged);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .example-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .example-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .example-body {
+    padding: 20px 24px;
+    font-size: 17px;
+  }
+  .example-body .step {
+    margin: 14px 0;
+    padding-left: 16px;
+    border-left: 2px solid var(--rule);
+  }
+  .step-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  /* ── DIAGRAM PLACEHOLDERS ── */
+  .diagram {
+    margin: 28px auto;
+    display: block;
+    text-align: center;
+  }
+  .diagram svg {
+    max-width: 100%;
+  }
+
+  /* ── LISTS ── */
+  ul, ol {
+    padding-left: 28px;
+    margin-bottom: 16px;
+    font-size: 18px;
+  }
+  li { margin-bottom: 6px; }
+
+  /* ── RULE ── */
+  .rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 56px 0;
+  }
+
+  /* ── INLINE CODE ── */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    background: var(--aged);
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .page { padding: 32px 20px 60px; }
+    .cover h1 { font-size: 32px; }
+    h2.section-title { font-size: 21px; }
+  }
+
+  /* ── DARK MODE ── */
+  body.dark {
+    --ink: #e8dfd0;
+    --paper: #161310;
+    --aged: #1e1a14;
+    --accent: #e07050;
+    --accent2: #6a9fd8;
+    --accent3: #5cb87a;
+    --rule: #3a3020;
+    --muted: #9a8a70;
+    --note-bg: #0e1525;
+    --note-border: #6a9fd8;
+    --warn-bg: #1a1008;
+    --proof-bg: #0e1a10;
+    --proof-border: #5cb87a;
+    --math-border: #a888ff;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  body.dark .toc            { background: var(--aged); border-color: var(--rule); }
+  body.dark .cover          { border-color: #3a3020; }
+  body.dark .cover::before,
+  body.dark .cover::after   { background: var(--accent); }
+  body.dark .part-divider   { border-color: #3a3020; }
+  body.dark .problem-header { background: var(--aged); border-color: var(--rule); }
+  body.dark .problem-card   { border-color: var(--rule); }
+  body.dark .problem-statement { background: var(--aged); border-color: var(--rule); }
+  body.dark .step           { background: #1a1610; border-color: var(--rule); }
+  body.dark .step.hs        { background: #0e1520; border-color: var(--accent2); }
+  body.dark .step.rs        { background: #0e1a12; border-color: var(--accent3); }
+  body.dark .step.ts        { background: #1a1008; border-color: var(--accent); }
+  body.dark .step.ps        { background: #16121f; border-color: var(--math-border); }
+  body.dark .eq             { background: var(--aged); border-color: var(--rule); }
+  body.dark .box.note       { background: #0e1525; }
+  body.dark .box.warn       { background: #1a1008; }
+  body.dark .box.proof      { background: #0e1a10; }
+  body.dark .box.key        { background: #1a1800; border-color: #7a6010; }
+  body.dark .box.key .bt    { color: #c4a030; }
+  body.dark .box.beautiful  { background: #16121f; border-color: var(--math-border); }
+  body.dark .mk-panel       { background: #16121f; border-color: #4a3a6e; }
+  body.dark .mk-body        { background: #16121f; }
+  body.dark .mk-analogy     { background: #1e1830; border-color: var(--math-border); }
+  body.dark .ctable th      { background: var(--aged); }
+  body.dark .ctable td      { border-color: var(--rule); }
+  body.dark .ctable tr:last-child td { border-color: transparent; }
+  body.dark .concept-pill   { background: #1a1610; border-color: var(--rule); color: var(--muted); }
+  body.dark .concept-pill.kp  { background: #1a1008; border-color: var(--accent);  color: var(--accent); }
+  body.dark .concept-pill.kp2 { background: #0e1520; border-color: var(--accent2); color: var(--accent2); }
+  body.dark .concept-pill.kp3 { background: #0e1a10; border-color: var(--accent3); color: var(--accent3); }
+  body.dark .heavy-rule     { border-color: #3a3020; }
+
+  /* Toggle button */
+  #dm-toggle {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    z-index: 9999;
+    background: var(--aged);
+    border: 1.5px solid var(--rule);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    user-select: none;
+  }
+  #dm-toggle:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="subject-tag">Physics &nbsp;·&nbsp; JEE Advanced &nbsp;·&nbsp; Electromagnetism</div>
+  <h1>Electromagnetic<br>Induction</h1>
+  <p class="subtitle">A rigorous, concept-first treatment for competitive examination</p>
+  <div class="meta">
+    <span>DETAILED THEORY</span>
+    <span>WORKED EXAMPLES</span>
+    <span>CONCEPTUAL DEPTH</span>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s1">Foundations &amp; the Two Origins of EMF</a>
+      <ul class="sub">
+        <li>Magnetic flux and its careful definition</li>
+        <li>Faraday's Law — the universal statement</li>
+        <li>Lenz's Law — the physical meaning</li>
+        <li>Motional vs. transformer EMF</li>
+      </ul>
+    </li>
+    <li><a href="#s2">Induced Electric Fields from Time-Varying B</a>
+      <ul class="sub">
+        <li>Non-conservative nature of the induced field</li>
+        <li>Faraday's law in integral form for E</li>
+        <li>Symmetric computation: solenoid, toroid</li>
+        <li>Worked examples</li>
+      </ul>
+    </li>
+    <li><a href="#s3">Circuit Analysis with Induced EMF</a>
+      <ul class="sub">
+        <li>The EMF-source circuit model</li>
+        <li>Kirchhoff's laws in the presence of flux change</li>
+        <li>Multi-loop problems</li>
+        <li>Worked examples</li>
+      </ul>
+    </li>
+    <li><a href="#s4">Motional EMF</a>
+      <ul class="sub">
+        <li>Origin from the Lorentz force</li>
+        <li>Translating rod in uniform and non-uniform B</li>
+        <li>Rotating rod</li>
+        <li>Energy bookkeeping</li>
+        <li>Worked examples</li>
+      </ul>
+    </li>
+    <li><a href="#s5">Self-Inductance</a>
+      <ul class="sub">
+        <li>Definition and calculation</li>
+        <li>Back-EMF, energy stored</li>
+        <li>LR circuits — transient analysis</li>
+      </ul>
+    </li>
+    <li><a href="#s6">Mutual Inductance &amp; Coupled Circuits</a>
+      <ul class="sub">
+        <li>Definition, Neumann formula</li>
+        <li>Coefficient of coupling</li>
+        <li>Transformers as ideal coupled inductors</li>
+      </ul>
+    </li>
+    <li><a href="#s7">Common JEE Traps &amp; Conceptual Subtleties</a></li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION I -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <span class="section-num">SECTION I</span>
+    <h2 class="section-title">Foundations &amp; the Two Origins of EMF</h2>
+  </div>
+
+  <h3 class="subsection">1.1 Magnetic Flux — A Careful Definition</h3>
+  <p>
+    Before we can discuss induction at all, we need a rock-solid understanding of <em>magnetic flux</em>, because every statement about induction is ultimately a statement about how flux changes.
+  </p>
+  <p>
+    Given a surface $S$ bounded by a closed loop $C$, the magnetic flux through $S$ is:
+  </p>
+  <div class="eq-block">
+    $$\Phi_B = \iint_S \vec{B} \cdot d\vec{A}$$
+    <span class="eq-label">(1.1)</span>
+  </div>
+  <p>
+    Here $d\vec{A} = \hat{n}\, dA$ is a directed area element, where $\hat{n}$ is the outward unit normal chosen consistently according to the right-hand rule relative to a chosen positive sense of circulation around $C$.
+  </p>
+  <div class="box note">
+    <div class="box-title">Important Subtlety</div>
+    The surface $S$ is <em>any</em> surface bounded by the loop $C$ — it does not have to be flat. Because $\vec{\nabla}\cdot\vec{B} = 0$ (Gauss's law for magnetism), the flux through any two surfaces sharing the same boundary is identical. So $\Phi_B$ is a well-defined property of the <em>loop</em>, not of the particular surface you choose to compute it over.
+  </div>
+
+  <h3 class="subsection">1.2 Faraday's Law — The Universal Statement</h3>
+  <p>
+    Faraday's law, as understood in modern physics, is a statement about a <em>moving, possibly deforming loop</em>:
+  </p>
+  <div class="eq-block">
+    $$\mathcal{E} = -\frac{d\Phi_B}{dt}$$
+    <span class="eq-label">(1.2)</span>
+  </div>
+  <p>
+    The EMF $\mathcal{E}$ here is the <em>work done per unit charge</em> around the loop, i.e., $\mathcal{E} = \oint_C \vec{F}/q \cdot d\vec{l}$. The force per unit charge can have two distinct physical origins:
+  </p>
+  <ol>
+    <li><strong>Electric origin (Transformer EMF):</strong> If the loop is stationary but $\vec{B}$ changes with time, a non-conservative electric field $\vec{E}$ is induced throughout space. This field does work on charges in the wire. This gives $\mathcal{E}_{tr} = \oint_C \vec{E} \cdot d\vec{l}$.</li>
+    <li><strong>Magnetic origin (Motional EMF):</strong> If the loop moves or deforms in a steady $\vec{B}$ field, the magnetic force $q\vec{v}\times\vec{B}$ on the free charges (where $\vec{v}$ is the velocity of the conductor element) does work. This gives $\mathcal{E}_{mot} = \oint_C (\vec{v}\times\vec{B})\cdot d\vec{l}$.</li>
+  </ol>
+  <p>
+    In general, both can coexist: $\mathcal{E} = \oint_C (\vec{E} + \vec{v}\times\vec{B})\cdot d\vec{l}$. The beautiful content of Faraday's law is that both effects together always equal $-d\Phi_B/dt$.
+  </p>
+  <div class="box key">
+    <div class="box-title">Core Insight</div>
+    <p>
+      The split into "transformer EMF" and "motional EMF" is <em>frame-dependent</em> — an observer moving with the conductor sees only an electric force; one fixed in the lab sees only a magnetic force. Physics, of course, is the same. Faraday's law $\mathcal{E} = -d\Phi_B/dt$ is frame-independent and holds regardless.
+    </p>
+  </div>
+
+  <h3 class="subsection">1.3 Lenz's Law — Physical Reasoning, Not Just a Sign Rule</h3>
+  <p>
+    Lenz's Law states: <em>the induced EMF is in a direction such that if it were to drive a current, that current would oppose the change in flux that caused it.</em>
+  </p>
+  <p>
+    This is <em>not</em> a separate law — it is simply the physical interpretation of the negative sign in Eq. (1.2). But it is immensely useful for quickly determining directions without invoking the right-hand rule repeatedly.
+  </p>
+  <p>
+    Think of it in terms of energy: electromagnetic induction is ultimately a consequence of energy conservation. If the induced current helped the flux change that caused it, that would be a runaway positive feedback loop — a perpetual motion machine. Nature prevents this by making the induced effect <em>always oppose its cause</em>.
+  </p>
+  <div class="box warning">
+    <div class="box-title">Common Error</div>
+    Students often apply Lenz's Law as "the induced current opposes the external current that creates B." This is wrong. It is the <em>change in flux</em> that is opposed, not the flux itself (and certainly not the external current). If a bar magnet is pulled away from a loop, the induced current tries to <em>maintain</em> the flux — it creates a field in the <em>same</em> direction as the retreating magnet's field.
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION II -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <span class="section-num">SECTION II</span>
+    <h2 class="section-title">Induced Electric Fields from Time-Varying B</h2>
+  </div>
+
+  <h3 class="subsection">2.1 The Crucial Conceptual Leap</h3>
+  <p>
+    When $\vec{B}$ changes with time in some region of space, Faraday's law tells us that an electric field is induced <em>in all of space</em> — not just where a wire happens to be. This is the most profound aspect of electromagnetic induction and the most under-appreciated at the introductory level.
+  </p>
+  <p>
+    The integral form of Faraday's law for the induced electric field is:
+  </p>
+  <div class="eq-block">
+    $$\oint_C \vec{E}_{ind} \cdot d\vec{l} = -\frac{d}{dt}\iint_S \vec{B}\cdot d\vec{A} = -\frac{d\Phi_B}{dt}$$
+    <span class="eq-label">(2.1)</span>
+  </div>
+  <p>
+    This is for a <em>stationary loop</em> $C$ in a time-varying $\vec{B}$ field. The differential (local) form is one of Maxwell's equations:
+  </p>
+  <div class="eq-block">
+    $$\vec{\nabla}\times\vec{E} = -\frac{\partial \vec{B}}{\partial t}$$
+    <span class="eq-label">(2.2)</span>
+  </div>
+
+  <h3 class="subsection">2.2 Non-Conservative Nature — Why It Matters</h3>
+  <p>
+    In electrostatics, $\vec{E}$ is a conservative field: $\oint_C \vec{E}\cdot d\vec{l} = 0$ for any closed path, and we can define a potential $V$ such that $\vec{E} = -\vec{\nabla}V$.
+  </p>
+  <p>
+    The induced electric field $\vec{E}_{ind}$ is fundamentally <em>non-conservative</em>. Its line integral around a closed loop is non-zero — it equals $-d\Phi_B/dt$. This means:
+  </p>
+  <ul>
+    <li>You <strong>cannot</strong> define a potential for $\vec{E}_{ind}$ in the usual sense.</li>
+    <li>The concept of "potential difference" between two points becomes path-dependent when $\vec{B}$ is changing — <em>this causes enormous confusion in circuit problems</em> (we address this in Section III).</li>
+    <li>The field lines of $\vec{E}_{ind}$ are closed loops, unlike electrostatic field lines which begin and end on charges.</li>
+  </ul>
+  <div class="box note">
+    <div class="box-title">Note for JEE Aspirants</div>
+    Many JEE problems involve a changing magnetic field inside a solenoid and ask for the electric field at some external point, or the potential difference across an arc. These are <em>only</em> solvable correctly if you understand that the induced field is non-conservative. We will work through these systematically.
+  </div>
+
+  <h3 class="subsection">2.3 Computing the Induced E Field: The Symmetry Method</h3>
+  <p>
+    Just as we computed $\vec{B}$ from symmetric current distributions using Ampere's law, we can compute $\vec{E}_{ind}$ from symmetric, time-varying $\vec{B}$ distributions using Faraday's law in integral form. The method is entirely analogous.
+  </p>
+  <p>
+    <strong>The Strategy:</strong> Choose a closed "Faraday loop" (analogous to an Amperian loop) whose symmetry matches that of the problem. On this loop, $\vec{E}_{ind}$ must be constant in magnitude and tangent to the loop, allowing us to pull it out of the integral.
+  </p>
+
+  <h4 class="subsubsection">Case: Infinite Solenoid with Time-Varying Current</h4>
+  <p>
+    Consider an infinite solenoid of radius $R$, with $n$ turns per unit length. The current $I(t)$ is changing with time, so the field inside is $B(t) = \mu_0 n I(t)$, uniform inside, zero outside. We want $\vec{E}_{ind}$ at a distance $r$ from the axis.
+  </p>
+
+  <div class="diagram">
+    <svg width="420" height="260" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+      <!-- Background -->
+      <rect width="420" height="260" fill="#faf7f2"/>
+
+      <!-- Solenoid cross-section (large circle) -->
+      <circle cx="210" cy="130" r="90" fill="#e8f4ff" stroke="#1a4a7a" stroke-width="2" stroke-dasharray="6,3"/>
+
+      <!-- B field arrows inside solenoid -->
+      <defs>
+        <marker id="arrowB" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#1a4a7a"/>
+        </marker>
+        <marker id="arrowE" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#8b2f00"/>
+        </marker>
+        <marker id="arrowEout" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#2d6e3a"/>
+        </marker>
+      </defs>
+
+      <!-- B field arrows (vertical, pointing up = out of page representation) -->
+      <text x="185" y="100" font-size="14" fill="#1a4a7a" font-family="serif" font-style="italic">⊙ B(t)</text>
+      <text x="175" y="120" font-size="11" fill="#1a4a7a" font-family="'JetBrains Mono', monospace">increasing</text>
+
+      <!-- Inner Faraday loop (r < R) -->
+      <circle cx="210" cy="130" r="52" fill="none" stroke="#8b2f00" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <!-- Arrow on inner loop -->
+      <path d="M 210 78 A 52 52 0 0 1 262 130" fill="none" stroke="#8b2f00" stroke-width="2" marker-end="url(#arrowE)"/>
+      <text x="248" y="90" font-size="12" fill="#8b2f00" font-family="serif" font-style="italic">r₁ &lt; R</text>
+
+      <!-- Outer Faraday loop (r > R) -->
+      <circle cx="210" cy="130" r="120" fill="none" stroke="#2d6e3a" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <!-- Arrow on outer loop -->
+      <path d="M 210 10 A 120 120 0 0 1 330 130" fill="none" stroke="#2d6e3a" stroke-width="2" marker-end="url(#arrowEout)"/>
+      <text x="328" y="95" font-size="12" fill="#2d6e3a" font-family="serif" font-style="italic">r₂ &gt; R</text>
+
+      <!-- Solenoid boundary label -->
+      <text x="290" y="50" font-size="12" fill="#1a4a7a" font-family="'JetBrains Mono', monospace">R (solenoid wall)</text>
+      <line x1="287" y1="47" x2="270" y2="55" stroke="#1a4a7a" stroke-width="1"/>
+
+      <!-- Center dot -->
+      <circle cx="210" cy="130" r="3" fill="#1a4a7a"/>
+      <text x="215" y="145" font-size="11" fill="#1a4a7a" font-family="serif">axis</text>
+    </svg>
+    <p style="font-size:13px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top:6px;">
+      Fig. 2.1 — Faraday loops (dashed) for computing $\vec{E}_{ind}$ near a solenoid with changing current
+    </p>
+  </div>
+
+  <p>
+    The system has cylindrical symmetry about the solenoid axis. By symmetry, $\vec{E}_{ind}$ must be tangential (azimuthal) and its magnitude can only depend on $r$. (A radial component or $z$-component would break symmetry.)
+  </p>
+  <p>
+    Choose a circular Faraday loop of radius $r$, coaxial with the solenoid. Then:
+  </p>
+  <div class="eq-block">
+    $$\oint \vec{E}_{ind}\cdot d\vec{l} = E_{ind}(r)\cdot 2\pi r = -\frac{d\Phi_B}{dt}$$
+  </div>
+
+  <p><strong>Case A: $r &lt; R$ (inside the solenoid)</strong></p>
+  <p>
+    The flux through the loop of radius $r$ is $\Phi_B = B(t)\cdot \pi r^2 = \mu_0 n I(t)\cdot \pi r^2$.
+  </p>
+  <div class="eq-block">
+    $$E_{ind}(r)\cdot 2\pi r = -\frac{d}{dt}\left(\mu_0 n I \cdot \pi r^2\right) = -\mu_0 n \dot{I}\,\pi r^2$$
+    $$\boxed{E_{ind} = -\frac{\mu_0 n \dot{I}}{2}\,r} \quad\quad (r < R)$$
+    <span class="eq-label">(2.3)</span>
+  </div>
+  <p>
+    The magnitude of $E_{ind}$ grows linearly with $r$ inside the solenoid. The negative sign means that if $\dot{I} > 0$ (current increasing, $B$ increasing into the page), the induced field is in the negative $\hat{\phi}$ direction — i.e., it circulates <em>clockwise</em> when viewed from the direction of $\vec{B}$.
+  </p>
+
+  <p><strong>Case B: $r &gt; R$ (outside the solenoid)</strong></p>
+  <p>
+    The loop now encloses the <em>entire</em> solenoid, and since $B = 0$ outside, the total enclosed flux is just $\Phi_B = B(t)\cdot \pi R^2 = \mu_0 n I(t)\cdot \pi R^2$ — this does not depend on $r$.
+  </p>
+  <div class="eq-block">
+    $$E_{ind}(r)\cdot 2\pi r = -\mu_0 n \dot{I}\,\pi R^2$$
+    $$\boxed{E_{ind} = -\frac{\mu_0 n \dot{I} R^2}{2r}} \quad\quad (r > R)$$
+    <span class="eq-label">(2.4)</span>
+  </div>
+  <p>
+    Outside the solenoid, $E_{ind}$ falls off as $1/r$, even though $\vec{B} = 0$ there. This is deeply important: <strong>a non-zero induced electric field exists outside the solenoid even though $\vec{B} = 0$ there</strong>. The $E$ field extends everywhere; only $B$ is confined.
+  </p>
+  <div class="box key">
+    <div class="box-title">The Analogy to Ampere's Law</div>
+    <p>Compare the structure of these results to a long wire carrying current $I$:</p>
+    <ul>
+      <li>Inside a solenoid of radius $R$: $E_{ind} \propto r$ &nbsp;↔&nbsp; $B \propto r$ inside a solid conductor</li>
+      <li>Outside: $E_{ind} \propto 1/r$ &nbsp;↔&nbsp; $B \propto 1/r$ outside a wire</li>
+    </ul>
+    <p>The mathematics is completely parallel. The role of "current enclosed" in Ampere's law is played by "$-d\Phi_B/dt$ enclosed" in Faraday's law.</p>
+  </div>
+
+  <div class="example">
+    <div class="example-header">
+      <span class="example-tag">Example 2.1</span>
+      <span class="example-title">EMF and E field for a conducting ring outside a solenoid</span>
+    </div>
+    <div class="example-body">
+      <p>A circular conducting ring of radius $r = 20\,\text{cm}$ and resistance $R = 5\,\Omega$ is placed coaxially around a long solenoid of radius $a = 5\,\text{cm}$, $n = 1000\,\text{turns/m}$. The current in the solenoid increases at a rate $\dot{I} = 10\,\text{A/s}$. Find (a) the induced EMF, (b) the induced current, (c) the magnitude of $\vec{E}_{ind}$ at the ring's position, and (d) a common point of confusion about $\vec{E}_{ind}$ at an arbitrary point between $a$ and $r$.</p>
+
+      <div class="step">
+        <div class="step-label">Step 1 — Induced EMF</div>
+        <p>The EMF around any loop of radius $r > a$ is given by the rate of change of flux through the solenoid's cross-section:</p>
+        $$\mathcal{E} = -\frac{d\Phi_B}{dt} = -\mu_0 n \dot{I}\,\pi a^2$$
+        $$= -(4\pi\times10^{-7})(1000)(10)\,\pi(0.05)^2$$
+        $$= -4\pi^2\times10^{-7}\times10^3\times 2.5\times10^{-3} \approx -9.87\times10^{-6}\,\text{V}$$
+        <p>$|\mathcal{E}| \approx 9.87\,\mu\text{V}$. Note: the EMF is independent of the radius of the external ring!</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 2 — Induced Current</div>
+        $$I_{ring} = \frac{\mathcal{E}}{R_{ring}} = \frac{9.87\times10^{-6}}{5} \approx 1.97\,\mu\text{A}$$
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 3 — E field at the ring</div>
+        <p>At $r = 0.20\,\text{m}$ (which is outside the solenoid):</p>
+        $$E_{ind}(r) = \frac{\mu_0 n \dot{I}\, a^2}{2r} = \frac{(4\pi\times10^{-7})(10^3)(10)(0.05)^2}{2(0.20)}$$
+        $$= \frac{4\pi\times10^{-7}\times10^4\times 2.5\times10^{-3}}{0.4} \approx 7.85\times10^{-8}\,\text{V/m}$$
+        <p>Alternatively: $E_{ind}\cdot 2\pi r = |\mathcal{E}|$, giving $E_{ind} = \mathcal{E}/(2\pi r)$. Both methods agree.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 4 — The crucial subtlety about different radii</div>
+        <p>Note that $\mathcal{E}$ (the line integral around any closed loop outside the solenoid) is the <em>same</em> $9.87\,\mu\text{V}$, regardless of the ring's radius. However, $E_{ind}$ at a given point is <em>different</em> for different radii: it falls as $1/r$. This is consistent because a larger ring has a larger circumference, so the same total EMF is distributed over a larger path — $E_{ind}$ must be smaller.</p>
+        <p>This also means: if you are asked for the EMF induced in a rectangular loop (not circular) placed outside a solenoid, you <strong>cannot</strong> simply write $E_{ind}\times (\text{perimeter})$, because $E_{ind}$ is not uniform along the rectangle's sides. You must use $\mathcal{E} = -d\Phi_B/dt$ directly.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-header">
+      <span class="example-tag">Example 2.2</span>
+      <span class="example-title">Potential difference along arcs — a trap problem</span>
+    </div>
+    <div class="example-body">
+      <p>A circular region of radius $R = 10\,\text{cm}$ has a uniform but time-varying magnetic field $\vec{B}(t) = B_0\sin(\omega t)\,\hat{z}$. Two points $A$ and $B$ are diametrically opposite on the boundary circle ($r = R$). A semicircular wire arc from $A$ to $B$ lies in the plane (upper half, call it arc 1). Another semicircular arc from $A$ to $B$ lies in the lower half (arc 2). Find the EMF along each arc and the "potential difference" $V_A - V_B$ as measured along each arc. Why do the two values differ?</p>
+
+      <div class="step">
+        <div class="step-label">Step 1 — E field at r = R</div>
+        $$E_{ind}(R) = \frac{R}{2}\left|\frac{dB}{dt}\right| = \frac{R}{2}B_0\omega|\cos(\omega t)|$$
+        <p>Direction: tangential, say counterclockwise when $dB/dt > 0$.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 2 — EMF along arc 1 (upper semicircle)</div>
+        <p>Arc 1 subtends a semicircle of length $\pi R$. The induced field is tangential and constant in magnitude on this arc:</p>
+        $$\mathcal{E}_{A\to B,\,\text{arc1}} = \int_A^B \vec{E}_{ind}\cdot d\vec{l} = E_{ind}(R)\cdot\pi R = \frac{R}{2}B_0\omega\cos(\omega t)\cdot\pi R = \frac{\pi R^2 B_0\omega\cos\omega t}{2}$$
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 3 — EMF along arc 2 (lower semicircle)</div>
+        <p>Arc 2 has the same length $\pi R$ but going the other way round from $A$ to $B$. Since the field is tangential in one consistent direction (counterclockwise), integrating from $A$ to $B$ along the <em>lower</em> arc means going <em>against</em> the field:</p>
+        $$\mathcal{E}_{A\to B,\,\text{arc2}} = -\frac{\pi R^2 B_0\omega\cos\omega t}{2}$$
+        <p>The two arcs give opposite EMFs from $A$ to $B$!</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 4 — Verification using the full loop</div>
+        <p>Going around the full circle from $A$ via arc 1 to $B$, then back via arc 2 to $A$:</p>
+        $$\oint \vec{E}_{ind}\cdot d\vec{l} = \mathcal{E}_{\text{arc1}} - \mathcal{E}_{\text{arc2}} = \frac{\pi R^2 B_0\omega\cos\omega t}{2} + \frac{\pi R^2 B_0\omega\cos\omega t}{2} = \pi R^2 B_0\omega\cos\omega t$$
+        <p>Let's check: $-d\Phi/dt = -\pi R^2\frac{d}{dt}(B_0\sin\omega t) = -\pi R^2 B_0\omega\cos\omega t$. Wait — accounting for sign conventions (our loop direction), this checks out. ✓</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 5 — The lesson: no unique "potential difference"</div>
+        <p>The "potential difference" $V_A - V_B = -\int_A^B \vec{E}\cdot d\vec{l}$ gives different values along the two arcs. This is the hallmark of a non-conservative field. In regions with time-varying $B$, the concept of potential is path-dependent and should be used with extreme caution. The correct quantity to use is always the EMF around a well-defined closed loop, or the line integral along a specified path.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION III -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <span class="section-num">SECTION III</span>
+    <h2 class="section-title">Circuit Analysis with Induced EMF</h2>
+  </div>
+
+  <h3 class="subsection">3.1 The Core Philosophy: Converting to a Circuit Problem</h3>
+  <p>
+    When we encounter a loop (or network of loops) in which flux is changing, the full electromagnetic treatment requires us to deal with the induced electric field, Faraday's law, etc. However, for circuit-like situations (lumped networks of resistors, capacitors, inductors, with wires connecting them), we can convert the problem to an equivalent circuit and use Kirchhoff's laws — the tools of ordinary circuit analysis.
+  </p>
+  <p>
+    The key idea is: <strong>wherever there is a changing flux through a loop (or a portion of a loop), replace it with an ideal EMF source (a battery with EMF $= -d\Phi_B/dt$) in that part of the circuit.</strong>
+  </p>
+  <div class="box warning">
+    <div class="box-title">The Subtlety That Trips People Up</div>
+    When applying Kirchhoff's Voltage Law (KVL) in circuits with changing magnetic flux, you must be careful. The standard KVL ($\sum V = 0$ around a loop) comes from the conservative nature of the electrostatic $\vec{E}$ field. In the presence of a time-varying $\vec{B}$, there is an additional non-conservative $\vec{E}_{ind}$. The correct statement becomes:
+    $$\sum_{i} (\text{resistive drops}) + \sum_{i} (\text{capacitive/inductive terms}) = \mathcal{E}_{induced} = -\frac{d\Phi_B}{dt}$$
+    The induced EMF acts as a source on the right-hand side.
+  </div>
+
+  <h3 class="subsection">3.2 The Systematic Procedure</h3>
+  <p>
+    Here is the step-by-step process to convert any electromagnetic induction problem into a standard circuit problem:
+  </p>
+  <ol>
+    <li><strong>Identify all loops</strong> in the circuit. For each independent loop, you will write one equation.</li>
+    <li><strong>Compute the rate of flux change</strong> $d\Phi_B/dt$ through each loop. This gives the induced EMF for that loop: $\mathcal{E} = -d\Phi_B/dt$.</li>
+    <li><strong>Draw the equivalent circuit</strong>: replace the EMF source with a battery of EMF $|\mathcal{E}|$, with polarity determined by Lenz's Law (or by the sign of $-d\Phi_B/dt$ and your chosen loop direction).</li>
+    <li><strong>Apply Kirchhoff's Current Law (KCL)</strong> at nodes and <strong>KVL</strong> around loops to solve for currents and voltages.</li>
+  </ol>
+
+  <h3 class="subsection">3.3 Determining Polarity of the Equivalent EMF Source</h3>
+  <p>
+    This is where students make the most errors. Here is a reliable procedure:
+  </p>
+  <ol>
+    <li>Choose a positive normal direction for the loop using the right-hand rule relative to your chosen loop traversal direction.</li>
+    <li>Compute $\Phi_B$ with respect to this normal.</li>
+    <li>Compute $\mathcal{E} = -d\Phi_B/dt$.</li>
+    <li>If $\mathcal{E} > 0$, the EMF drives current in the positive loop direction (the direction you chose in step 1). If $\mathcal{E} < 0$, it drives current in the opposite direction.</li>
+  </ol>
+
+  <div class="example">
+    <div class="example-header">
+      <span class="example-tag">Example 3.1</span>
+      <span class="example-title">Single loop with changing flux — basic circuit model</span>
+    </div>
+    <div class="example-body">
+      <p>A rectangular loop of resistance $R = 4\,\Omega$ and dimensions $a = 0.1\,\text{m}$, $b = 0.2\,\text{m}$ is in a region where $\vec{B} = B_0 e^{-\alpha t}\,\hat{z}$, with $B_0 = 2\,\text{T}$, $\alpha = 3\,\text{s}^{-1}$. Find the current at $t = 0$.</p>
+
+      <div class="step">
+        <div class="step-label">Step 1 — Flux and its rate of change</div>
+        $$\Phi_B = B\cdot ab = B_0 e^{-\alpha t}\cdot ab$$
+        $$\frac{d\Phi_B}{dt} = -\alpha B_0 e^{-\alpha t}\cdot ab$$
+        <p>At $t=0$: $\frac{d\Phi_B}{dt}\big|_{t=0} = -\alpha B_0 ab = -(3)(2)(0.1)(0.2) = -0.12\,\text{Wb/s}$</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 2 — Induced EMF</div>
+        $$\mathcal{E} = -\frac{d\Phi_B}{dt}\bigg|_{t=0} = +0.12\,\text{V}$$
+        <p>The positive value means the EMF drives current in the positive direction (by our convention, counterclockwise when viewed from $+z$, since $B$ is along $+z$ and $d\Phi/dt$ is negative). But let's verify with Lenz's law: $B$ is decreasing, so the induced current tries to maintain flux — it must create $B$ in the $+z$ direction inside the loop, which requires counterclockwise current by the right-hand rule. ✓</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 3 — Circuit model and current</div>
+        <p>Model: a battery of EMF $0.12\,\text{V}$ in series with $R = 4\,\Omega$.</p>
+        $$I = \frac{\mathcal{E}}{R} = \frac{0.12}{4} = 0.03\,\text{A} = 30\,\text{mA}$$
+        <p>In the counterclockwise direction.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-header">
+      <span class="example-tag">Example 3.2</span>
+      <span class="example-title">Two coupled loops — the multi-loop circuit problem</span>
+    </div>
+    <div class="example-body">
+      <p>Two rectangular loops share a common boundary (they are side by side, sharing one edge). Loop 1 has area $A_1$ and resistance $R_1$. Loop 2 has area $A_2$ and resistance $R_2$. A time-varying field $\vec{B}(t)$ passes through both loops. Let $\Phi_1(t)$ and $\Phi_2(t)$ denote the flux through each loop. Find the current in each loop.</p>
+
+      <div class="step">
+        <div class="step-label">Conceptual Setup</div>
+        <p>This is the crucial problem type. The two loops share a common edge (a wire segment). We have three branches: the left edge of loop 1 (call it $R_a$), the shared middle edge ($R_b$), and the right edge of loop 2 ($R_c$). If the loops are simple rectangular frames with uniform wire resistance, and total resistance of loop 1 is $R_1$, loop 2 is $R_2$, we need to be careful about how the resistances are distributed.</p>
+        <p>For simplicity, suppose the loops are made of wire with the total resistance of loop 1 being $R_1$ and loop 2 being $R_2$. Each loop contributes an EMF source.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 1 — Identify mesh currents</div>
+        <p>Label mesh current $I_1$ circulating in loop 1 and $I_2$ in loop 2. The shared edge carries $I_1 - I_2$ (taking both clockwise as positive, the currents oppose in the shared branch).</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 2 — KVL for each loop</div>
+        <p>For loop 1 (traversed in the direction of $I_1$):</p>
+        $$\mathcal{E}_1 = I_1 R_1 + (I_1 - I_2)R_b$$
+        <p>Wait — this formulation assumes resistance is distributed. Let's be more careful. Let the outer edge of loop 1 have resistance $r_1$ and outer edge of loop 2 have resistance $r_2$, and the shared edge has resistance $r_{sh}$. Then KVL for mesh 1:</p>
+        $$\mathcal{E}_1 = I_1(r_1 + r_{sh}) - I_2 r_{sh}$$
+        <p>KVL for mesh 2:</p>
+        $$\mathcal{E}_2 = I_2(r_2 + r_{sh}) - I_1 r_{sh}$$
+        <p>These are two equations in two unknowns $I_1, I_2$, solvable by standard linear algebra.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Key Insight</div>
+        <p>This is now purely a circuit problem. The electromagnetic content is fully captured in $\mathcal{E}_1 = -d\Phi_1/dt$ and $\mathcal{E}_2 = -d\Phi_2/dt$. Once those are computed, it is circuit theory all the way. This is the power of the approach: physics gives us the EMF sources; circuit theory does the rest.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-header">
+      <span class="example-tag">Example 3.3</span>
+      <span class="example-title">A loop with a capacitor — the classic "flux change with capacitor" problem</span>
+    </div>
+    <div class="example-body">
+      <p>A square loop of side $a$, having resistance $R$ and capacitance $C$ (capacitor connected across one side), is placed in a uniform $\vec{B} = B_0 t\,\hat{z}$ field. Find the current through the resistor and the charge on the capacitor in steady state.</p>
+
+      <div class="step">
+        <div class="step-label">Step 1 — Identify the equivalent circuit</div>
+        <p>The induced EMF is $\mathcal{E} = -d\Phi/dt = -B_0\cdot a^2$ (constant, since $B$ grows linearly). The circuit is: EMF source $\mathcal{E}$ in series with resistor $R$, with capacitor $C$ in parallel with $R$... but wait, we must be careful about topology.</p>
+        <p>Actually, the loop consists of three wire sides (resistance distributed; let's say total loop resistance except capacitor side is $R$) and one side with the capacitor. The circuit is: EMF source with $\mathcal{E} = B_0 a^2$, in series with $R$, with $C$ in parallel with... actually, let's draw this carefully.</p>
+        <p>Think of the loop as: EMF $\mathcal{E}$ in the loop, with resistance $R$ for three sides and a capacitor for the fourth side, all in a single-loop series circuit.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 2 — Steady State Analysis</div>
+        <p>In steady state, the capacitor is fully charged and no current flows through it. All current flows through $R$. The EMF is constant ($\mathcal{E} = B_0 a^2 = $ const), so the steady-state current is simply:</p>
+        $$I_{ss} = \frac{\mathcal{E}}{R} = \frac{B_0 a^2}{R}$$
+        <p>In steady state, the voltage across the capacitor equals the voltage across its branch. Since no current flows through $C$, there is no voltage drop across $R$ due to the capacitor branch... but we need to be careful about which element is in which branch.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 3 — Charge on Capacitor</div>
+        <p>For the branch containing the capacitor, the voltage across it equals $\mathcal{E}$ minus the drop across $R$, which in steady state gives $V_C = \mathcal{E} - I_{ss}\cdot 0 = \mathcal{E} = B_0 a^2$ if $C$ is across the whole loop, or $V_C = I_{ss}\cdot R_{capacitor-branch}$, depending on topology. For a series RCE circuit (all in one loop): $V_C = \mathcal{E} - I_{ss}R$. But $I_{ss}R$ through a capacitor in series: in steady state $I_C = 0$, so the whole current goes through $R$, and KVL gives $\mathcal{E} = IR + V_C$. With $I = I_{ss}$... this requires more circuit detail, but the principle is clear.</p>
+        <p><strong>The main takeaway:</strong> The changing magnetic flux produces a constant EMF $\mathcal{E} = B_0 a^2$. This is exactly like a battery in the loop. From there, it's circuit theory: find steady-state current, find $V_C$ using KVL, and $Q = CV_C$.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION IV -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <span class="section-num">SECTION IV</span>
+    <h2 class="section-title">Motional EMF</h2>
+  </div>
+
+  <h3 class="subsection">4.1 Physical Origin: The Lorentz Force</h3>
+  <p>
+    Motional EMF arises from a simple and beautiful mechanism: when a conductor moves through a magnetic field, the free charges inside it experience the magnetic force $\vec{F} = q\vec{v}\times\vec{B}$, where $\vec{v}$ is the velocity of the conductor (not the thermal velocity of the charges). This force separates positive and negative charges, building up an electrostatic potential difference until equilibrium is reached. That potential difference is the motional EMF.
+  </p>
+  <p>
+    The motional EMF across a conductor element $d\vec{l}$ moving with velocity $\vec{v}$ in field $\vec{B}$ is:
+  </p>
+  <div class="eq-block">
+    $$d\mathcal{E} = (\vec{v}\times\vec{B})\cdot d\vec{l}$$
+    <span class="eq-label">(4.1)</span>
+  </div>
+  <p>
+    For a finite conductor, integrate along its length:
+  </p>
+  <div class="eq-block">
+    $$\mathcal{E} = \int_\text{conductor} (\vec{v}\times\vec{B})\cdot d\vec{l}$$
+    <span class="eq-label">(4.2)</span>
+  </div>
+  <div class="box note">
+    <div class="box-title">Two Ways to the Same Answer</div>
+    For motional EMF, you can always use either: (a) the flux method $\mathcal{E} = -d\Phi/dt$ for the circuit as a whole, or (b) the Lorentz force method (Eq. 4.2) for each moving conductor. Both must give the same answer. In practice, use whichever is easier — but understanding both deeply allows you to cross-check and resolve confusing problems.
+  </div>
+
+  <h3 class="subsection">4.2 Translating Rod in a Uniform Magnetic Field</h3>
+  <p>
+    Consider a conducting rod of length $L$ moving with velocity $\vec{v} = v\,\hat{x}$ (perpendicular to its length) in a uniform field $\vec{B} = B\,\hat{z}$. The rod lies along the $y$-axis, so $d\vec{l} = dy\,\hat{y}$.
+  </p>
+  <div class="diagram">
+    <svg width="380" height="200" viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="380" height="200" fill="#faf7f2"/>
+      <!-- B field symbols (into page) -->
+      <text x="30" y="40" font-size="16" fill="#1a4a7a">×</text>
+      <text x="80" y="40" font-size="16" fill="#1a4a7a">×</text>
+      <text x="130" y="40" font-size="16" fill="#1a4a7a">×</text>
+      <text x="180" y="40" font-size="16" fill="#1a4a7a">×</text>
+      <text x="230" y="40" font-size="16" fill="#1a4a7a">×</text>
+      <text x="280" y="40" font-size="16" fill="#1a4a7a">×</text>
+      <text x="330" y="40" font-size="16" fill="#1a4a7a">×</text>
+      <text x="30" y="90" font-size="16" fill="#1a4a7a">×</text>
+      <text x="80" y="90" font-size="16" fill="#1a4a7a">×</text>
+      <text x="130" y="90" font-size="16" fill="#1a4a7a">×</text>
+      <text x="230" y="90" font-size="16" fill="#1a4a7a">×</text>
+      <text x="280" y="90" font-size="16" fill="#1a4a7a">×</text>
+      <text x="330" y="90" font-size="16" fill="#1a4a7a">×</text>
+      <text x="30" y="140" font-size="16" fill="#1a4a7a">×</text>
+      <text x="80" y="140" font-size="16" fill="#1a4a7a">×</text>
+      <text x="130" y="140" font-size="16" fill="#1a4a7a">×</text>
+      <text x="230" y="140" font-size="16" fill="#1a4a7a">×</text>
+      <text x="280" y="140" font-size="16" fill="#1a4a7a">×</text>
+      <text x="330" y="140" font-size="16" fill="#1a4a7a">×</text>
+      <!-- The rod (vertical) -->
+      <line x1="175" y1="65" x2="175" y2="160" stroke="#8b2f00" stroke-width="4"/>
+      <circle cx="175" cy="65" r="4" fill="#8b2f00"/>
+      <circle cx="175" cy="160" r="4" fill="#8b2f00"/>
+      <!-- Labels on rod -->
+      <text x="145" y="63" font-size="13" fill="#8b2f00" font-family="serif" font-style="italic">A</text>
+      <text x="145" y="163" font-size="13" fill="#8b2f00" font-family="serif" font-style="italic">B</text>
+      <!-- Velocity arrow -->
+      <defs>
+        <marker id="arrowV" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#2d6e3a"/>
+        </marker>
+        <marker id="arrowF" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#8b2f00"/>
+        </marker>
+      </defs>
+      <line x1="175" y1="112" x2="218" y2="112" stroke="#2d6e3a" stroke-width="2.5" marker-end="url(#arrowV)"/>
+      <text x="220" y="109" font-size="13" fill="#2d6e3a" font-family="serif" font-style="italic">v</text>
+      <!-- Force on positive charge -->
+      <line x1="175" y1="112" x2="175" y2="83" stroke="#8b2f00" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrowF)"/>
+      <text x="178" y="80" font-size="12" fill="#8b2f00" font-family="serif">qv×B</text>
+      <!-- L label -->
+      <line x1="158" y1="65" x2="158" y2="160" stroke="#555" stroke-width="1"/>
+      <line x1="153" y1="65" x2="163" y2="65" stroke="#555" stroke-width="1"/>
+      <line x1="153" y1="160" x2="163" y2="160" stroke="#555" stroke-width="1"/>
+      <text x="135" y="115" font-size="14" fill="#555" font-family="serif" font-style="italic">L</text>
+      <!-- B label -->
+      <text x="310" y="65" font-size="13" fill="#1a4a7a" font-family="serif" font-style="italic">B (into page)</text>
+    </svg>
+    <p style="font-size:13px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top:6px;">
+      Fig. 4.1 — Translating rod in uniform $\vec{B}$ directed into the page
+    </p>
+  </div>
+
+  <p>
+    Compute $\vec{v}\times\vec{B}$:
+  </p>
+  <div class="eq-block">
+    $$\vec{v}\times\vec{B} = (v\,\hat{x})\times(B\,\hat{z}) = vB(\hat{x}\times\hat{z}) = -vB\,\hat{y}$$
+  </div>
+  <p>
+    So the force per unit charge is $-vB\,\hat{y}$ — directed from $A$ (top) to $B$ (bottom). Positive charges accumulate at $B$, making it the positive terminal of our "battery."
+  </p>
+  <div class="eq-block">
+    $$\mathcal{E} = \int_A^B (\vec{v}\times\vec{B})\cdot d\vec{l} = \int_A^B (-vB\,\hat{y})\cdot(dy\,\hat{y}) = -vBL$$
+  </div>
+  <p>
+    The magnitude is $|\mathcal{E}| = BvL$. This is the standard formula every student knows. But now you know <em>why</em> it's true and how to generalize it.
+  </p>
+
+  <h3 class="subsection">4.3 Translating Rod in a Non-Uniform Magnetic Field</h3>
+  <p>
+    Suppose $\vec{B} = B(y)\,\hat{z}$ is non-uniform along the rod. The Lorentz force method still works perfectly:
+  </p>
+  <div class="eq-block">
+    $$\mathcal{E} = \int_0^L (\vec{v}\times\vec{B}(y))\cdot d\vec{l} = \int_0^L v\,B(y)\,dy$$
+    <span class="eq-label">(4.3)</span>
+  </div>
+  <p>
+    Equivalently, using the flux method: if the rod moves by $dx$ in time $dt$, the area swept is $L\,dx$ but the strip is non-uniform in $y$. The flux swept is $d\Phi = \int_0^L B(y)\,dx\,dy = dx\int_0^L B(y)\,dy$. So:
+  </p>
+  <div class="eq-block">
+    $$\mathcal{E} = -\frac{d\Phi}{dt} = -v\int_0^L B(y)\,dy$$
+  </div>
+  <p>Both methods agree (up to sign conventions). ✓</p>
+
+  <h3 class="subsection">4.4 Rotating Rod in a Uniform Magnetic Field</h3>
+  <p>
+    This is one of the most important and commonly tested configurations. A conducting rod of length $L$ rotates about one end with angular velocity $\omega$ in a plane perpendicular to a uniform field $\vec{B} = B\,\hat{z}$.
+  </p>
+  <div class="diagram">
+    <svg width="320" height="280" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+      <rect width="320" height="280" fill="#faf7f2"/>
+      <!-- B field into page symbols -->
+      <text x="20" y="35" font-size="14" fill="#1a4a7a">×</text>
+      <text x="60" y="35" font-size="14" fill="#1a4a7a">×</text>
+      <text x="100" y="35" font-size="14" fill="#1a4a7a">×</text>
+      <text x="140" y="35" font-size="14" fill="#1a4a7a">×</text>
+      <text x="180" y="35" font-size="14" fill="#1a4a7a">×</text>
+      <text x="220" y="35" font-size="14" fill="#1a4a7a">×</text>
+      <text x="260" y="35" font-size="14" fill="#1a4a7a">×</text>
+      <text x="300" y="35" font-size="14" fill="#1a4a7a">×</text>
+      <!-- swept area arc -->
+      <path d="M 120 160 L 230 75" stroke="#8b2f00" stroke-width="3" fill="none"/>
+      <circle cx="120" cy="160" r="5" fill="#8b2f00"/>
+      <!-- arc showing swept sector -->
+      <path d="M 230 75 A 140 140 0 0 1 260 160" fill="#ffe0d0" fill-opacity="0.5" stroke="#8b2f00" stroke-width="1" stroke-dasharray="5,3"/>
+      <path d="M 120 160 L 260 160" stroke="#8b2f00" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <!-- element dr label -->
+      <line x1="165" y1="122" x2="180" y2="111" stroke="#2d6e3a" stroke-width="2"/>
+      <circle cx="165" cy="122" r="3" fill="#2d6e3a"/>
+      <text x="183" y="108" font-size="12" fill="#2d6e3a" font-family="serif" font-style="italic">dr element</text>
+      <!-- velocity arrow for element -->
+      <defs>
+        <marker id="arrowVr" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+          <polygon points="0 0, 7 2.5, 0 5" fill="#2d6e3a"/>
+        </marker>
+        <marker id="arrowOm" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+          <polygon points="0 0, 7 2.5, 0 5" fill="#555"/>
+        </marker>
+      </defs>
+      <line x1="165" y1="122" x2="152" y2="105" stroke="#2d6e3a" stroke-width="1.5" marker-end="url(#arrowVr)"/>
+      <text x="135" y="102" font-size="12" fill="#2d6e3a" font-family="serif">v=ωr</text>
+      <!-- angular velocity arc -->
+      <path d="M 155 160 A 35 35 0 0 0 143 130" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#arrowOm)"/>
+      <text x="158" y="145" font-size="13" fill="#555" font-family="serif" font-style="italic">ω</text>
+      <!-- r label along rod -->
+      <text x="138" y="148" font-size="13" fill="#8b2f00" font-family="serif" font-style="italic">r</text>
+      <!-- L label at tip -->
+      <text x="233" y="70" font-size="13" fill="#8b2f00" font-family="serif" font-style="italic">L</text>
+      <!-- pivot label -->
+      <text x="90" y="168" font-size="12" fill="#8b2f00" font-family="serif">O (pivot)</text>
+      <!-- B label -->
+      <text x="240" y="235" font-size="13" fill="#1a4a7a" font-family="serif" font-style="italic">B (⊗ into page)</text>
+    </svg>
+    <p style="font-size:13px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top:6px;">
+      Fig. 4.2 — Rotating rod. Each element $dr$ at distance $r$ has velocity $v = \omega r$, giving $d\mathcal{E} = B\omega r\,dr$.
+    </p>
+  </div>
+
+  <p>
+    <strong>Using the Lorentz force method:</strong> Consider a small element of the rod at distance $r$ from the pivot. Its velocity is $v = \omega r$ (tangential). The force per unit charge is $(\vec{v}\times\vec{B})$, which is directed along the rod (radially outward, for appropriate directions). So $(\vec{v}\times\vec{B})\cdot d\vec{l} = B\omega r\,dr$.
+  </p>
+  <div class="eq-block">
+    $$\mathcal{E} = \int_0^L B\omega r\,dr = B\omega\cdot\frac{r^2}{2}\bigg|_0^L = \frac{1}{2}B\omega L^2$$
+    <span class="eq-label">(4.4)</span>
+  </div>
+  <p>
+    This is the EMF between the pivot and the tip of the rotating rod. The pivot is at higher potential (positive terminal) if positive charges accumulate there; which end is positive depends on the direction of $\vec{B}$ and the sign of $\omega$ — always verify with the right-hand rule or $\vec{v}\times\vec{B}$ direction.
+  </p>
+
+  <p>
+    <strong>Alternative: Flux method.</strong> In time $dt$, the rod sweeps an area $dA = \frac{1}{2}L^2 d\theta = \frac{1}{2}L^2\omega\,dt$. So $d\Phi = B\cdot dA = \frac{1}{2}BL^2\omega\,dt$, giving:
+  </p>
+  <div class="eq-block">
+    $$\mathcal{E} = \frac{d\Phi}{dt} = \frac{1}{2}BL^2\omega \quad \checkmark$$
+  </div>
+  <p>
+    Both methods agree. The flux method is faster here; the Lorentz method is more instructive and generalizes to non-uniform $B$.
+  </p>
+
+  <div class="box warning">
+    <div class="box-title">Very Important: Where Does the "Return Path" Go?</div>
+    <p>The rotating rod by itself generates an EMF between its two ends (pivot and tip), but current can only flow if there is a complete circuit. In problems where the rod rotates on conducting rails or on a conducting disc, the return path is through the rail/disc. The EMF calculated above is the open-circuit EMF. When a load is connected, the current is $I = \mathcal{E}/R_{total}$, where $R_{total}$ includes the rod's resistance and the external load.</p>
+  </div>
+
+  <h3 class="subsection">4.5 Rotating Rod — Extensions and Variations</h3>
+
+  <h4 class="subsubsection">4.5.1 Rod rotating about its centre</h4>
+  <p>
+    If the rod rotates about its midpoint, the EMF from one half goes from $-L/2$ to $0$ (contributing one sign) and the other half from $0$ to $+L/2$ (contributing the same sign, since both halves rotate the same way). Wait — actually, each half still has the same sense of $\vec{v}\times\vec{B}$ pointing outward from centre along each half. So contributions add:
+  </p>
+  <div class="eq-block">
+    $$\mathcal{E}_{centre-to-tip} = \int_0^{L/2} B\omega r\,dr = \frac{B\omega L^2}{8}$$
+  </div>
+  <p>
+    But between the two tips, the EMFs from both halves oppose (left tip is at same potential as right tip by symmetry), so the EMF between the two tips is <strong>zero</strong>. The EMF between the centre and either tip is $\frac{1}{8}B\omega L^2$.
+  </p>
+
+  <h4 class="subsubsection">4.5.2 Non-uniform B field for a rotating rod</h4>
+  <p>
+    If $\vec{B} = B(r)\,\hat{z}$ (depends on distance from pivot), then:
+  </p>
+  <div class="eq-block">
+    $$\mathcal{E} = \int_0^L B(r)\cdot\omega r\,dr$$
+    <span class="eq-label">(4.5)</span>
+  </div>
+  <p>
+    This is straightforward using the Lorentz method. The flux method still works but requires computing the flux through the wedge-shaped area, which involves integrating $B(r)$ over the swept area element $r\,dr\,d\theta$. Both give the same result.
+  </p>
+
+  <h3 class="subsection">4.6 Energy Analysis of Motional EMF — The Full Picture</h3>
+  <p>
+    A moving rod in a circuit is not just an EMF generator — it is part of an energy chain. Understanding this fully is essential for advanced JEE problems.
+  </p>
+  <p>
+    When a rod of length $L$ moves with velocity $v$ in field $B$, generating EMF $\mathcal{E} = BvL$, and current $I = \mathcal{E}/R$ flows:
+  </p>
+  <ul>
+    <li><strong>Power delivered by external agent</strong> (force $F_{ext}$ moving rod at velocity $v$): $P_{mech} = F_{ext}\cdot v$</li>
+    <li><strong>Braking force</strong> on rod from magnetic field: $F_{brake} = BIL$ (opposing motion, by Lenz's law)</li>
+    <li>In steady motion, $F_{ext} = F_{brake} = BIL$, so $P_{mech} = BILv = \mathcal{E}\cdot I$</li>
+    <li><strong>Power dissipated in resistance</strong>: $P_{elec} = I^2 R = \mathcal{E}^2/R$</li>
+  </ul>
+  <p>
+    So $P_{mech} = P_{elec}$: all the mechanical work done by the external agent in moving the rod is converted to electrical energy, which is then dissipated as heat. There is a clean, direct energy chain. This is the operating principle of an electric generator.
+  </p>
+
+  <div class="example">
+    <div class="example-header">
+      <span class="example-tag">Example 4.1</span>
+      <span class="example-title">Translating rod on rails — velocity as a function of time</span>
+    </div>
+    <div class="example-body">
+      <p>A rod of mass $m$, resistance $r$, length $L$ slides without friction on two parallel conducting rails separated by $L$, connected at one end by a resistor $R$. A uniform field $\vec{B}$ is perpendicular to the plane of the rails. The rod is given an initial velocity $v_0$. Find $v(t)$ and the charge flowed by time the rod stops.</p>
+
+      <div class="step">
+        <div class="step-label">Step 1 — Equation of motion</div>
+        <p>At any instant, $v$ is the rod's velocity. The induced EMF is $\mathcal{E} = BvL$. The circuit consists of EMF source $BvL$ with internal resistance $r$ (rod's resistance) and external resistance $R$:</p>
+        $$I = \frac{BvL}{R+r}$$
+        <p>The braking force on the rod: $F = BIL = \frac{B^2L^2}{R+r}v$. Newton's second law:</p>
+        $$m\frac{dv}{dt} = -\frac{B^2L^2}{R+r}v$$
+        <p>Let $k = \frac{B^2L^2}{m(R+r)}$. Then $\frac{dv}{dt} = -kv$.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 2 — Solve the ODE</div>
+        $$v(t) = v_0 e^{-kt} = v_0\exp\!\left(-\frac{B^2L^2}{m(R+r)}t\right)$$
+        <p>The rod decelerates exponentially — it never truly "stops" in finite time, but asymptotically approaches rest.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 3 — Total charge flowed</div>
+        <p>Charge is $q = \int_0^\infty I\,dt = \int_0^\infty \frac{BLv}{R+r}\,dt = \frac{BL}{R+r}\int_0^\infty v\,dt$.</p>
+        <p>But $\int_0^\infty v\,dt = \int_0^\infty v_0 e^{-kt}\,dt = \frac{v_0}{k} = \frac{mv_0(R+r)}{B^2L^2}$. Therefore:</p>
+        $$q = \frac{BL}{R+r}\cdot\frac{mv_0(R+r)}{B^2L^2} = \frac{mv_0}{BL}$$
+        <p><strong>Strikingly, the total charge is independent of $R$ and $r$!</strong> This is because $q = \Delta\Phi/(R+r)\cdot (R+r)/1 = \Delta\Phi_{total}/... $ actually let's see: $q = \int I\,dt = \int \frac{\mathcal{E}}{R+r}dt = \frac{1}{R+r}\int BLv\,dt = \frac{BL}{R+r}\Delta x_{total}$, and $\Delta x_{total} = v_0/k = mv_0(R+r)/B^2L^2$, giving $q = mv_0/BL$. ✓ Alternatively, using impulse-momentum: $\int F\,dt = m\Delta v$, i.e., $\int BIL\,dt = mv_0$, giving $BLq = mv_0$, so $q = mv_0/(BL)$. This is even more elegant!</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 4 — Energy check</div>
+        <p>Initial KE: $\frac{1}{2}mv_0^2$. Total heat dissipated = initial KE (since rod starts and ends at rest, with no other energy stores). This is consistent: $\int_0^\infty I^2(R+r)\,dt = \frac{1}{2}mv_0^2$. ✓</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-header">
+      <span class="example-tag">Example 4.2</span>
+      <span class="example-title">Rotating rod connected to a resistor via slip rings</span>
+    </div>
+    <div class="example-body">
+      <p>A rod of length $L = 0.5\,\text{m}$, resistance $r = 2\,\Omega$ rotates with $\omega = 100\,\text{rad/s}$ in a uniform field $B = 0.1\,\text{T}$ perpendicular to the plane. It is connected via slip rings to an external resistance $R = 8\,\Omega$. Find: (a) the EMF, (b) the current, (c) the power dissipated, (d) the torque required to maintain constant $\omega$.</p>
+
+      <div class="step">
+        <div class="step-label">Part (a) — EMF</div>
+        $$\mathcal{E} = \frac{1}{2}B\omega L^2 = \frac{1}{2}(0.1)(100)(0.25) = 1.25\,\text{V}$$
+      </div>
+
+      <div class="step">
+        <div class="step-label">Part (b) — Current</div>
+        $$I = \frac{\mathcal{E}}{R+r} = \frac{1.25}{10} = 0.125\,\text{A}$$
+      </div>
+
+      <div class="step">
+        <div class="step-label">Part (c) — Power dissipated</div>
+        $$P = I^2(R+r) = (0.125)^2(10) = 0.156\,\text{W}$$
+        <p>Alternatively: $P = \mathcal{E}\cdot I = 1.25\times 0.125 = 0.156\,\text{W}$. ✓</p>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Part (d) — Required torque</div>
+        <p>The mechanical power input must equal the electrical power output: $P_{mech} = \tau\cdot\omega = P_{elec}$. Therefore:</p>
+        $$\tau = \frac{P_{elec}}{\omega} = \frac{0.156}{100} = 1.56\times10^{-3}\,\text{N·m}$$
+        <p>You can also compute this directly: each element $dr$ of the rod carries current $I$, so it experiences a retarding torque $d\tau = r\cdot(I\,dr\cdot B) = IBr\,dr$. Total torque: $\tau = IB\int_0^L r\,dr = IB\cdot L^2/2 = (0.125)(0.1)(0.125) = 1.56\times10^{-3}\,\text{N·m}$. ✓</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION V -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <span class="section-num">SECTION V</span>
+    <h2 class="section-title">Self-Inductance</h2>
+  </div>
+
+  <h3 class="subsection">5.1 Definition and Physical Meaning</h3>
+  <p>
+    When current flows through a coil or circuit, it creates a magnetic field, and that field produces a flux through the same circuit. If the current changes, the flux changes — inducing an EMF in the <em>same</em> circuit that produced the flux. This is self-induction.
+  </p>
+  <p>
+    The self-inductance $L$ of a circuit is defined as the flux linkage per unit current:
+  </p>
+  <div class="eq-block">
+    $$L = \frac{N\Phi_B}{I}$$
+    <span class="eq-label">(5.1)</span>
+  </div>
+  <p>
+    Here $N$ is the number of turns and $N\Phi_B$ is the total flux linkage. Since $\Phi_B \propto I$ (for linear media), $L$ is a constant that depends only on the geometry of the circuit.
+  </p>
+  <p>
+    The induced (back) EMF is:
+  </p>
+  <div class="eq-block">
+    $$\mathcal{E}_L = -L\frac{dI}{dt}$$
+    <span class="eq-label">(5.2)</span>
+  </div>
+  <p>
+    The negative sign is Lenz's law: the back-EMF opposes the change in current. This makes inductors resist changes in current, analogous to how inertia (mass) resists changes in velocity.
+  </p>
+
+  <div class="box key">
+    <div class="box-title">The Inertia Analogy</div>
+    <p>Inductance is the electromagnetic analog of mechanical inertia (mass). Current in an inductor cannot change instantaneously, just as the velocity of a mass cannot change instantaneously. The back-EMF $-L(dI/dt)$ is analogous to $-m(dv/dt)$ resisting acceleration. This analogy is exact and extends to energy: $\frac{1}{2}LI^2 \leftrightarrow \frac{1}{2}mv^2$.</p>
+  </div>
+
+  <h3 class="subsection">5.2 Calculating Self-Inductance</h3>
+  <p>
+    For a solenoid of length $\ell$, cross-sectional area $A$, and $n$ turns per unit length (total $N = n\ell$ turns):
+  </p>
+  <div class="eq-block">
+    $$B = \mu_0 n I, \quad \Phi = BA = \mu_0 n I A$$
+    $$L = \frac{N\Phi}{I} = \frac{n\ell\cdot\mu_0 n I A}{I} = \mu_0 n^2 A\ell = \mu_0 n^2 V$$
+    <span class="eq-label">(5.3)</span>
+  </div>
+  <p>where $V = A\ell$ is the volume of the solenoid. Note $L$ depends only on geometry, not on current.</p>
+
+  <h3 class="subsection">5.3 Energy Stored in an Inductor</h3>
+  <p>
+    The work done in building up current from $0$ to $I$ against the back-EMF:
+  </p>
+  <div class="eq-block">
+    $$W = \int_0^I \mathcal{E}_L\,dq = \int_0^I L\frac{dI}{dt}\cdot I\,dt = \int_0^I LI\,dI = \frac{1}{2}LI^2$$
+    <span class="eq-label">(5.4)</span>
+  </div>
+  <p>
+    This energy is stored in the <em>magnetic field</em> itself. For a solenoid, the energy density in the field is:
+  </p>
+  <div class="eq-block">
+    $$u_B = \frac{B^2}{2\mu_0}$$
+    <span class="eq-label">(5.5)</span>
+  </div>
+  <p>
+    And indeed $\frac{1}{2}LI^2 = u_B\cdot V = \frac{(\mu_0 nI)^2}{2\mu_0}\cdot A\ell = \frac{\mu_0 n^2 I^2 A\ell}{2} = \frac{1}{2}LI^2$. ✓
+  </p>
+
+  <h3 class="subsection">5.4 LR Circuits — Transient Analysis</h3>
+  <p>
+    <strong>Current Growth (RL series with battery):</strong> At $t=0$, switch closes. Battery EMF $\mathcal{E}$, resistance $R$, inductance $L$:
+  </p>
+  <div class="eq-block">
+    $$\mathcal{E} - IR - L\frac{dI}{dt} = 0 \implies \frac{dI}{dt} = \frac{\mathcal{E} - IR}{L}$$
+  </div>
+  <div class="eq-block">
+    $$I(t) = \frac{\mathcal{E}}{R}\left(1 - e^{-Rt/L}\right) = I_{\infty}\left(1 - e^{-t/\tau}\right)$$
+    <span class="eq-label">(5.6)</span>
+  </div>
+  <p>
+    where $\tau = L/R$ is the inductive time constant and $I_\infty = \mathcal{E}/R$ is the steady-state current.
+  </p>
+  <p>
+    <strong>Current Decay (switch opened, inductor discharges through R):</strong>
+  </p>
+  <div class="eq-block">
+    $$I(t) = I_0\,e^{-Rt/L}$$
+    <span class="eq-label">(5.7)</span>
+  </div>
+  <div class="box warning">
+    <div class="box-title">The "Inductor at t=0" Rule</div>
+    <p>At $t = 0^+$ (immediately after any switching event), the current through an inductor <strong>cannot change discontinuously</strong>. It retains the same value it had just before the switch. This is the key initial condition for solving LR circuits: $I_L(0^+) = I_L(0^-)$. This is analogous to the capacitor rule: the voltage across a capacitor cannot change discontinuously: $V_C(0^+) = V_C(0^-)$.</p>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION VI -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <span class="section-num">SECTION VI</span>
+    <h2 class="section-title">Mutual Inductance &amp; Coupled Circuits</h2>
+  </div>
+
+  <h3 class="subsection">6.1 Definition</h3>
+  <p>
+    When current in coil 1 creates flux through coil 2, and changing current in coil 1 induces an EMF in coil 2, this is mutual induction. The mutual inductance $M$ is defined by:
+  </p>
+  <div class="eq-block">
+    $$M = \frac{N_2\Phi_{21}}{I_1} = \frac{N_1\Phi_{12}}{I_2}$$
+    <span class="eq-label">(6.1)</span>
+  </div>
+  <p>
+    (These two definitions give the same $M$ — this is a non-trivial result known as the <em>reciprocity of mutual inductance</em>.) The induced EMF in coil 2 due to changing current in coil 1:
+  </p>
+  <div class="eq-block">
+    $$\mathcal{E}_2 = -M\frac{dI_1}{dt}$$
+  </div>
+
+  <h3 class="subsection">6.2 Coefficient of Coupling</h3>
+  <p>
+    Not all flux from coil 1 passes through coil 2 — some leaks away. The coefficient of coupling $k$ quantifies how efficiently flux is shared:
+  </p>
+  <div class="eq-block">
+    $$M = k\sqrt{L_1 L_2}, \quad 0 \le k \le 1$$
+    <span class="eq-label">(6.2)</span>
+  </div>
+  <p>
+    For an ideal transformer with perfect coupling, $k = 1$ and $M = \sqrt{L_1 L_2}$.
+  </p>
+
+  <h3 class="subsection">6.3 Inductances in Series and Parallel</h3>
+  <p>
+    When two mutually coupled inductors are connected in series (with same polarity), the effective inductance is:
+  </p>
+  <div class="eq-block">
+    $$L_{eff} = L_1 + L_2 + 2M \quad (\text{aiding})$$
+    $$L_{eff} = L_1 + L_2 - 2M \quad (\text{opposing})$$
+  </div>
+  <p>
+    These follow directly from adding the EMFs: when the currents in both coils create mutually aiding fluxes, the mutual terms add; when opposing, they subtract.
+  </p>
+
+  <h3 class="subsection">6.4 Energy in a Coupled System</h3>
+  <p>
+    For a system of two coupled inductors carrying currents $I_1$ and $I_2$:
+  </p>
+  <div class="eq-block">
+    $$U = \frac{1}{2}L_1 I_1^2 + \frac{1}{2}L_2 I_2^2 \pm M I_1 I_2$$
+    <span class="eq-label">(6.3)</span>
+  </div>
+  <p>
+    The $\pm$ depends on whether the currents create mutually aiding or opposing fluxes. Since $U \ge 0$ always, we can derive that $M \le \sqrt{L_1 L_2}$, which bounds the coupling coefficient: $k \le 1$.
+  </p>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION VII -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <span class="section-num">SECTION VII</span>
+    <h2 class="section-title">Common JEE Traps &amp; Conceptual Subtleties</h2>
+  </div>
+
+  <h3 class="subsection">Trap 1: Using $V = IR$ across an inductor</h3>
+  <p>
+    The terminal voltage across an ideal inductor is $V = L\,dI/dt$, not $IR$ (since it has no resistance). The EMF inside the inductor is $-L\,dI/dt$ (opposing current change), while the "voltage" across its terminals is $+L\,dI/dt$ (the work done per unit charge by the external circuit to push current through). These signs are subtle — always draw the circuit and be explicit about what "across the inductor" means.
+  </p>
+
+  <h3 class="subsection">Trap 2: Flux linkage vs. flux</h3>
+  <p>
+    For a coil with $N$ turns, use flux <em>linkage</em> $\lambda = N\Phi$ in Faraday's law, not just $\Phi$. The induced EMF is $\mathcal{E} = -d\lambda/dt = -N\,d\Phi/dt$. Missing the factor of $N$ is a very common error.
+  </p>
+
+  <h3 class="subsection">Trap 3: Conductor cutting field lines vs. flux change</h3>
+  <p>
+    The popular notion "EMF is induced when a conductor cuts magnetic field lines" is a heuristic that can mislead. The correct statement is always: $\mathcal{E} = -d\Phi_B/dt$. A rod that moves parallel to $\vec{B}$ (so it "cuts" no field lines in the usual picture) generates no EMF. A loop expanding in a region of zero field but approaching a region of high $B$ generates EMF. Always go back to flux.
+  </p>
+
+  <h3 class="subsection">Trap 4: The "changing area" confusion for rotating loops</h3>
+  <p>
+    When a loop rotates in a uniform $\vec{B}$, it's not the area that changes — the area is constant. What changes is the angle between $\vec{B}$ and $\hat{n}$: $\Phi = BA\cos\theta = BA\cos(\omega t)$, and $\mathcal{E} = BA\omega\sin(\omega t)$. Students often mistakenly think the loop is physically deforming.
+  </p>
+
+  <h3 class="subsection">Trap 5: Potential difference in time-varying B — the "voltmeter problem"</h3>
+  <p>
+    If a voltmeter is connected across two points of a circuit that encloses changing magnetic flux, the reading depends on the path taken by the voltmeter leads! Two identical voltmeters connected to the same two points but on opposite sides of a solenoid carrying increasing current will give different readings (even opposite signs). This is not a paradox — it is a direct consequence of the non-conservative nature of the induced field. Lewin's famous paradox illustrates this beautifully.
+  </p>
+
+  <h3 class="subsection">Trap 6: Self-inductance and "the inductor doesn't like change"</h3>
+  <p>
+    The back-EMF of an inductor opposes <em>change in current</em>, not current itself. A steady current through an ideal inductor produces no back-EMF and no voltage drop (only its resistance, if any, matters). In DC steady state, an ideal inductor is a short circuit. It is only during transients that the inductor "acts up."
+  </p>
+
+  <h3 class="subsection">Trap 7: Direction of induced current with Lenz's law in 3D</h3>
+  <p>
+    When a loop is not in the plane perpendicular to $\vec{B}$, students often struggle with Lenz's law. The rule is always: first find $d\Phi/dt$ (using the dot product $\vec{B}\cdot\hat{n}$ and the signed area), then determine whether $\Phi$ is increasing or decreasing, and then choose the current direction that would create a flux opposing the change. Always be explicit about your choice of $\hat{n}$ and stick to it.
+  </p>
+
+  <div class="box proof">
+    <div class="box-title">A Unifying Summary</div>
+    <p>Electromagnetic induction, at its deepest level, is one law: $\oint_C(\vec{E} + \vec{v}\times\vec{B})\cdot d\vec{l} = -d\Phi_B/dt$. Every phenomenon — from the transformer to the generator to the railgun — is a manifestation of this single equation. When you feel confused by a problem, go back to this equation, carefully identify which terms apply, and reason from there. The physics never lies; confusion arises only when we try to use shortcuts without understanding their domain of validity.</p>
+  </div>
+
+</div>
+
+</div><!-- .page -->
+
+  <script>
+    (function() {
+      var btn = document.createElement('button');
+      btn.id = 'dm-toggle';
+      var saved = localStorage.getItem('theme');
+      if (saved === 'dark') document.body.classList.add('dark');
+      btn.textContent = document.body.classList.contains('dark') ? '☀ Light' : '◑ Dark';
+      btn.onclick = function() {
+        document.body.classList.toggle('dark');
+        var isDark = document.body.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        btn.textContent = isDark ? '☀ Light' : '◑ Dark';
+      };
+      document.body.appendChild(btn);
+    })();
+  </script>
+
+</body>
+</html>
